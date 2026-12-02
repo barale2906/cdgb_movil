@@ -301,6 +301,15 @@
       }
     }
   },
+  "batchAvailabilityTitle": "Disponible por lote",
+  "batchAvailabilityTotal": "Total: {quantity}",
+  "@batchAvailabilityTotal": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "batchExpires": "Vence {date}",
   "@batchExpires": {
     "placeholders": {
@@ -386,10 +395,9 @@
   "fieldBaseUnitDirect": "Unidad base",
   "fieldSignedQuantity": "Cantidad (negativa para restar)",
   "itemsTitle": "Productos",
-  "addItem": "Agregar producto",
+  "transferChooseDestination": "Elija el almacén destino para agregar productos.",
   "removeItem": "Quitar",
   "itemsRequired": "Agregue al menos un producto.",
-  "selectProduct": "Seleccionar producto",
   "selectOption": "Seleccionar",
   "pickDate": "Elegir fecha",
   "submitRegister": "Registrar",
@@ -397,6 +405,26 @@
   "validationPositive": "Ingrese una cantidad mayor que cero.",
   "validationNonZero": "Ingrese una cantidad distinta de cero.",
   "validationNumber": "Ingrese un número válido.",
+  "validationExceedsStock": "La cantidad supera el stock disponible ({available}).",
+  "@validationExceedsStock": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      }
+    }
+  },
+  "validationExceedsStockAdded": "Ya agregó {added} de este producto; solo quedan {remaining} disponibles.",
+  "@validationExceedsStockAdded": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "validationStockUnknown": "No se pudo verificar el stock disponible. Revise la conexión e intente de nuevo.",
   "movementRegisteredDoc": "Comprobante {number} registrado.",
   "@movementRegisteredDoc": {
     "placeholders": {

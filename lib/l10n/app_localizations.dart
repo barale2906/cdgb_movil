@@ -1204,6 +1204,18 @@ abstract class AppLocalizations {
   /// **'Lote {lot}'**
   String batchLot(String lot);
 
+  /// No description provided for @batchAvailabilityTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible por lote'**
+  String get batchAvailabilityTitle;
+
+  /// No description provided for @batchAvailabilityTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total: {quantity}'**
+  String batchAvailabilityTotal(String quantity);
+
   /// No description provided for @batchExpires.
   ///
   /// In es, this message translates to:
@@ -1588,11 +1600,11 @@ abstract class AppLocalizations {
   /// **'Productos'**
   String get itemsTitle;
 
-  /// No description provided for @addItem.
+  /// No description provided for @transferChooseDestination.
   ///
   /// In es, this message translates to:
-  /// **'Agregar producto'**
-  String get addItem;
+  /// **'Elija el almacén destino para agregar productos.'**
+  String get transferChooseDestination;
 
   /// No description provided for @removeItem.
   ///
@@ -1605,12 +1617,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Agregue al menos un producto.'**
   String get itemsRequired;
-
-  /// No description provided for @selectProduct.
-  ///
-  /// In es, this message translates to:
-  /// **'Seleccionar producto'**
-  String get selectProduct;
 
   /// No description provided for @selectOption.
   ///
@@ -1653,6 +1659,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ingrese un número válido.'**
   String get validationNumber;
+
+  /// No description provided for @validationExceedsStock.
+  ///
+  /// In es, this message translates to:
+  /// **'La cantidad supera el stock disponible ({available}).'**
+  String validationExceedsStock(String available);
+
+  /// No description provided for @validationExceedsStockAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya agregó {added} de este producto; solo quedan {remaining} disponibles.'**
+  String validationExceedsStockAdded(String added, String remaining);
+
+  /// No description provided for @validationStockUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo verificar el stock disponible. Revise la conexión e intente de nuevo.'**
+  String get validationStockUnknown;
 
   /// No description provided for @movementRegisteredDoc.
   ///

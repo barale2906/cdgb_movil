@@ -122,18 +122,11 @@ class LineDraftCard extends StatelessWidget {
   }
 }
 
-/// Encabezado de la sección de líneas con el botón "Agregar producto".
+/// Encabezado de la sección de líneas, con el aviso si falta agregar alguna.
 class LinesHeader extends StatelessWidget {
-  const LinesHeader({
-    required this.onAdd,
-    super.key,
-    this.errorText,
-    this.enabled = true,
-  });
+  const LinesHeader({super.key, this.errorText});
 
-  final VoidCallback onAdd;
   final String? errorText;
-  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -142,13 +135,6 @@ class LinesHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.itemsTitle, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: AppSpacing.sm),
-        BojaniButton(
-          label: l10n.addItem,
-          icon: Icons.add,
-          kind: BojaniButtonKind.secondary,
-          onPressed: enabled ? onAdd : null,
-        ),
         if (errorText != null)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -158,41 +144,6 @@ class LinesHeader extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Hoja de captura de una línea: título, campos y botón "Agregar".
-class LineSheet extends StatelessWidget {
-  const LineSheet({
-    required this.title,
-    required this.onAdd,
-    required this.child,
-    super.key,
-  });
-
-  final String title;
-  final VoidCallback onAdd;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: AppSpacing.md),
-            child,
-            const SizedBox(height: AppSpacing.lg),
-            BojaniButton(label: l10n.lineAdded, onPressed: onAdd),
-          ],
-        ),
-      ),
     );
   }
 }
