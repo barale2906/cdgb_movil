@@ -8,23 +8,17 @@ import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
+import 'package:sga_bojanini/features/inventory/application/available_quantity.dart';
 import 'package:sga_bojanini/features/inventory/application/lookup_providers.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_controller.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
+import 'package:sga_bojanini/features/inventory/presentation/line_drafts.dart';
 import 'package:sga_bojanini/features/inventory/presentation/movement_form_shell.dart';
 import 'package:sga_bojanini/features/inventory/presentation/product_line_fields.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 const _costCentersPermission = 'centros_costo.ver';
-
-class _ExitDraft {
-  const _ExitDraft(this.item, this.name, this.summary);
-
-  final ExitItem item;
-  final String name;
-  final String summary;
-}
 
 /// Salida de stock a un centro de costo (y paciente si es externo). Las
 /// salidas a paciente se confirman solas; las demás quedan pendientes de firma.
@@ -39,7 +33,13 @@ class _ExitFormPageState extends ConsumerState<ExitFormPage> {
   final _formKey = GlobalKey<FormState>();
   final _patient = TextEditingController();
   final _reason = TextEditingController();
-  final _drafts = <_ExitDraft>[];
+  var _lines = <ProductLineValue>[];
+
+  /// Se renueva al agregar una línea para dejar sus campos en blanco.
+  var _fieldsKey = GlobalKey<ProductLineFieldsState>();
+
+  /// Tras agregar una línea, el buscador nuevo toma el foco.
+  var _focusProduct = false;
   CostCenterRef? _costCenter;
   bool _itemsError = false;
 
@@ -50,26 +50,22 @@ class _ExitFormPageState extends ConsumerState<ExitFormPage> {
     super.dispose();
   }
 
-  Future<void> _addItem(int warehouseId) async {
-    final draft = await showModalBottomSheet<_ExitDraft>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _ExitItemSheet(warehouseId: warehouseId),
-    );
-    if (draft != null) {
-      setState(() {
-        _drafts.add(draft);
-        _itemsError = false;
-      });
-    }
+  void _addLine() {
+    final newLines = _fieldsKey.currentState?.validateLines();
+    if (newLines == null) return;
+    setState(() {
+      _lines = addOrMergeLines(_lines, newLines);
+      _fieldsKey = GlobalKey<ProductLineFieldsState>();
+      _focusProduct = true;
+      _itemsError = false;
+    });
   }
 
   Future<void> _submit(int warehouseId) async {
     final l10n = AppLocalizations.of(context);
     final valid = _formKey.currentState?.validate() ?? false;
-    setState(() => _itemsError = _drafts.isEmpty);
-    if (!valid || _drafts.isEmpty) return;
+    setState(() => _itemsError = _lines.isEmpty);
+    if (!valid || _lines.isEmpty) return;
     final patient = _patient.text.trim();
     final document = await ref
         .read(movementControllerProvider.notifier)
@@ -81,7 +77,14 @@ class _ExitFormPageState extends ConsumerState<ExitFormPage> {
                 ? patient
                 : null,
             reason: _reason.text.trim().isEmpty ? null : _reason.text.trim(),
-            items: [for (final draft in _drafts) draft.item],
+            items: [
+              for (final line in _lines)
+                ExitItem(
+                  genericProductId: line.product.id,
+                  quantity: line.quantity!,
+                  batchId: line.batchId,
+                ),
+            ],
           ),
         );
     if (document == null || !mounted) return;
@@ -159,65 +162,31 @@ class _ExitFormPageState extends ConsumerState<ExitFormPage> {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        LinesHeader(
-          enabled: warehouseId != null,
-          errorText: _itemsError ? l10n.itemsRequired : null,
-          onAdd: () => unawaited(_addItem(warehouseId!)),
-        ),
+        LinesHeader(errorText: _itemsError ? l10n.itemsRequired : null),
         const SizedBox(height: AppSpacing.sm),
-        for (final (index, draft) in _drafts.indexed)
+        if (warehouseId != null)
+          ProductLineFields(
+            key: _fieldsKey,
+            onAdd: _addLine,
+            autofocusProduct: _focusProduct,
+            alreadyAdded: (productId, batchId) =>
+                quantityAlreadyAdded(_lines, productId, batchId),
+            config: ProductLineConfig(
+              batchMode: BatchMode.optional,
+              batchWarehouseId: warehouseId,
+              batchAvailableForExit: true,
+              stockLimit: StockLimit.dispatchable,
+            ),
+          ),
+        const SizedBox(height: AppSpacing.sm),
+        for (final (index, line) in _lines.indexed)
           LineDraftCard(
-            title: draft.name,
-            subtitle: draft.summary,
-            onRemove: () => setState(() => _drafts.removeAt(index)),
+            title: line.product.name,
+            subtitle: line.summary(),
+            onRemove: () =>
+                setState(() => _lines = [..._lines]..removeAt(index)),
           ),
       ],
-    );
-  }
-}
-
-class _ExitItemSheet extends StatefulWidget {
-  const _ExitItemSheet({required this.warehouseId});
-
-  final int warehouseId;
-
-  @override
-  State<_ExitItemSheet> createState() => _ExitItemSheetState();
-}
-
-class _ExitItemSheetState extends State<_ExitItemSheet> {
-  final _key = GlobalKey<ProductLineFieldsState>();
-
-  void _add() {
-    final value = _key.currentState?.validate();
-    if (value == null) return;
-    Navigator.of(context).pop(
-      _ExitDraft(
-        ExitItem(
-          genericProductId: value.product.id,
-          quantity: value.quantity!,
-          batchId: value.batchId,
-        ),
-        value.product.name,
-        value.summary(),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return LineSheet(
-      title: l10n.addItem,
-      onAdd: _add,
-      child: ProductLineFields(
-        key: _key,
-        config: ProductLineConfig(
-          batchMode: BatchMode.optional,
-          batchWarehouseId: widget.warehouseId,
-          batchAvailableForExit: true,
-        ),
-      ),
     );
   }
 }

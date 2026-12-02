@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
+import 'package:sga_bojanini/features/inventory/application/available_quantity.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_controller.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_permissions.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
@@ -49,6 +50,7 @@ class _SingleMovementPageState extends ConsumerState<SingleMovementPage> {
       batchMode: BatchMode.optional,
       batchWarehouseId: warehouseId,
       quantityMode: QuantityMode.nonZero,
+      stockLimit: StockLimit.anyBatch,
     ),
     MovementKind.returnStock => ProductLineConfig(
       needsVariant: true,
@@ -68,6 +70,7 @@ class _SingleMovementPageState extends ConsumerState<SingleMovementPage> {
       locationRequired: true,
       batchMode: BatchMode.required,
       batchWarehouseId: warehouseId,
+      stockLimit: StockLimit.atLocation,
     ),
   };
 

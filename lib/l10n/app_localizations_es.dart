@@ -617,6 +617,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get batchAvailabilityTitle => 'Disponible por lote';
+
+  @override
+  String batchAvailabilityTotal(String quantity) {
+    return 'Total: $quantity';
+  }
+
+  @override
   String batchExpires(String date) {
     return 'Vence $date';
   }
@@ -824,16 +832,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemsTitle => 'Productos';
 
   @override
-  String get addItem => 'Agregar producto';
+  String get transferChooseDestination =>
+      'Elija el almacén destino para agregar productos.';
 
   @override
   String get removeItem => 'Quitar';
 
   @override
   String get itemsRequired => 'Agregue al menos un producto.';
-
-  @override
-  String get selectProduct => 'Seleccionar producto';
 
   @override
   String get selectOption => 'Seleccionar';
@@ -855,6 +861,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get validationNumber => 'Ingrese un número válido.';
+
+  @override
+  String validationExceedsStock(String available) {
+    return 'La cantidad supera el stock disponible ($available).';
+  }
+
+  @override
+  String validationExceedsStockAdded(String added, String remaining) {
+    return 'Ya agregó $added de este producto; solo quedan $remaining disponibles.';
+  }
+
+  @override
+  String get validationStockUnknown =>
+      'No se pudo verificar el stock disponible. Revise la conexión e intente de nuevo.';
 
   @override
   String movementRegisteredDoc(String number) {

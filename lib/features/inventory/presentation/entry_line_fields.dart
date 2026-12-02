@@ -6,10 +6,10 @@ import 'package:sga_bojanini/core/catalog/product_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/warehouse/location_options.dart';
+import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
-import 'package:sga_bojanini/features/inventory/presentation/movement_fields.dart';
-import 'package:sga_bojanini/features/inventory/presentation/movement_form_shell.dart';
+import 'package:sga_bojanini/features/inventory/presentation/product_search_field.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 class EntryDraft {
@@ -26,16 +26,28 @@ class EntryDraft {
   }
 }
 
-class EntryItemSheet extends ConsumerStatefulWidget {
-  const EntryItemSheet({required this.warehouseId, super.key});
+/// Captura de una línea de entrada dentro del formulario: busca el producto y,
+/// al elegirlo, pide ubicación, lote, vencimiento y cantidad. Se reinicia
+/// (cambiando su `key`) después de cada [onAdded].
+class EntryLineFields extends ConsumerStatefulWidget {
+  const EntryLineFields({
+    required this.warehouseId,
+    required this.onAdded,
+    super.key,
+    this.autofocusProduct = false,
+  });
 
   final int warehouseId;
+  final ValueChanged<EntryDraft> onAdded;
+
+  /// El campo de producto toma el foco al mostrarse.
+  final bool autofocusProduct;
 
   @override
-  ConsumerState<EntryItemSheet> createState() => _EntryItemSheetState();
+  ConsumerState<EntryLineFields> createState() => _EntryLineFieldsState();
 }
 
-class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
+class _EntryLineFieldsState extends ConsumerState<EntryLineFields> {
   final _formKey = GlobalKey<FormState>();
   final _lot = TextEditingController();
   final _quantity = TextEditingController();
@@ -65,6 +77,12 @@ class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
     _presentation = null;
   });
 
+  void _clearProduct() => setState(() {
+    _product = null;
+    _variantId = null;
+    _presentation = null;
+  });
+
   void _add() {
     final product = _product;
     setState(() => _productError = product == null);
@@ -73,7 +91,7 @@ class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
     }
     final quantity = double.parse(_quantity.text.trim().replaceAll(',', '.'));
     final presentation = _presentation;
-    Navigator.of(context).pop(
+    widget.onAdded(
       EntryDraft(
         EntryItem(
           productVariantId: _variantId!,
@@ -99,36 +117,34 @@ class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
         ? null
         : ref.watch(presentationsProvider(product.id));
 
-    return LineSheet(
-      title: l10n.addItem,
-      onAdd: _add,
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ProductPickerField(
-              product: product,
-              onPicked: _pickProduct,
-              errorText: _productError ? l10n.validationRequired : null,
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ProductSearchField(
+            product: product,
+            onPicked: _pickProduct,
+            onCleared: _clearProduct,
+            autofocus: widget.autofocusProduct,
+            errorText: _productError ? l10n.validationRequired : null,
+          ),
+          if (product != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            OptionDropdown<int>(
+              label: l10n.fieldVariant,
+              options: {
+                for (final v in product.variants)
+                  v.id: [
+                    v.labBrand,
+                    v.commercialPresentation,
+                  ].whereType<String>().join(' · '),
+              },
+              value: _variantId,
+              onChanged: (value) => setState(() => _variantId = value),
+              validator: (value) =>
+                  value == null ? l10n.validationRequired : null,
             ),
-            if (product != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              OptionDropdown<int>(
-                label: l10n.fieldVariant,
-                options: {
-                  for (final v in product.variants)
-                    v.id: [
-                      v.labBrand,
-                      v.commercialPresentation,
-                    ].whereType<String>().join(' · '),
-                },
-                value: _variantId,
-                onChanged: (value) => setState(() => _variantId = value),
-                validator: (value) =>
-                    value == null ? l10n.validationRequired : null,
-              ),
-            ],
             const SizedBox(height: AppSpacing.md),
             AsyncOptionDropdown<LocationOption>(
               label: l10n.fieldLocation,
@@ -184,7 +200,7 @@ class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
               decoration: InputDecoration(
                 labelText: l10n.fieldQuantity,
                 suffixText:
-                    _presentation?.name ?? product?.baseUnit?.abbreviation,
+                    _presentation?.name ?? product.baseUnit?.abbreviation,
               ),
               validator: (value) {
                 final number = double.tryParse(
@@ -199,8 +215,15 @@ class _EntryItemSheetState extends ConsumerState<EntryItemSheet> {
               controller: _notes,
               decoration: InputDecoration(labelText: l10n.fieldNotes),
             ),
+            const SizedBox(height: AppSpacing.md),
+            BojaniButton(
+              label: l10n.lineAdded,
+              icon: Icons.add,
+              kind: BojaniButtonKind.secondary,
+              onPressed: _add,
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

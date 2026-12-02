@@ -8,7 +8,7 @@ import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_controller.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
-import 'package:sga_bojanini/features/inventory/presentation/entry_item_sheet.dart';
+import 'package:sga_bojanini/features/inventory/presentation/entry_line_fields.dart';
 import 'package:sga_bojanini/features/inventory/presentation/movement_form_shell.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -27,6 +27,12 @@ class _EntryFormPageState extends ConsumerState<EntryFormPage> {
   final _drafts = <EntryDraft>[];
   bool _itemsError = false;
 
+  /// Cambia al agregar una línea para dejar el formulario de línea en blanco.
+  int _lineEpoch = 0;
+
+  /// Tras agregar una línea, el buscador nuevo toma el foco.
+  bool get _focusProduct => _lineEpoch > 0;
+
   @override
   void dispose() {
     _invoice.dispose();
@@ -35,20 +41,11 @@ class _EntryFormPageState extends ConsumerState<EntryFormPage> {
     super.dispose();
   }
 
-  Future<void> _addItem(int warehouseId) async {
-    final draft = await showModalBottomSheet<EntryDraft>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => EntryItemSheet(warehouseId: warehouseId),
-    );
-    if (draft != null) {
-      setState(() {
-        _drafts.add(draft);
-        _itemsError = false;
-      });
-    }
-  }
+  void _addItem(EntryDraft draft) => setState(() {
+    _drafts.add(draft);
+    _lineEpoch++;
+    _itemsError = false;
+  });
 
   Future<void> _submit(int warehouseId) async {
     final l10n = AppLocalizations.of(context);
@@ -118,11 +115,15 @@ class _EntryFormPageState extends ConsumerState<EntryFormPage> {
           decoration: InputDecoration(labelText: l10n.fieldReasonOptional),
         ),
         const SizedBox(height: AppSpacing.lg),
-        LinesHeader(
-          enabled: warehouseId != null,
-          errorText: _itemsError ? l10n.itemsRequired : null,
-          onAdd: () => _addItem(warehouseId!),
-        ),
+        LinesHeader(errorText: _itemsError ? l10n.itemsRequired : null),
+        const SizedBox(height: AppSpacing.sm),
+        if (warehouseId != null)
+          EntryLineFields(
+            key: ValueKey(_lineEpoch),
+            autofocusProduct: _focusProduct,
+            warehouseId: warehouseId,
+            onAdded: _addItem,
+          ),
         const SizedBox(height: AppSpacing.sm),
         for (final (index, draft) in _drafts.indexed)
           LineDraftCard(

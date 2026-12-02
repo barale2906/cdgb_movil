@@ -3,13 +3,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 
-import 'package:sga_bojanini/features/inventory/presentation/movement_fields.dart';
-
 import '../../helpers/app_harness.dart';
 import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/fixtures.dart';
 
 const _base = ['stock.ver', 'almacenes.ver', 'generic-products.ver'];
+
+/// Lotes vigentes `(número, saldo)` en orden de vencimiento.
+Map<String, dynamic> _batchesBody(List<(String, num)> lots) => {
+  'success': true,
+  'message': 'OK',
+  'data': [
+    for (final (index, lot) in lots.indexed)
+      {
+        'id': 100 + index,
+        'product_variant_id': 50,
+        'lot_number': lot.$1,
+        'expiration_date': '2027-0${index + 1}-01',
+        'quantity_available': lot.$2,
+        'status': 'active',
+      },
+  ],
+};
+
+Map<String, dynamic> _productDetail(String productType) {
+  final detail = fixture('catalog/product_detail_response.json');
+  (detail['data'] as Map<String, dynamic>)['product_type'] = productType;
+  return detail;
+}
 
 void main() {
   late AppHarness harness;
@@ -19,8 +40,11 @@ void main() {
   Future<void> open(
     WidgetTester tester,
     List<String> permissions,
-    String typeLabel,
-  ) async {
+    String typeLabel, {
+    String productType = 'kit',
+    Map<String, dynamic>? batches,
+    Map<String, dynamic>? products,
+  }) async {
     tester.view
       ..physicalSize = const Size(800, 2600)
       ..devicePixelRatio = 1;
@@ -36,12 +60,17 @@ void main() {
       ..on(
         'GET',
         '/generic-products',
-        body: fixture('catalog/products_list_response.json'),
+        body: products ?? fixture('catalog/products_list_response.json'),
       )
+      ..on('GET', '/generic-products/5', body: _productDetail(productType))
       ..on(
         'GET',
-        '/generic-products/5',
-        body: fixture('catalog/product_detail_response.json'),
+        '/generic-products/5/kit-availability',
+        body: {
+          'success': true,
+          'message': 'OK',
+          'data': {'available_kits': 7},
+        },
       )
       ..on(
         'GET',
@@ -51,7 +80,7 @@ void main() {
       ..on(
         'GET',
         '/generic-products/5/batches',
-        body: fixture('inventory/batches_response.json'),
+        body: batches ?? fixture('inventory/batches_response.json'),
       )
       ..on(
         'GET',
@@ -78,9 +107,20 @@ void main() {
   }
 
   Future<void> pickProduct(WidgetTester tester) async {
-    await tester.tap(find.byType(ProductPickerField));
+    // El buscador es un campo del formulario: se escribe y se elige la
+    // coincidencia que aparece debajo.
+    await tester.enterText(find.widgetWithText(TextField, 'Producto'), 'gasa');
+    await tester.pump(const Duration(milliseconds: 400));
     await AppHarness.settle(tester);
-    await tester.tap(find.text('Gasa estéril 10x10'));
+    // La tarjeta de una línea ya agregada también es un ListTile (sin toque).
+    await tester.tap(
+      find.ancestor(
+        of: find.text('Gasa estéril 10x10'),
+        matching: find.byWidgetPredicate(
+          (w) => w is ListTile && w.onTap != null,
+        ),
+      ),
+    );
     await AppHarness.settle(tester);
   }
 
@@ -106,8 +146,6 @@ void main() {
 
   group('entrada', () {
     Future<void> fillItem(WidgetTester tester) async {
-      await tester.tap(find.text('Agregar producto'));
-      await AppHarness.settle(tester);
       await pickProduct(tester);
       await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
       await typeInto(tester, 'Número de lote', 'L-NUEVO');
@@ -164,14 +202,74 @@ void main() {
 
     testWidgets('la hoja valida los campos obligatorios', (tester) async {
       await open(tester, ['movimientos.entrada'], 'Entrada');
-      await tester.tap(find.text('Agregar producto'));
-      await AppHarness.settle(tester);
+      await pickProduct(tester);
 
       await tester.tap(find.text('Agregar').last);
       await AppHarness.settle(tester);
 
       expect(find.text('Este campo es obligatorio.'), findsWidgets);
       expect(find.text('Ingrese un número válido.'), findsOneWidget);
+    });
+
+    testWidgets('el buscador es un campo del formulario, sin botón', (
+      tester,
+    ) async {
+      await open(tester, ['movimientos.entrada'], 'Entrada');
+
+      expect(find.widgetWithText(TextField, 'Producto'), findsOneWidget);
+      expect(find.text('Agregar producto'), findsNothing);
+      expect(find.text('Cantidad'), findsNothing, reason: 'aún sin producto');
+      expect(find.text('Gasa estéril 10x10'), findsNothing);
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Producto'),
+        'gasa',
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await AppHarness.settle(tester);
+      expect(
+        find.widgetWithText(ListTile, 'Gasa estéril 10x10'),
+        findsOneWidget,
+        reason: 'las coincidencias aparecen al escribir',
+      );
+      expect(find.text('Cantidad'), findsNothing);
+
+      await tester.tap(find.widgetWithText(ListTile, 'Gasa estéril 10x10'));
+      await AppHarness.settle(tester);
+
+      expect(find.widgetWithText(ListTile, 'Gasa estéril 10x10'), findsNothing);
+      expect(find.text('Cantidad'), findsOneWidget);
+    });
+
+    testWidgets('sin coincidencias lo avisa', (tester) async {
+      await open(
+        tester,
+        ['movimientos.entrada'],
+        'Entrada',
+        products: {'success': true, 'message': 'OK', 'data': <Object>[]},
+      );
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Producto'),
+        'zzz',
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      await AppHarness.settle(tester);
+
+      expect(find.text('No se encontraron productos.'), findsOneWidget);
+    });
+
+    testWidgets('borrar el producto elegido vuelve a mostrar el buscador', (
+      tester,
+    ) async {
+      await open(tester, ['movimientos.entrada'], 'Entrada');
+      await pickProduct(tester);
+
+      await tester.tap(find.byTooltip('Borrar búsqueda'));
+      await AppHarness.settle(tester);
+
+      expect(find.text('Cantidad'), findsNothing);
+      expect(find.widgetWithText(TextField, 'Producto'), findsOneWidget);
     });
 
     testWidgets('con presentación envía la cantidad en la presentación', (
@@ -184,8 +282,6 @@ void main() {
         status: 201,
         body: fixture('inventory/document_response.json'),
       );
-      await tester.tap(find.text('Agregar producto'));
-      await AppHarness.settle(tester);
       await pickProduct(tester);
       await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
       await typeInto(tester, 'Número de lote', 'L-P');
@@ -260,8 +356,6 @@ void main() {
       );
 
       await pickOption(tester, 'Centro de costo', 'URG · Urgencias');
-      await tester.tap(find.text('Agregar producto'));
-      await AppHarness.settle(tester);
       await pickProduct(tester);
       await typeInto(tester, 'Cantidad', '3');
       await tester.tap(find.text('Agregar').last);
@@ -282,6 +376,215 @@ void main() {
         reason: 'abre el detalle pendiente',
       );
       expect(find.text('SAL-2026-000123'), findsWidgets);
+    });
+
+    Future<void> addQuantity(WidgetTester tester, String quantity) async {
+      await pickProduct(tester);
+      await typeInto(tester, 'Cantidad', quantity);
+      await tester.tap(find.text('Agregar').last);
+      await AppHarness.settle(tester);
+    }
+
+    testWidgets('no deja agregar más unidades que el saldo de los lotes', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+      );
+
+      await addQuantity(tester, '41');
+      expect(
+        find.text('La cantidad supera el stock disponible (40).'),
+        findsOneWidget,
+      );
+
+      await typeInto(tester, 'Cantidad', '40');
+      await tester.tap(find.text('Agregar').last);
+      await AppHarness.settle(tester);
+      expect(find.textContaining('supera el stock'), findsNothing);
+      expect(find.text('Gasa estéril 10x10'), findsOneWidget);
+    });
+
+    testWidgets('muestra las unidades disponibles de cada lote vigente', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+      );
+      await pickProduct(tester);
+
+      expect(find.text('Disponible por lote'), findsOneWidget);
+      expect(find.text('Total: 40 und'), findsOneWidget);
+      expect(find.text('L-2026-01'), findsOneWidget);
+      expect(find.text('40 und'), findsOneWidget);
+      expect(find.text('L-2025-09'), findsNothing, reason: 'lote vencido');
+    });
+
+    testWidgets('en un kit el límite son los kits que se pueden armar', (
+      tester,
+    ) async {
+      await open(tester, ['movimientos.salida', 'centros_costo.ver'], 'Salida');
+
+      await addQuantity(tester, '8');
+
+      expect(
+        find.text('La cantidad supera el stock disponible (7).'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('unifica el mismo producto y valida la suma acumulada', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+      );
+      await addQuantity(tester, '30');
+
+      await addQuantity(tester, '11');
+      expect(
+        find.text('Ya agregó 30 de este producto; solo quedan 10 disponibles.'),
+        findsOneWidget,
+      );
+
+      await typeInto(tester, 'Cantidad', '10');
+      await tester.tap(find.text('Agregar').last);
+      await AppHarness.settle(tester);
+
+      expect(find.text('Gasa estéril 10x10'), findsOneWidget);
+      expect(
+        find.text('40 · L-2026-01'),
+        findsOneWidget,
+        reason: 'una sola línea del mismo lote: 30 + 10',
+      );
+    });
+
+    testWidgets('sin lote elegido reparte entre lotes y muestra de cuál sale', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+        batches: _batchesBody([('L-A', 10), ('L-B', 12)]),
+      );
+
+      await addQuantity(tester, '15');
+      expect(find.text('10 · L-A'), findsOneWidget);
+      expect(find.text('5 · L-B'), findsOneWidget);
+
+      await addQuantity(tester, '7');
+      expect(find.text('10 · L-A'), findsOneWidget);
+      expect(
+        find.text('12 · L-B'),
+        findsOneWidget,
+        reason: 'mismo lote: 5 + 7',
+      );
+
+      await addQuantity(tester, '1');
+      expect(
+        find.text('Ya agregó 22 de este producto; solo quedan 0 disponibles.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('envía el lote que sale al registrar', (tester) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+        batches: _batchesBody([('L-A', 10), ('L-B', 12)]),
+      );
+      harness.adapter.on(
+        'POST',
+        '/movements/exit',
+        status: 201,
+        body: fixture('inventory/document_response.json'),
+      );
+      await pickOption(tester, 'Centro de costo', 'URG · Urgencias');
+      await addQuantity(tester, '15');
+
+      await tester.tap(find.text('Registrar'));
+      await AppHarness.settle(tester);
+
+      final body =
+          harness.adapter.callsTo('POST', '/movements/exit').single.data as Map;
+      expect(body['items'], [
+        {'generic_product_id': 5, 'quantity': 10.0, 'batch_id': 100},
+        {'generic_product_id': 5, 'quantity': 5.0, 'batch_id': 101},
+      ]);
+    });
+
+    testWidgets('con lote elegido solo suma ese lote', (tester) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+        batches: _batchesBody([('L-A', 10), ('L-B', 12)]),
+      );
+      await pickProduct(tester);
+      await pickOption(tester, 'Lote', 'L-B · 12');
+      await typeInto(tester, 'Cantidad', '13');
+      await tester.tap(find.text('Agregar').last);
+      await AppHarness.settle(tester);
+
+      expect(
+        find.text('La cantidad supera el stock disponible (12).'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('al agregar, el foco vuelve al buscador de producto', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.salida', 'centros_costo.ver'],
+        'Salida',
+        productType: 'simple',
+      );
+      // «Motivo» fue el último campo enfocado antes de buscar el producto.
+      await typeInto(tester, 'Motivo (opcional)', 'Prueba');
+      await addQuantity(tester, '3');
+
+      final search = tester.widget<EditableText>(
+        find.descendant(
+          of: find.widgetWithText(TextField, 'Producto'),
+          matching: find.byType(EditableText),
+        ),
+      );
+      expect(search.focusNode.hasFocus, isTrue);
+      expect(
+        search.controller.text,
+        isEmpty,
+        reason: 'listo para el siguiente',
+      );
+    });
+
+    testWidgets('en un kit también acumula las cantidades repetidas', (
+      tester,
+    ) async {
+      await open(tester, ['movimientos.salida', 'centros_costo.ver'], 'Salida');
+      await addQuantity(tester, '5');
+
+      await addQuantity(tester, '3');
+
+      expect(
+        find.text('Ya agregó 5 de este producto; solo quedan 2 disponibles.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('el documento del paciente solo aparece con centro externo', (
@@ -309,8 +612,6 @@ void main() {
         ),
       );
       await pickOption(tester, 'Centro de costo', 'URG · Urgencias');
-      await tester.tap(find.text('Agregar producto'));
-      await AppHarness.settle(tester);
       await pickProduct(tester);
       await typeInto(tester, 'Cantidad', '1');
       await tester.tap(find.text('Agregar').last);
@@ -341,6 +642,41 @@ void main() {
       );
       expect(find.text('Este campo es obligatorio.'), findsWidgets);
       expect(harness.adapter.callsTo('POST', '/movements/adjustment'), isEmpty);
+    });
+
+    testWidgets('un ajuste negativo no puede superar el stock del almacén', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.ajuste'],
+        'Ajuste',
+        productType: 'simple',
+      );
+      await pickProduct(tester);
+      await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
+      await typeInto(tester, 'Cantidad (negativa para restar)', '-43');
+      await typeInto(tester, 'Motivo', 'Conteo físico');
+
+      await tester.tap(find.text('Registrar'));
+      await AppHarness.settle(tester);
+
+      expect(
+        find.text('La cantidad supera el stock disponible (42).'),
+        findsOneWidget,
+      );
+      expect(harness.adapter.callsTo('POST', '/movements/adjustment'), isEmpty);
+    });
+
+    testWidgets('pide solo el producto hasta elegirlo', (tester) async {
+      await open(tester, ['movimientos.ajuste'], 'Ajuste');
+
+      expect(find.widgetWithText(TextField, 'Producto'), findsOneWidget);
+      expect(find.text('Cantidad (negativa para restar)'), findsNothing);
+
+      await pickProduct(tester);
+
+      expect(find.text('Cantidad (negativa para restar)'), findsOneWidget);
     });
 
     testWidgets('registra un ajuste negativo', (tester) async {
@@ -389,8 +725,6 @@ void main() {
           );
 
         await pickOption(tester, 'Almacén destino', 'Farmacia');
-        await tester.tap(find.text('Agregar producto'));
-        await AppHarness.settle(tester);
         await pickProduct(tester);
         await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
         await typeInto(tester, 'Cantidad', '4');
@@ -413,15 +747,44 @@ void main() {
       },
     );
 
-    testWidgets('no se puede agregar productos sin elegir destino', (
+    testWidgets('no deja trasladar más de lo disponible en el origen', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.transferir'],
+        'Traslado',
+        productType: 'simple',
+      );
+      harness.adapter.on(
+        'GET',
+        '/warehouses/2/capacity',
+        body: fixture('warehouse/capacity_response.json'),
+      );
+      await pickOption(tester, 'Almacén destino', 'Farmacia');
+      await pickProduct(tester);
+      await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
+
+      await typeInto(tester, 'Cantidad', '41');
+      await tester.tap(find.text('Agregar').last);
+      await AppHarness.settle(tester);
+
+      expect(
+        find.text('La cantidad supera el stock disponible (40).'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sin destino no muestra el buscador y lo explica', (
       tester,
     ) async {
       await open(tester, ['movimientos.transferir'], 'Traslado');
 
-      await tester.tap(find.text('Agregar producto'), warnIfMissed: false);
-      await AppHarness.settle(tester);
-
-      expect(find.text('Seleccionar producto'), findsNothing);
+      expect(find.widgetWithText(TextField, 'Producto'), findsNothing);
+      expect(
+        find.text('Elija el almacén destino para agregar productos.'),
+        findsOneWidget,
+      );
     });
   });
 
@@ -476,6 +839,29 @@ void main() {
       expect(body['location_id'], 100);
       expect(body['quantity'], 1.0);
       expect(body['reason'], 'Rotura');
+    });
+
+    testWidgets('pérdida: no puede superar el saldo del lote', (tester) async {
+      await open(
+        tester,
+        ['movimientos.baja'],
+        'Pérdida',
+        productType: 'simple',
+      );
+      await pickProduct(tester);
+      await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
+      await pickOption(tester, 'Lote', 'L-2026-01 · 40');
+      await typeInto(tester, 'Cantidad', '41');
+      await typeInto(tester, 'Motivo', 'Rotura');
+
+      await tester.tap(find.text('Registrar'));
+      await AppHarness.settle(tester);
+
+      expect(
+        find.text('La cantidad supera el stock disponible (40).'),
+        findsOneWidget,
+      );
+      expect(harness.adapter.callsTo('POST', '/movements/loss'), isEmpty);
     });
 
     testWidgets('devolución: el lote y la ubicación son opcionales', (

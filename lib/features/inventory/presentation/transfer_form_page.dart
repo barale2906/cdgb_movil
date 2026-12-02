@@ -8,19 +8,13 @@ import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
+import 'package:sga_bojanini/features/inventory/application/available_quantity.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_controller.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
+import 'package:sga_bojanini/features/inventory/presentation/line_drafts.dart';
 import 'package:sga_bojanini/features/inventory/presentation/movement_form_shell.dart';
 import 'package:sga_bojanini/features/inventory/presentation/product_line_fields.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
-
-class _TransferDraft {
-  const _TransferDraft(this.item, this.name, this.summary);
-
-  final TransferItem item;
-  final String name;
-  final String summary;
-}
 
 /// Traslado del almacén activo a otro; queda pendiente de firma.
 class TransferFormPage extends ConsumerStatefulWidget {
@@ -33,7 +27,13 @@ class TransferFormPage extends ConsumerStatefulWidget {
 class _TransferFormPageState extends ConsumerState<TransferFormPage> {
   final _formKey = GlobalKey<FormState>();
   final _reason = TextEditingController();
-  final _drafts = <_TransferDraft>[];
+  var _lines = <ProductLineValue>[];
+
+  /// Se renueva al agregar una línea para dejar sus campos en blanco.
+  var _fieldsKey = GlobalKey<ProductLineFieldsState>();
+
+  /// Tras agregar una línea, el buscador nuevo toma el foco.
+  var _focusProduct = false;
   WarehouseSummary? _destination;
   bool _itemsError = false;
 
@@ -43,26 +43,22 @@ class _TransferFormPageState extends ConsumerState<TransferFormPage> {
     super.dispose();
   }
 
-  Future<void> _addItem(int fromId, int toId) async {
-    final draft = await showModalBottomSheet<_TransferDraft>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => _TransferItemSheet(fromId: fromId, toId: toId),
-    );
-    if (draft != null) {
-      setState(() {
-        _drafts.add(draft);
-        _itemsError = false;
-      });
-    }
+  void _addLine() {
+    final newLines = _fieldsKey.currentState?.validateLines();
+    if (newLines == null) return;
+    setState(() {
+      _lines = addOrMergeLines(_lines, newLines);
+      _fieldsKey = GlobalKey<ProductLineFieldsState>();
+      _focusProduct = true;
+      _itemsError = false;
+    });
   }
 
   Future<void> _submit(int fromId) async {
     final l10n = AppLocalizations.of(context);
     final valid = _formKey.currentState?.validate() ?? false;
-    setState(() => _itemsError = _drafts.isEmpty);
-    if (!valid || _drafts.isEmpty) return;
+    setState(() => _itemsError = _lines.isEmpty);
+    if (!valid || _lines.isEmpty) return;
     final document = await ref
         .read(movementControllerProvider.notifier)
         .transfer(
@@ -70,7 +66,15 @@ class _TransferFormPageState extends ConsumerState<TransferFormPage> {
             warehouseFromId: fromId,
             warehouseToId: _destination!.id,
             reason: _reason.text.trim().isEmpty ? null : _reason.text.trim(),
-            items: [for (final draft in _drafts) draft.item],
+            items: [
+              for (final line in _lines)
+                TransferItem(
+                  productVariantId: line.variantId!,
+                  locationToId: line.locationId!,
+                  quantity: line.quantity!,
+                  batchId: line.batchId,
+                ),
+            ],
           ),
         );
     if (document == null || !mounted) return;
@@ -120,7 +124,9 @@ class _TransferFormPageState extends ConsumerState<TransferFormPage> {
                 onRetry: () => ref.invalidate(warehousesProvider),
                 onChanged: (value) => setState(() {
                   _destination = value;
-                  _drafts.clear();
+                  _lines = [];
+                  _fieldsKey = GlobalKey<ProductLineFieldsState>();
+                  _focusProduct = false;
                 }),
                 validator: (value) =>
                     value == null ? l10n.validationRequired : null,
@@ -136,71 +142,37 @@ class _TransferFormPageState extends ConsumerState<TransferFormPage> {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        LinesHeader(
-          enabled: fromId != null && destination != null,
-          errorText: _itemsError ? l10n.itemsRequired : null,
-          onAdd: () => unawaited(_addItem(fromId!, destination!.id)),
-        ),
+        LinesHeader(errorText: _itemsError ? l10n.itemsRequired : null),
         const SizedBox(height: AppSpacing.sm),
-        for (final (index, draft) in _drafts.indexed)
+        if (fromId != null && destination != null)
+          ProductLineFields(
+            key: _fieldsKey,
+            onAdd: _addLine,
+            autofocusProduct: _focusProduct,
+            alreadyAdded: (productId, batchId) =>
+                quantityAlreadyAdded(_lines, productId, batchId),
+            config: ProductLineConfig(
+              needsVariant: true,
+              // Las ubicaciones son las del almacén destino.
+              locationWarehouseId: destination.id,
+              locationRequired: true,
+              batchMode: BatchMode.optional,
+              batchWarehouseId: fromId,
+              batchAvailableForExit: true,
+              stockLimit: StockLimit.dispatchable,
+            ),
+          )
+        else
+          Text(l10n.transferChooseDestination),
+        const SizedBox(height: AppSpacing.sm),
+        for (final (index, line) in _lines.indexed)
           LineDraftCard(
-            title: draft.name,
-            subtitle: draft.summary,
-            onRemove: () => setState(() => _drafts.removeAt(index)),
+            title: line.product.name,
+            subtitle: line.summary(),
+            onRemove: () =>
+                setState(() => _lines = [..._lines]..removeAt(index)),
           ),
       ],
-    );
-  }
-}
-
-class _TransferItemSheet extends StatefulWidget {
-  const _TransferItemSheet({required this.fromId, required this.toId});
-
-  final int fromId;
-  final int toId;
-
-  @override
-  State<_TransferItemSheet> createState() => _TransferItemSheetState();
-}
-
-class _TransferItemSheetState extends State<_TransferItemSheet> {
-  final _key = GlobalKey<ProductLineFieldsState>();
-
-  void _add() {
-    final value = _key.currentState?.validate();
-    if (value == null) return;
-    Navigator.of(context).pop(
-      _TransferDraft(
-        TransferItem(
-          productVariantId: value.variantId!,
-          locationToId: value.locationId!,
-          quantity: value.quantity!,
-          batchId: value.batchId,
-        ),
-        value.product.name,
-        value.summary(),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return LineSheet(
-      title: l10n.addItem,
-      onAdd: _add,
-      child: ProductLineFields(
-        key: _key,
-        config: ProductLineConfig(
-          needsVariant: true,
-          // Las ubicaciones son las del almacén destino.
-          locationWarehouseId: widget.toId,
-          locationRequired: true,
-          batchMode: BatchMode.optional,
-          batchWarehouseId: widget.fromId,
-          batchAvailableForExit: true,
-        ),
-      ),
     );
   }
 }
