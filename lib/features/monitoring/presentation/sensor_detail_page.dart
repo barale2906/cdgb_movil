@@ -11,10 +11,13 @@ import 'package:sga_bojanini/core/widgets/choice_filter_bar.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
+import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/monitoring/application/monitoring_providers.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/monitoring_labels.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/register_reading_sheet.dart';
+import 'package:sga_bojanini/features/monitoring/presentation/sensor_menu.dart';
+import 'package:sga_bojanini/features/monitoring/presentation/sensor_paths.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/sensor_readings_section.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/trend_card.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -38,7 +41,12 @@ class _SensorDetailPageState extends ConsumerState<SensorDetailPage> {
     final l10n = AppLocalizations.of(context);
     final sensor = ref.watch(sensorProvider(widget.sensorId));
     return Scaffold(
-      appBar: AppBar(title: Text(sensor.value?.name ?? l10n.sensorDetailTitle)),
+      appBar: AppBar(
+        title: Text(sensor.value?.name ?? l10n.sensorDetailTitle),
+        actions: [
+          if (sensor.value case final data?) SensorMenu(sensor: data),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -56,7 +64,8 @@ class _SensorDetailPageState extends ConsumerState<SensorDetailPage> {
                     ref
                       ..invalidate(sensorsProvider)
                       ..invalidate(readingsProvider)
-                      ..invalidate(trendProvider);
+                      ..invalidate(trendProvider)
+                      ..invalidate(controlChartProvider);
                   },
                   child: _Content(
                     sensor: data,
@@ -124,6 +133,11 @@ class _Content extends ConsumerWidget {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,
                   children: [
+                    if (!sensor.isActive)
+                      StatusChip(
+                        label: l10n.statusInactive,
+                        kind: StatusKind.info,
+                      ),
                     if (value != null && sensor.hasLimits)
                       RangeChip(outOfRange: sensor.isOutOfRange(value)),
                     if (sensor.calibration != null)
@@ -164,11 +178,7 @@ class _Content extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         if (permissions.can('lecturas.ver')) ...[
           ChoiceFilterBar<MonitoringPeriod>(
-            options: {
-              MonitoringPeriod.day: l10n.periodDay,
-              MonitoringPeriod.week: l10n.periodWeek,
-              MonitoringPeriod.month: l10n.periodMonth,
-            },
+            options: periodLabels(l10n),
             selected: period,
             onSelected: onPeriod,
           ),
@@ -177,6 +187,13 @@ class _Content extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           TrendCard(range: range),
           const SizedBox(height: AppSpacing.md),
+          BojaniButton(
+            label: l10n.controlTitle,
+            icon: Icons.stacked_line_chart,
+            kind: BojaniButtonKind.secondary,
+            onPressed: () => context.push(SensorPaths.control(sensor.id)),
+          ),
+          const SizedBox(height: AppSpacing.sm),
           BojaniButton(
             label: l10n.readingsExportAction,
             icon: Icons.table_chart_outlined,
@@ -189,8 +206,7 @@ class _Content extends ConsumerWidget {
           label: l10n.calibrationsTitle,
           icon: Icons.verified_outlined,
           kind: BojaniButtonKind.secondary,
-          onPressed: () =>
-              context.push('/monitoring/sensors/${sensor.id}/calibrations'),
+          onPressed: () => context.push(SensorPaths.calibrations(sensor.id)),
         ),
         if (permissions.can('reglas_alerta.ver')) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -198,8 +214,7 @@ class _Content extends ConsumerWidget {
             label: l10n.alertRulesTitle,
             icon: Icons.rule,
             kind: BojaniButtonKind.secondary,
-            onPressed: () =>
-                context.push('/monitoring/sensors/${sensor.id}/alert-rules'),
+            onPressed: () => context.push(SensorPaths.alertRules(sensor.id)),
           ),
         ],
         if (permissions.can('reportes.ver')) ...[

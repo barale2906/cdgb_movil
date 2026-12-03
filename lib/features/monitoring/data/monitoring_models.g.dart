@@ -10,6 +10,8 @@ _SensorZone _$SensorZoneFromJson(Map<String, dynamic> json) => _SensorZone(
   id: (json['id'] as num).toInt(),
   name: json['name'] as String?,
   code: json['code'] as String?,
+  type: json['type'] as String?,
+  warehouseId: (json['warehouse_id'] as num?)?.toInt(),
   tempMin: const DoubleConverter().fromJson(json['temp_min']),
   tempMax: const DoubleConverter().fromJson(json['temp_max']),
   humidityMin: const DoubleConverter().fromJson(json['humidity_min']),
@@ -22,6 +24,8 @@ Map<String, dynamic> _$SensorZoneToJson(_SensorZone instance) =>
       'id': instance.id,
       'name': instance.name,
       'code': instance.code,
+      'type': instance.type,
+      'warehouse_id': instance.warehouseId,
       'temp_min': const DoubleConverter().toJson(instance.tempMin),
       'temp_max': const DoubleConverter().toJson(instance.tempMax),
       'humidity_min': const DoubleConverter().toJson(instance.humidityMin),
@@ -68,6 +72,7 @@ _Sensor _$SensorFromJson(Map<String, dynamic> json) => _Sensor(
       : const SensorTypeConverter().fromJson(json['type']),
   unit: json['unit'] as String? ?? '',
   code: json['code'] as String?,
+  zoneId: (json['zone_id'] as num?)?.toInt(),
   isActive: json['is_active'] as bool? ?? true,
   zone: json['zone'] == null
       ? null
@@ -86,6 +91,7 @@ Map<String, dynamic> _$SensorToJson(_Sensor instance) => <String, dynamic>{
   'type': const SensorTypeConverter().toJson(instance.type),
   'unit': instance.unit,
   'code': instance.code,
+  'zone_id': instance.zoneId,
   'is_active': instance.isActive,
   'zone': instance.zone?.toJson(),
   'calibration': instance.calibration?.toJson(),
@@ -162,6 +168,13 @@ Map<String, dynamic> _$TrendAnalysisToJson(_TrendAnalysis instance) =>
       'linear_regression': instance.linearRegression?.toJson(),
     };
 
+_CertificateUploader _$CertificateUploaderFromJson(Map<String, dynamic> json) =>
+    _CertificateUploader(name: json['name'] as String?);
+
+Map<String, dynamic> _$CertificateUploaderToJson(
+  _CertificateUploader instance,
+) => <String, dynamic>{'name': instance.name};
+
 _CalibrationCertificate _$CalibrationCertificateFromJson(
   Map<String, dynamic> json,
 ) => _CalibrationCertificate(
@@ -175,6 +188,12 @@ _CalibrationCertificate _$CalibrationCertificateFromJson(
   status: json['status'] as String? ?? '',
   statusLabel: json['status_label'] as String?,
   originalName: json['original_name'] as String?,
+  notes: json['notes'] as String?,
+  uploadedBy: json['uploaded_by'] == null
+      ? null
+      : CertificateUploader.fromJson(
+          json['uploaded_by'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$CalibrationCertificateToJson(
@@ -190,6 +209,8 @@ Map<String, dynamic> _$CalibrationCertificateToJson(
   'status': instance.status,
   'status_label': instance.statusLabel,
   'original_name': instance.originalName,
+  'notes': instance.notes,
+  'uploaded_by': instance.uploadedBy?.toJson(),
 };
 
 _AlertRule _$AlertRuleFromJson(Map<String, dynamic> json) => _AlertRule(

@@ -8,9 +8,6 @@ import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
 import 'package:sga_bojanini/features/assets/data/asset_document.dart';
 
-/// Tamaño máximo de un adjunto (el servidor rechaza más de 10 MB).
-const int maxDocumentBytes = 10 * 1024 * 1024;
-
 /// Documentos de un activo: manuales, facturas, certificados, fotos…
 class DocumentsRepository {
   const DocumentsRepository(this._dio);

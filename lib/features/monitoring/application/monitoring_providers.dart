@@ -6,6 +6,7 @@ import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/monitoring/data/alert_rule_request.dart';
+import 'package:sga_bojanini/features/monitoring/data/control_chart.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_repository.dart';
 
@@ -73,6 +74,18 @@ final FutureProviderFamily<TrendAnalysis, SensorRange> trendProvider =
       return ref
           .watch(monitoringRepositoryProvider)
           .trend(key.sensorId, from: now.subtract(key.period.length), to: now);
+    });
+
+final FutureProviderFamily<ControlChart, SensorRange> controlChartProvider =
+    FutureProvider.autoDispose.family<ControlChart, SensorRange>((ref, key) {
+      final now = ColombiaTime.now(ref.watch(clockProvider));
+      return ref
+          .watch(monitoringRepositoryProvider)
+          .controlChart(
+            key.sensorId,
+            from: now.subtract(key.period.length),
+            to: now,
+          );
     });
 
 final FutureProviderFamily<List<CalibrationCertificate>, int>
@@ -147,7 +160,8 @@ class RegisterReadingController extends SubmissionNotifier {
       ref
         ..invalidate(sensorsProvider)
         ..invalidate(readingsProvider)
-        ..invalidate(trendProvider);
+        ..invalidate(trendProvider)
+        ..invalidate(controlChartProvider);
     }
     return result;
   }

@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "message": "Detalle de la ubicación",
+  "data": { "id": 100, "zone_id": 10, "name": "Estante A1", "code": "A1", "volume_cm3": "500000.00", "max_weight_kg": 200, "description": null, "is_active": true }
+}

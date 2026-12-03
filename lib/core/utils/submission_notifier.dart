@@ -9,6 +9,12 @@ class SubmissionState {
 
   final bool isSubmitting;
   final ApiException? error;
+
+  /// Mensaje del servidor para el campo [field] (422), si lo hay.
+  String? fieldError(String field) => switch (error) {
+    final ValidationException invalid => invalid.firstErrorFor(field),
+    _ => null,
+  };
 }
 
 /// Base de los controladores de formularios: bloquea envíos simultáneos y

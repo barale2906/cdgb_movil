@@ -7,13 +7,13 @@ import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/clock/clock.dart';
 import 'package:sga_bojanini/core/config/app_environment.dart';
 import 'package:sga_bojanini/core/config/app_environment_provider.dart';
-import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/file_sharer.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/api_error_message.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
+import 'package:sga_bojanini/core/widgets/attachment_source_sheet.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/confirm_dialog.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
@@ -86,44 +86,8 @@ class AssetDocumentsTab extends ConsumerWidget {
   }
 
   Future<void> _chooseSource(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final picker = ref.read(filePickerProvider);
-    final choice = await showModalBottomSheet<Future<PickedFile?> Function()>(
-      context: context,
-      builder: (_) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
-              title: Text(l10n.assetDocumentTakePhoto),
-              onTap: () => Navigator.of(context).pop(picker.takePhoto),
-            ),
-            ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: Text(l10n.assetDocumentGallery),
-              onTap: () => Navigator.of(context).pop(picker.pickPhoto),
-            ),
-            ListTile(
-              leading: const Icon(Icons.attach_file),
-              title: Text(l10n.assetDocumentFile),
-              onTap: () => Navigator.of(context).pop(picker.pickDocument),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (choice == null || !context.mounted) return;
-    final file = await choice();
+    final file = await pickAttachment(context, ref);
     if (file == null || !context.mounted) return;
-    if (file.bytes.length > maxDocumentBytes) {
-      AppSnackbar.show(
-        context,
-        l10n.assetDocumentTooLarge,
-        kind: AppSnackbarKind.warning,
-      );
-      return;
-    }
     await context.push('/assets/$assetId/documents/new', extra: file);
   }
 }

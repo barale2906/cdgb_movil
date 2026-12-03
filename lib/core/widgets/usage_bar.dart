@@ -45,17 +45,23 @@ class UsageBar extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(child: Text(label, style: textTheme.labelMedium)),
-                if (valueText != null)
-                  Text(
-                    '$valueText · $levelText',
-                    style: textTheme.labelMedium?.copyWith(
-                      color: palette?.text,
+            // El nivel baja a otra línea si no cabe (texto ampliado).
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: AppSpacing.sm,
+                children: [
+                  Text(label, style: textTheme.labelMedium),
+                  if (valueText != null)
+                    Text(
+                      '$valueText · $levelText',
+                      style: textTheme.labelMedium?.copyWith(
+                        color: palette?.text,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: AppSpacing.xs),
             ClipRRect(

@@ -3,7 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-/// Archivo elegido por la persona, en memoria (máx. 10 MB en los adjuntos).
+/// Tamaño máximo de un adjunto (el servidor rechaza más de 10 MB).
+const int maxAttachmentBytes = 10 * 1024 * 1024;
+
+/// Archivo elegido por la persona, en memoria.
 @immutable
 class PickedFile {
   const PickedFile({required this.name, required this.bytes});

@@ -1,0 +1,5 @@
+{ "success": true, "message": "Listado de zonas", "data": [
+  { "id": 10, "warehouse_id": 1, "name": "Zona fría", "code": "ZF", "type": "cold", "temp_min": 2, "temp_max": "8.00", "humidity_min": null, "humidity_max": null, "description": null, "is_active": true },
+  { "id": 11, "warehouse_id": 1, "name": "Zona seca", "code": "ZS", "type": "ambient", "temp_min": null, "temp_max": null, "humidity_min": 30, "humidity_max": 60, "description": null, "is_active": true },
+  { "id": 12, "warehouse_id": 1, "name": "Zona cerrada", "code": "ZC", "type": "ambient", "temp_min": null, "temp_max": null, "humidity_min": null, "humidity_max": null, "description": null, "is_active": false }
+] }

@@ -62,22 +62,27 @@ class LineChartView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  AppFormat.dateTime(points.first.time.toIso8601String()),
-                  style: textTheme.bodySmall,
-                ),
-                Text(
-                  '${AppFormat.decimal(lo)}–${AppFormat.decimal(hi)} $unit',
-                  style: textTheme.bodySmall,
-                ),
-                Text(
-                  AppFormat.dateTime(points.last.time.toIso8601String()),
-                  style: textTheme.bodySmall,
-                ),
-              ],
+            // Con texto grande las tres etiquetas pasan a varias líneas.
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: AppSpacing.sm,
+                children: [
+                  Text(
+                    AppFormat.dateTime(points.first.time.toIso8601String()),
+                    style: textTheme.bodySmall,
+                  ),
+                  Text(
+                    '${AppFormat.decimal(lo)}–${AppFormat.decimal(hi)} $unit',
+                    style: textTheme.bodySmall,
+                  ),
+                  Text(
+                    AppFormat.dateTime(points.last.time.toIso8601String()),
+                    style: textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

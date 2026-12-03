@@ -1,65 +1,134 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
+import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
+import 'package:sga_bojanini/core/widgets/search_field.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/warehouse_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Lista de los almacenes asignados al usuario.
-class WarehousesPage extends ConsumerWidget {
+/// Lista de los almacenes asignados al usuario, con búsqueda por nombre o
+/// código y alta de almacenes.
+class WarehousesPage extends ConsumerStatefulWidget {
   const WarehousesPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WarehousesPage> createState() => _WarehousesPageState();
+}
+
+class _WarehousesPageState extends ConsumerState<WarehousesPage> {
+  String _query = '';
+
+  bool _matches(WarehouseSummary warehouse) {
+    final text = '${warehouse.name} ${warehouse.code ?? ''}'.toLowerCase();
+    return text.contains(_query.toLowerCase());
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final warehouses = ref.watch(warehousesProvider);
+    final canCreate = ref.watch(
+      permissionServiceProvider.select((p) => p.can('almacenes.crear')),
+    );
 
-    return warehouses.when(
-      loading: () => const SkeletonList(),
-      error: (error, _) => ErrorState(
-        error: error,
-        onRetry: () => ref.invalidate(warehousesProvider),
-      ),
-      data: (items) => items.isEmpty
-          ? EmptyState(
+    return Scaffold(
+      floatingActionButton: canCreate
+          ? FloatingActionButton.extended(
+              onPressed: () =>
+                  unawaited(context.push(WarehousePaths.newWarehouse)),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.warehouseNew),
+            )
+          : null,
+      body: warehouses.when(
+        loading: () => const SkeletonList(),
+        error: (error, _) => ErrorState(
+          error: error,
+          onRetry: () => ref.invalidate(warehousesProvider),
+        ),
+        data: (items) {
+          if (items.isEmpty) {
+            return EmptyState(
               icon: Icons.warehouse_outlined,
               message: l10n.warehouseEmpty,
-            )
-          : RefreshIndicator(
-              onRefresh: () => ref.refresh(warehousesProvider.future),
-              child: ListView.separated(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                itemCount: items.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: AppSpacing.sm),
-                itemBuilder: (context, index) {
-                  final warehouse = items[index];
-                  return Card(
-                    child: ListTile(
-                      minTileHeight: AppSizes.minTouchTarget,
-                      leading: const Icon(Icons.warehouse_outlined),
-                      title: Text(warehouse.name),
-                      subtitle: warehouse.code == null
-                          ? null
-                          : Text(warehouse.code!),
-                      trailing: StatusChip(
-                        label: warehouse.isActive
-                            ? l10n.statusActive
-                            : l10n.statusInactive,
-                        kind: warehouse.isActive
-                            ? StatusKind.success
-                            : StatusKind.error,
-                      ),
-                      onTap: () => context.push('/warehouses/${warehouse.id}'),
-                    ),
-                  );
-                },
+            );
+          }
+          final found = items.where(_matches).toList();
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  0,
+                ),
+                child: SearchField(
+                  hint: l10n.warehouseSearch,
+                  onChanged: (value) => setState(() => _query = value),
+                ),
               ),
-            ),
+              Expanded(
+                child: found.isEmpty
+                    ? EmptyState(
+                        icon: Icons.search_off,
+                        message: l10n.noResults,
+                      )
+                    : RefreshIndicator(
+                        onRefresh: () => ref.refresh(warehousesProvider.future),
+                        child: ListView.separated(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.md,
+                            AppSpacing.md,
+                            AppSpacing.md,
+                            AppSpacing.fabClearance,
+                          ),
+                          itemCount: found.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: AppSpacing.sm),
+                          itemBuilder: (_, index) =>
+                              _WarehouseCard(found[index]),
+                        ),
+                      ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _WarehouseCard extends StatelessWidget {
+  const _WarehouseCard(this.warehouse);
+
+  final WarehouseSummary warehouse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Card(
+      child: ListTile(
+        minTileHeight: AppSizes.minTouchTarget,
+        leading: const Icon(Icons.warehouse_outlined),
+        title: Text(warehouse.name),
+        subtitle: warehouse.code == null ? null : Text(warehouse.code!),
+        trailing: StatusChip(
+          label: warehouse.isActive ? l10n.statusActive : l10n.statusInactive,
+          kind: warehouse.isActive ? StatusKind.success : StatusKind.error,
+        ),
+        onTap: () =>
+            unawaited(context.push(WarehousePaths.detail(warehouse.id))),
+      ),
     );
   }
 }

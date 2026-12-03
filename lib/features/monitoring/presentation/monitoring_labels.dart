@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:sga_bojanini/core/warehouse/zone_labels.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
+import 'package:sga_bojanini/features/monitoring/application/monitoring_providers.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -14,6 +16,32 @@ IconData sensorTypeIcon(SensorType type) => switch (type) {
   SensorType.temperature => Icons.thermostat,
   SensorType.humidity => Icons.water_drop_outlined,
   SensorType.unknown => Icons.sensors,
+};
+
+/// Variables que se pueden medir.
+const List<SensorType> selectableSensorTypes = [
+  SensorType.temperature,
+  SensorType.humidity,
+];
+
+/// Unidad que se sugiere al elegir la variable.
+String defaultSensorUnit(SensorType type) => switch (type) {
+  SensorType.temperature => temperatureUnit,
+  SensorType.humidity => humidityUnit,
+  SensorType.unknown => '',
+};
+
+Map<String, String> calibrationStatusLabels(AppLocalizations l10n) => {
+  'valid': l10n.calibrationValid,
+  'expiring': l10n.calibrationExpiring,
+  'expired': l10n.calibrationExpired,
+  'missing': l10n.calibrationMissing,
+};
+
+Map<MonitoringPeriod, String> periodLabels(AppLocalizations l10n) => {
+  MonitoringPeriod.day: l10n.periodDay,
+  MonitoringPeriod.week: l10n.periodWeek,
+  MonitoringPeriod.month: l10n.periodMonth,
 };
 
 /// Chip del estado de calibración (`valid`, `expiring`, `expired`, `missing`).
