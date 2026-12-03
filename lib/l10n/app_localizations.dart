@@ -748,11 +748,11 @@ abstract class AppLocalizations {
   /// **'Almacén'**
   String get warehouseDetailTitle;
 
-  /// No description provided for @warehouseCode.
+  /// No description provided for @fieldCode.
   ///
   /// In es, this message translates to:
   /// **'Código'**
-  String get warehouseCode;
+  String get fieldCode;
 
   /// No description provided for @warehouseAddress.
   ///
@@ -760,11 +760,11 @@ abstract class AppLocalizations {
   /// **'Dirección'**
   String get warehouseAddress;
 
-  /// No description provided for @warehouseDescription.
+  /// No description provided for @fieldDescription.
   ///
   /// In es, this message translates to:
   /// **'Descripción'**
-  String get warehouseDescription;
+  String get fieldDescription;
 
   /// No description provided for @capacityTitle.
   ///
@@ -7558,11 +7558,311 @@ abstract class AppLocalizations {
   /// **'Almacén eliminado.'**
   String get warehouseDeleted;
 
-  /// No description provided for @warehouseTimeout.
+  /// No description provided for @catalogSettingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías, unidades y clasificaciones'**
+  String get catalogSettingsTitle;
+
+  /// No description provided for @catalogTabCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías'**
+  String get catalogTabCategories;
+
+  /// No description provided for @catalogTabUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades'**
+  String get catalogTabUnits;
+
+  /// No description provided for @catalogTabClassifications.
+  ///
+  /// In es, this message translates to:
+  /// **'Clasificaciones'**
+  String get catalogTabClassifications;
+
+  /// No description provided for @recordOptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones de {name}'**
+  String recordOptions(String name);
+
+  /// No description provided for @recordEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get recordEdit;
+
+  /// No description provided for @recordDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get recordDelete;
+
+  /// No description provided for @categorySearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar categoría'**
+  String get categorySearch;
+
+  /// No description provided for @categoryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay categorías.'**
+  String get categoryEmpty;
+
+  /// No description provided for @categoryNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva categoría'**
+  String get categoryNew;
+
+  /// No description provided for @categoryEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar categoría'**
+  String get categoryEditTitle;
+
+  /// No description provided for @categoryCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear categoría'**
+  String get categoryCreate;
+
+  /// No description provided for @categoryCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría creada.'**
+  String get categoryCreated;
+
+  /// No description provided for @categoryUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría actualizada.'**
+  String get categoryUpdated;
+
+  /// No description provided for @categoryDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar categoría'**
+  String get categoryDelete;
+
+  /// No description provided for @categoryDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la categoría «{name}»? Sus subcategorías quedarán sin categoría superior.'**
+  String categoryDeleteConfirm(String name);
+
+  /// No description provided for @categoryDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría eliminada.'**
+  String get categoryDeleted;
+
+  /// No description provided for @categoryParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría superior'**
+  String get categoryParent;
+
+  /// No description provided for @categoryNoParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get categoryNoParent;
+
+  /// No description provided for @categoryActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría activa'**
+  String get categoryActive;
+
+  /// No description provided for @unitSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar unidad'**
+  String get unitSearch;
+
+  /// No description provided for @unitEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay unidades de medida.'**
+  String get unitEmpty;
+
+  /// No description provided for @unitNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva unidad'**
+  String get unitNew;
+
+  /// No description provided for @unitEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar unidad'**
+  String get unitEditTitle;
+
+  /// No description provided for @unitCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear unidad'**
+  String get unitCreate;
+
+  /// No description provided for @unitCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad creada.'**
+  String get unitCreated;
+
+  /// No description provided for @unitUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad actualizada.'**
+  String get unitUpdated;
+
+  /// No description provided for @unitDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar unidad'**
+  String get unitDelete;
+
+  /// No description provided for @unitDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la unidad «{name}»?'**
+  String unitDeleteConfirm(String name);
+
+  /// No description provided for @unitDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad eliminada.'**
+  String get unitDeleted;
+
+  /// No description provided for @unitAbbreviation.
+  ///
+  /// In es, this message translates to:
+  /// **'Abreviatura'**
+  String get unitAbbreviation;
+
+  /// No description provided for @unitIsBase.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad base'**
+  String get unitIsBase;
+
+  /// No description provided for @unitActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad activa'**
+  String get unitActive;
+
+  /// No description provided for @classificationSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar clasificación'**
+  String get classificationSearch;
+
+  /// No description provided for @classificationEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay clasificaciones.'**
+  String get classificationEmpty;
+
+  /// No description provided for @classificationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva clasificación'**
+  String get classificationNew;
+
+  /// No description provided for @classificationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar clasificación'**
+  String get classificationEditTitle;
+
+  /// No description provided for @classificationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear clasificación'**
+  String get classificationCreate;
+
+  /// No description provided for @classificationCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Clasificación creada.'**
+  String get classificationCreated;
+
+  /// No description provided for @classificationUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Clasificación actualizada.'**
+  String get classificationUpdated;
+
+  /// No description provided for @classificationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar clasificación'**
+  String get classificationDelete;
+
+  /// No description provided for @classificationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la clasificación «{name}»? Verifique antes que ningún producto la use.'**
+  String classificationDeleteConfirm(String name);
+
+  /// No description provided for @classificationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Clasificación eliminada.'**
+  String get classificationDeleted;
+
+  /// No description provided for @classificationFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos que pide a sus productos'**
+  String get classificationFields;
+
+  /// No description provided for @flagSanitaryRegistration.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro sanitario'**
+  String get flagSanitaryRegistration;
+
+  /// No description provided for @flagConcentration.
+  ///
+  /// In es, this message translates to:
+  /// **'Concentración'**
+  String get flagConcentration;
+
+  /// No description provided for @flagRiskLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel de riesgo'**
+  String get flagRiskLevel;
+
+  /// No description provided for @flagPharmaFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de medicamento'**
+  String get flagPharmaFields;
+
+  /// No description provided for @flagDeviceFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de dispositivo'**
+  String get flagDeviceFields;
+
+  /// No description provided for @flagLabBrand.
+  ///
+  /// In es, this message translates to:
+  /// **'Laboratorio o marca'**
+  String get flagLabBrand;
+
+  /// No description provided for @writeMaybeSaved.
   ///
   /// In es, this message translates to:
   /// **'El servidor tardó en responder y el cambio pudo haberse guardado. Revise antes de repetirlo.'**
-  String get warehouseTimeout;
+  String get writeMaybeSaved;
 
   /// No description provided for @warehouseUsersTitle.
   ///

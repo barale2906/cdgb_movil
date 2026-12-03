@@ -20,6 +20,7 @@ class SearchableList<T> extends ConsumerStatefulWidget {
     required this.itemBuilder,
     super.key,
     this.minQueryLength = 0,
+    this.bottomPadding = AppSpacing.md,
   });
 
   final FutureProviderFamily<List<T>, String> provider;
@@ -31,6 +32,9 @@ class SearchableList<T> extends ConsumerStatefulWidget {
 
   /// Largo mínimo del texto para que la búsqueda se considere hecha.
   final int minQueryLength;
+
+  /// Espacio al final, para que un botón flotante no tape el último elemento.
+  final double bottomPadding;
   final Widget Function(BuildContext context, T item) itemBuilder;
 
   @override
@@ -78,11 +82,11 @@ class _SearchableListState<T> extends ConsumerState<SearchableList<T>>
                     onRefresh: () =>
                         ref.refresh(widget.provider(_query).future),
                     child: ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(
+                      padding: EdgeInsets.fromLTRB(
                         AppSpacing.md,
                         0,
                         AppSpacing.md,
-                        AppSpacing.md,
+                        widget.bottomPadding,
                       ),
                       itemCount: items.length,
                       separatorBuilder: (_, _) =>

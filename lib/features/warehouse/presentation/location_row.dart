@@ -97,7 +97,7 @@ class LocationRow extends ConsumerWidget {
           .deleteLocation(warehouseId, location.id),
       error: () => ref.read(warehouseActionsProvider).error,
       done: l10n.locationDeleted,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
     );
   }
 }

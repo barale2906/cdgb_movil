@@ -37,6 +37,7 @@ import 'package:sga_bojanini/features/reports/presentation/reports_page.dart';
 import 'package:sga_bojanini/features/service_orders/presentation/service_orders_page.dart';
 import 'package:sga_bojanini/features/warehouse/presentation/warehouses_page.dart';
 import 'package:sga_bojanini/routes/asset_routes.dart';
+import 'package:sga_bojanini/routes/catalog_routes.dart';
 import 'package:sga_bojanini/routes/clinical_routes.dart';
 import 'package:sga_bojanini/routes/consumption_routes.dart';
 import 'package:sga_bojanini/routes/inventory_routes.dart';
@@ -88,6 +89,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       ...warehouseRoutes(ref),
+      ...catalogRoutes(ref),
       GoRoute(
         path: '${AppSection.catalog.path}/products/:id',
         builder: (_, state) => ProductDetailPage(

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "message": "Listado de clasificaciones de producto",
+  "data": [
+    {
+      "id": 3, "code": "MED", "name": "Medicamento", "description": null,
+      "has_sanitary_registration": true, "has_concentration": true, "has_risk_level": false,
+      "has_pharma_fields": true, "has_device_fields": false, "has_lab_brand": true, "is_active": true
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.7.0+18] - 2026-12-03
+### Añadido
+- Catálogo: **crear, editar y eliminar categorías, unidades de medida y clasificaciones** de producto, desde el botón de ajustes del catálogo, con búsqueda y según permisos. Las categorías y unidades se pueden activar y desactivar. **Requiere el backend actualizado:** uno anterior ignora la activación y, al eliminar una clasificación en uso, deja los productos sin ella.
+
 ## [1.6.0+17] - 2026-12-03
 ### Añadido
 - Almacenes: **crear, editar y eliminar almacenes**, con búsqueda por nombre o código.

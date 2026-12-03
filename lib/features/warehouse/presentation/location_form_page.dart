@@ -111,7 +111,7 @@ class _LocationFormState extends ConsumerState<_LocationForm> {
       submitLabel: widget.location == null
           ? l10n.locationCreate
           : l10n.actionSave,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
       onSubmit: _save,
       children: [
         TextFormField(
@@ -129,7 +129,7 @@ class _LocationFormState extends ConsumerState<_LocationForm> {
           maxLength: 50,
           textCapitalization: TextCapitalization.characters,
           decoration: InputDecoration(
-            labelText: l10n.warehouseCode,
+            labelText: l10n.fieldCode,
             helperText: l10n.codeFromNameHelp,
             helperMaxLines: 3,
             errorText: submission.fieldError('code'),
@@ -152,7 +152,7 @@ class _LocationFormState extends ConsumerState<_LocationForm> {
           controller: _description,
           maxLines: 3,
           textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: l10n.warehouseDescription),
+          decoration: InputDecoration(labelText: l10n.fieldDescription),
         ),
       ],
     );
