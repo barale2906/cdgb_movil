@@ -17,7 +17,8 @@ Reglas del proyecto. Se leen al iniciar cada sesión y **mandan sobre cualquier 
 
 ## 3. Alcance (delimitado)
 - Seguir el orden de fases de `docs/plan/01-plan-maestro.md`. No adelantar fases ni añadir módulos no planificados.
-- **Fuera de la app** (solo escritorio, confirmado): importaciones Excel; CRUD de almacenes/zonas/ubicaciones, catálogo (productos, variantes, presentaciones, kits, categorías, unidades, clasificaciones), proveedores, roles y usuarios, centros de costo/servicios/procedimientos/precios y plantillas clínicas; `approval-flows`; aprobadores de descuentos; listas de precios; `integrations`; catálogos de activos; sensores IoT (`readings/bulk`, `X-IoT-Token`). No implementarlos.
+- **Paridad con el web** (decidida el 2026-12-03): la app hace lo mismo que el web, incluidas altas, ediciones y bajas de almacenes/zonas/ubicaciones, catálogo y proveedores, `approval-flows`, centros de costo/servicios/procedimientos/precios, plantillas clínicas, listas de precios, aprobadores de descuentos, usuarios/roles y catálogos y etiquetas de activos. Orden de entrega en `docs/plan/08-pendientes.md` §F.
+- **Fuera de la app** (solo web, confirmado el 2026-12-03): importaciones Excel (incluido el inventario inicial); `integrations` y exportación de auditoría; sensores IoT (`readings/bulk`, `X-IoT-Token`). No implementarlos. `scheduling/*` sigue bloqueado (fuente de citas simulada).
 - Usuarios: solo empleados. No hay perfil de paciente.
 - No agregar dependencias, pantallas, ni refactors "de paso" fuera de lo pedido. Hallazgos adyacentes se reportan, no se arreglan sin pedirlo.
 - Cambios al plan/arquitectura/diseño: proponer y actualizar `docs/plan/` en el mismo cambio, con aprobación.
