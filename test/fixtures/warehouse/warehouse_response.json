@@ -1,0 +1,5 @@
+{
+  "success": true,
+  "message": "Detalle del almacén",
+  "data": { "id": 1, "name": "Bodega Central", "code": "BC", "address": "Calle 1", "description": null, "is_active": true }
+}

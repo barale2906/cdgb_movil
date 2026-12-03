@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Usuarios con acceso al almacén",
+  "data": [
+    { "id": 7, "name": "Persona Prueba", "email": "persona.prueba@example.com", "phone": null, "is_active": true, "roles": [{ "id": 6, "name": "jefe_almacen" }], "permissions": ["almacenes.ver"] },
+    { "id": 8, "name": "Cuenta Inactiva", "email": "inactiva@example.com", "phone": null, "is_active": false, "roles": [], "permissions": [] }
+  ]
+}

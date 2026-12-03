@@ -1,0 +1,11 @@
+{ "success": true, "message": "OK", "data": {
+  "sensor_id": 1, "date_from": "2026-10-25T00:00:00-05:00", "date_to": "2026-11-24T00:00:00-05:00", "total_readings": 3,
+  "mean": 6.8333, "std_dev": 2.5166, "ucl": 14.3831, "lcl": -0.7164, "uwl": 11.8665, "lwl": 1.8001, "cp": 0.3974, "cpk": 0.1545,
+  "process_capable": false, "out_of_control_count": 1,
+  "out_of_control_readings": [ { "id": 3, "value": 15.5, "recorded_at": "2026-11-23 10:00:00", "deviation": 3.44 } ],
+  "readings": [
+    { "id": 1, "value": 4.5, "recorded_at": "2026-11-21 10:00:00", "status": "ok" },
+    { "id": 2, "value": 6.5, "recorded_at": "2026-11-22 10:00:00", "status": "ok" },
+    { "id": 3, "value": 15.5, "recorded_at": "2026-11-23 10:00:00", "status": "alarm" }
+  ]
+} }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SensorZone {
 
- int get id; String? get name; String? get code;@DoubleConverter() double? get tempMin;@DoubleConverter() double? get tempMax;@DoubleConverter() double? get humidityMin;@DoubleConverter() double? get humidityMax; String? get warehouseName;
+ int get id; String? get name; String? get code; String? get type; int? get warehouseId;@DoubleConverter() double? get tempMin;@DoubleConverter() double? get tempMax;@DoubleConverter() double? get humidityMin;@DoubleConverter() double? get humidityMax; String? get warehouseName;
 /// Create a copy of SensorZone
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SensorZoneCopyWith<SensorZone> get copyWith => _$SensorZoneCopyWithImpl<SensorZ
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SensorZone&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.tempMin, tempMin) || other.tempMin == tempMin)&&(identical(other.tempMax, tempMax) || other.tempMax == tempMax)&&(identical(other.humidityMin, humidityMin) || other.humidityMin == humidityMin)&&(identical(other.humidityMax, humidityMax) || other.humidityMax == humidityMax)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SensorZone&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.type, type) || other.type == type)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.tempMin, tempMin) || other.tempMin == tempMin)&&(identical(other.tempMax, tempMax) || other.tempMax == tempMax)&&(identical(other.humidityMin, humidityMin) || other.humidityMin == humidityMin)&&(identical(other.humidityMax, humidityMax) || other.humidityMax == humidityMax)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,tempMin,tempMax,humidityMin,humidityMax,warehouseName);
+int get hashCode => Object.hash(runtimeType,id,name,code,type,warehouseId,tempMin,tempMax,humidityMin,humidityMax,warehouseName);
 
 @override
 String toString() {
-  return 'SensorZone(id: $id, name: $name, code: $code, tempMin: $tempMin, tempMax: $tempMax, humidityMin: $humidityMin, humidityMax: $humidityMax, warehouseName: $warehouseName)';
+  return 'SensorZone(id: $id, name: $name, code: $code, type: $type, warehouseId: $warehouseId, tempMin: $tempMin, tempMax: $tempMax, humidityMin: $humidityMin, humidityMax: $humidityMax, warehouseName: $warehouseName)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $SensorZoneCopyWith<$Res>  {
   factory $SensorZoneCopyWith(SensorZone value, $Res Function(SensorZone) _then) = _$SensorZoneCopyWithImpl;
 @useResult
 $Res call({
- int id, String? name, String? code,@DoubleConverter() double? tempMin,@DoubleConverter() double? tempMax,@DoubleConverter() double? humidityMin,@DoubleConverter() double? humidityMax, String? warehouseName
+ int id, String? name, String? code, String? type, int? warehouseId,@DoubleConverter() double? tempMin,@DoubleConverter() double? tempMax,@DoubleConverter() double? humidityMin,@DoubleConverter() double? humidityMax, String? warehouseName
 });
 
 
@@ -65,12 +65,14 @@ class _$SensorZoneCopyWithImpl<$Res>
 
 /// Create a copy of SensorZone
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? code = freezed,Object? tempMin = freezed,Object? tempMax = freezed,Object? humidityMin = freezed,Object? humidityMax = freezed,Object? warehouseName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? code = freezed,Object? type = freezed,Object? warehouseId = freezed,Object? tempMin = freezed,Object? tempMax = freezed,Object? humidityMin = freezed,Object? humidityMax = freezed,Object? warehouseName = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,tempMin: freezed == tempMin ? _self.tempMin : tempMin // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,warehouseId: freezed == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
+as int?,tempMin: freezed == tempMin ? _self.tempMin : tempMin // ignore: cast_nullable_to_non_nullable
 as double?,tempMax: freezed == tempMax ? _self.tempMax : tempMax // ignore: cast_nullable_to_non_nullable
 as double?,humidityMin: freezed == humidityMin ? _self.humidityMin : humidityMin // ignore: cast_nullable_to_non_nullable
 as double?,humidityMax: freezed == humidityMax ? _self.humidityMax : humidityMax // ignore: cast_nullable_to_non_nullable
@@ -160,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? name,  String? code, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? name,  String? code,  String? type,  int? warehouseId, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SensorZone() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
+return $default(_that.id,_that.name,_that.code,_that.type,_that.warehouseId,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
   return orElse();
 
 }
@@ -181,10 +183,10 @@ return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? name,  String? code, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? name,  String? code,  String? type,  int? warehouseId, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)  $default,) {final _that = this;
 switch (_that) {
 case _SensorZone():
-return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
+return $default(_that.id,_that.name,_that.code,_that.type,_that.warehouseId,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +203,10 @@ return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? name,  String? code, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? name,  String? code,  String? type,  int? warehouseId, @DoubleConverter()  double? tempMin, @DoubleConverter()  double? tempMax, @DoubleConverter()  double? humidityMin, @DoubleConverter()  double? humidityMax,  String? warehouseName)?  $default,) {final _that = this;
 switch (_that) {
 case _SensorZone() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
+return $default(_that.id,_that.name,_that.code,_that.type,_that.warehouseId,_that.tempMin,_that.tempMax,_that.humidityMin,_that.humidityMax,_that.warehouseName);case _:
   return null;
 
 }
@@ -216,12 +218,14 @@ return $default(_that.id,_that.name,_that.code,_that.tempMin,_that.tempMax,_that
 @JsonSerializable()
 
 class _SensorZone implements SensorZone {
-  const _SensorZone({required this.id, this.name, this.code, @DoubleConverter() this.tempMin, @DoubleConverter() this.tempMax, @DoubleConverter() this.humidityMin, @DoubleConverter() this.humidityMax, this.warehouseName});
+  const _SensorZone({required this.id, this.name, this.code, this.type, this.warehouseId, @DoubleConverter() this.tempMin, @DoubleConverter() this.tempMax, @DoubleConverter() this.humidityMin, @DoubleConverter() this.humidityMax, this.warehouseName});
   factory _SensorZone.fromJson(Map<String, dynamic> json) => _$SensorZoneFromJson(json);
 
 @override final  int id;
 @override final  String? name;
 @override final  String? code;
+@override final  String? type;
+@override final  int? warehouseId;
 @override@DoubleConverter() final  double? tempMin;
 @override@DoubleConverter() final  double? tempMax;
 @override@DoubleConverter() final  double? humidityMin;
@@ -241,16 +245,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SensorZone&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.tempMin, tempMin) || other.tempMin == tempMin)&&(identical(other.tempMax, tempMax) || other.tempMax == tempMax)&&(identical(other.humidityMin, humidityMin) || other.humidityMin == humidityMin)&&(identical(other.humidityMax, humidityMax) || other.humidityMax == humidityMax)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SensorZone&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.type, type) || other.type == type)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.tempMin, tempMin) || other.tempMin == tempMin)&&(identical(other.tempMax, tempMax) || other.tempMax == tempMax)&&(identical(other.humidityMin, humidityMin) || other.humidityMin == humidityMin)&&(identical(other.humidityMax, humidityMax) || other.humidityMax == humidityMax)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,tempMin,tempMax,humidityMin,humidityMax,warehouseName);
+int get hashCode => Object.hash(runtimeType,id,name,code,type,warehouseId,tempMin,tempMax,humidityMin,humidityMax,warehouseName);
 
 @override
 String toString() {
-  return 'SensorZone(id: $id, name: $name, code: $code, tempMin: $tempMin, tempMax: $tempMax, humidityMin: $humidityMin, humidityMax: $humidityMax, warehouseName: $warehouseName)';
+  return 'SensorZone(id: $id, name: $name, code: $code, type: $type, warehouseId: $warehouseId, tempMin: $tempMin, tempMax: $tempMax, humidityMin: $humidityMin, humidityMax: $humidityMax, warehouseName: $warehouseName)';
 }
 
 
@@ -261,7 +265,7 @@ abstract mixin class _$SensorZoneCopyWith<$Res> implements $SensorZoneCopyWith<$
   factory _$SensorZoneCopyWith(_SensorZone value, $Res Function(_SensorZone) _then) = __$SensorZoneCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? name, String? code,@DoubleConverter() double? tempMin,@DoubleConverter() double? tempMax,@DoubleConverter() double? humidityMin,@DoubleConverter() double? humidityMax, String? warehouseName
+ int id, String? name, String? code, String? type, int? warehouseId,@DoubleConverter() double? tempMin,@DoubleConverter() double? tempMax,@DoubleConverter() double? humidityMin,@DoubleConverter() double? humidityMax, String? warehouseName
 });
 
 
@@ -278,12 +282,14 @@ class __$SensorZoneCopyWithImpl<$Res>
 
 /// Create a copy of SensorZone
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = freezed,Object? code = freezed,Object? tempMin = freezed,Object? tempMax = freezed,Object? humidityMin = freezed,Object? humidityMax = freezed,Object? warehouseName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = freezed,Object? code = freezed,Object? type = freezed,Object? warehouseId = freezed,Object? tempMin = freezed,Object? tempMax = freezed,Object? humidityMin = freezed,Object? humidityMax = freezed,Object? warehouseName = freezed,}) {
   return _then(_SensorZone(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,tempMin: freezed == tempMin ? _self.tempMin : tempMin // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,warehouseId: freezed == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
+as int?,tempMin: freezed == tempMin ? _self.tempMin : tempMin // ignore: cast_nullable_to_non_nullable
 as double?,tempMax: freezed == tempMax ? _self.tempMax : tempMax // ignore: cast_nullable_to_non_nullable
 as double?,humidityMin: freezed == humidityMin ? _self.humidityMin : humidityMin // ignore: cast_nullable_to_non_nullable
 as double?,humidityMax: freezed == humidityMax ? _self.humidityMax : humidityMax // ignore: cast_nullable_to_non_nullable
@@ -843,7 +849,7 @@ as String?,
 /// @nodoc
 mixin _$Sensor {
 
- int get id; String get name;@SensorTypeConverter() SensorType get type; String get unit; String? get code; bool get isActive; SensorZone? get zone; SensorCalibration? get calibration; LastReading? get lastReading;
+ int get id; String get name;@SensorTypeConverter() SensorType get type; String get unit; String? get code; int? get zoneId; bool get isActive; SensorZone? get zone; SensorCalibration? get calibration; LastReading? get lastReading;
 /// Create a copy of Sensor
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -856,16 +862,16 @@ $SensorCopyWith<Sensor> get copyWith => _$SensorCopyWithImpl<Sensor>(this as Sen
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Sensor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.code, code) || other.code == code)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.calibration, calibration) || other.calibration == calibration)&&(identical(other.lastReading, lastReading) || other.lastReading == lastReading));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Sensor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.code, code) || other.code == code)&&(identical(other.zoneId, zoneId) || other.zoneId == zoneId)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.calibration, calibration) || other.calibration == calibration)&&(identical(other.lastReading, lastReading) || other.lastReading == lastReading));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,unit,code,isActive,zone,calibration,lastReading);
+int get hashCode => Object.hash(runtimeType,id,name,type,unit,code,zoneId,isActive,zone,calibration,lastReading);
 
 @override
 String toString() {
-  return 'Sensor(id: $id, name: $name, type: $type, unit: $unit, code: $code, isActive: $isActive, zone: $zone, calibration: $calibration, lastReading: $lastReading)';
+  return 'Sensor(id: $id, name: $name, type: $type, unit: $unit, code: $code, zoneId: $zoneId, isActive: $isActive, zone: $zone, calibration: $calibration, lastReading: $lastReading)';
 }
 
 
@@ -876,7 +882,7 @@ abstract mixin class $SensorCopyWith<$Res>  {
   factory $SensorCopyWith(Sensor value, $Res Function(Sensor) _then) = _$SensorCopyWithImpl;
 @useResult
 $Res call({
- int id, String name,@SensorTypeConverter() SensorType type, String unit, String? code, bool isActive, SensorZone? zone, SensorCalibration? calibration, LastReading? lastReading
+ int id, String name,@SensorTypeConverter() SensorType type, String unit, String? code, int? zoneId, bool isActive, SensorZone? zone, SensorCalibration? calibration, LastReading? lastReading
 });
 
 
@@ -893,14 +899,15 @@ class _$SensorCopyWithImpl<$Res>
 
 /// Create a copy of Sensor
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? unit = null,Object? code = freezed,Object? isActive = null,Object? zone = freezed,Object? calibration = freezed,Object? lastReading = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? unit = null,Object? code = freezed,Object? zoneId = freezed,Object? isActive = null,Object? zone = freezed,Object? calibration = freezed,Object? lastReading = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as SensorType,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as String?,zoneId: freezed == zoneId ? _self.zoneId : zoneId // ignore: cast_nullable_to_non_nullable
+as int?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,zone: freezed == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as SensorZone?,calibration: freezed == calibration ? _self.calibration : calibration // ignore: cast_nullable_to_non_nullable
 as SensorCalibration?,lastReading: freezed == lastReading ? _self.lastReading : lastReading // ignore: cast_nullable_to_non_nullable
@@ -1025,10 +1032,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  int? zoneId,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Sensor() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
+return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.zoneId,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
   return orElse();
 
 }
@@ -1046,10 +1053,10 @@ return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  int? zoneId,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)  $default,) {final _that = this;
 switch (_that) {
 case _Sensor():
-return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
+return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.zoneId,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1066,10 +1073,10 @@ return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isAct
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name, @SensorTypeConverter()  SensorType type,  String unit,  String? code,  int? zoneId,  bool isActive,  SensorZone? zone,  SensorCalibration? calibration,  LastReading? lastReading)?  $default,) {final _that = this;
 switch (_that) {
 case _Sensor() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
+return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.zoneId,_that.isActive,_that.zone,_that.calibration,_that.lastReading);case _:
   return null;
 
 }
@@ -1081,7 +1088,7 @@ return $default(_that.id,_that.name,_that.type,_that.unit,_that.code,_that.isAct
 @JsonSerializable()
 
 class _Sensor extends Sensor {
-  const _Sensor({required this.id, required this.name, @SensorTypeConverter() this.type = SensorType.unknown, this.unit = '', this.code, this.isActive = true, this.zone, this.calibration, this.lastReading}): super._();
+  const _Sensor({required this.id, required this.name, @SensorTypeConverter() this.type = SensorType.unknown, this.unit = '', this.code, this.zoneId, this.isActive = true, this.zone, this.calibration, this.lastReading}): super._();
   factory _Sensor.fromJson(Map<String, dynamic> json) => _$SensorFromJson(json);
 
 @override final  int id;
@@ -1089,6 +1096,7 @@ class _Sensor extends Sensor {
 @override@JsonKey()@SensorTypeConverter() final  SensorType type;
 @override@JsonKey() final  String unit;
 @override final  String? code;
+@override final  int? zoneId;
 @override@JsonKey() final  bool isActive;
 @override final  SensorZone? zone;
 @override final  SensorCalibration? calibration;
@@ -1107,16 +1115,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Sensor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.code, code) || other.code == code)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.calibration, calibration) || other.calibration == calibration)&&(identical(other.lastReading, lastReading) || other.lastReading == lastReading));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Sensor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.code, code) || other.code == code)&&(identical(other.zoneId, zoneId) || other.zoneId == zoneId)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.calibration, calibration) || other.calibration == calibration)&&(identical(other.lastReading, lastReading) || other.lastReading == lastReading));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,unit,code,isActive,zone,calibration,lastReading);
+int get hashCode => Object.hash(runtimeType,id,name,type,unit,code,zoneId,isActive,zone,calibration,lastReading);
 
 @override
 String toString() {
-  return 'Sensor(id: $id, name: $name, type: $type, unit: $unit, code: $code, isActive: $isActive, zone: $zone, calibration: $calibration, lastReading: $lastReading)';
+  return 'Sensor(id: $id, name: $name, type: $type, unit: $unit, code: $code, zoneId: $zoneId, isActive: $isActive, zone: $zone, calibration: $calibration, lastReading: $lastReading)';
 }
 
 
@@ -1127,7 +1135,7 @@ abstract mixin class _$SensorCopyWith<$Res> implements $SensorCopyWith<$Res> {
   factory _$SensorCopyWith(_Sensor value, $Res Function(_Sensor) _then) = __$SensorCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name,@SensorTypeConverter() SensorType type, String unit, String? code, bool isActive, SensorZone? zone, SensorCalibration? calibration, LastReading? lastReading
+ int id, String name,@SensorTypeConverter() SensorType type, String unit, String? code, int? zoneId, bool isActive, SensorZone? zone, SensorCalibration? calibration, LastReading? lastReading
 });
 
 
@@ -1144,14 +1152,15 @@ class __$SensorCopyWithImpl<$Res>
 
 /// Create a copy of Sensor
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? unit = null,Object? code = freezed,Object? isActive = null,Object? zone = freezed,Object? calibration = freezed,Object? lastReading = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? unit = null,Object? code = freezed,Object? zoneId = freezed,Object? isActive = null,Object? zone = freezed,Object? calibration = freezed,Object? lastReading = freezed,}) {
   return _then(_Sensor(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as SensorType,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as String?,zoneId: freezed == zoneId ? _self.zoneId : zoneId // ignore: cast_nullable_to_non_nullable
+as int?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,zone: freezed == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as SensorZone?,calibration: freezed == calibration ? _self.calibration : calibration // ignore: cast_nullable_to_non_nullable
 as SensorCalibration?,lastReading: freezed == lastReading ? _self.lastReading : lastReading // ignore: cast_nullable_to_non_nullable
@@ -2336,9 +2345,272 @@ $LinearRegressionCopyWith<$Res>? get linearRegression {
 
 
 /// @nodoc
+mixin _$CertificateUploader {
+
+ String? get name;
+/// Create a copy of CertificateUploader
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CertificateUploaderCopyWith<CertificateUploader> get copyWith => _$CertificateUploaderCopyWithImpl<CertificateUploader>(this as CertificateUploader, _$identity);
+
+  /// Serializes this CertificateUploader to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CertificateUploader&&(identical(other.name, name) || other.name == name));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name);
+
+@override
+String toString() {
+  return 'CertificateUploader(name: $name)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CertificateUploaderCopyWith<$Res>  {
+  factory $CertificateUploaderCopyWith(CertificateUploader value, $Res Function(CertificateUploader) _then) = _$CertificateUploaderCopyWithImpl;
+@useResult
+$Res call({
+ String? name
+});
+
+
+
+
+}
+/// @nodoc
+class _$CertificateUploaderCopyWithImpl<$Res>
+    implements $CertificateUploaderCopyWith<$Res> {
+  _$CertificateUploaderCopyWithImpl(this._self, this._then);
+
+  final CertificateUploader _self;
+  final $Res Function(CertificateUploader) _then;
+
+/// Create a copy of CertificateUploader
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,}) {
+  return _then(_self.copyWith(
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CertificateUploader].
+extension CertificateUploaderPatterns on CertificateUploader {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CertificateUploader value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CertificateUploader() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CertificateUploader value)  $default,){
+final _that = this;
+switch (_that) {
+case _CertificateUploader():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CertificateUploader value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CertificateUploader() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CertificateUploader() when $default != null:
+return $default(_that.name);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name)  $default,) {final _that = this;
+switch (_that) {
+case _CertificateUploader():
+return $default(_that.name);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name)?  $default,) {final _that = this;
+switch (_that) {
+case _CertificateUploader() when $default != null:
+return $default(_that.name);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CertificateUploader implements CertificateUploader {
+  const _CertificateUploader({this.name});
+  factory _CertificateUploader.fromJson(Map<String, dynamic> json) => _$CertificateUploaderFromJson(json);
+
+@override final  String? name;
+
+/// Create a copy of CertificateUploader
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CertificateUploaderCopyWith<_CertificateUploader> get copyWith => __$CertificateUploaderCopyWithImpl<_CertificateUploader>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CertificateUploaderToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CertificateUploader&&(identical(other.name, name) || other.name == name));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name);
+
+@override
+String toString() {
+  return 'CertificateUploader(name: $name)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CertificateUploaderCopyWith<$Res> implements $CertificateUploaderCopyWith<$Res> {
+  factory _$CertificateUploaderCopyWith(_CertificateUploader value, $Res Function(_CertificateUploader) _then) = __$CertificateUploaderCopyWithImpl;
+@override @useResult
+$Res call({
+ String? name
+});
+
+
+
+
+}
+/// @nodoc
+class __$CertificateUploaderCopyWithImpl<$Res>
+    implements _$CertificateUploaderCopyWith<$Res> {
+  __$CertificateUploaderCopyWithImpl(this._self, this._then);
+
+  final _CertificateUploader _self;
+  final $Res Function(_CertificateUploader) _then;
+
+/// Create a copy of CertificateUploader
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,}) {
+  return _then(_CertificateUploader(
+name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$CalibrationCertificate {
 
- int get id; String? get certificateNumber; String? get laboratory; String? get calibratedAt; String? get expiresAt; int? get daysLeft; bool get isCurrent; String get status; String? get statusLabel; String? get originalName;
+ int get id; String? get certificateNumber; String? get laboratory; String? get calibratedAt; String? get expiresAt; int? get daysLeft; bool get isCurrent; String get status; String? get statusLabel; String? get originalName; String? get notes; CertificateUploader? get uploadedBy;
 /// Create a copy of CalibrationCertificate
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2351,16 +2623,16 @@ $CalibrationCertificateCopyWith<CalibrationCertificate> get copyWith => _$Calibr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CalibrationCertificate&&(identical(other.id, id) || other.id == id)&&(identical(other.certificateNumber, certificateNumber) || other.certificateNumber == certificateNumber)&&(identical(other.laboratory, laboratory) || other.laboratory == laboratory)&&(identical(other.calibratedAt, calibratedAt) || other.calibratedAt == calibratedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.daysLeft, daysLeft) || other.daysLeft == daysLeft)&&(identical(other.isCurrent, isCurrent) || other.isCurrent == isCurrent)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.originalName, originalName) || other.originalName == originalName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CalibrationCertificate&&(identical(other.id, id) || other.id == id)&&(identical(other.certificateNumber, certificateNumber) || other.certificateNumber == certificateNumber)&&(identical(other.laboratory, laboratory) || other.laboratory == laboratory)&&(identical(other.calibratedAt, calibratedAt) || other.calibratedAt == calibratedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.daysLeft, daysLeft) || other.daysLeft == daysLeft)&&(identical(other.isCurrent, isCurrent) || other.isCurrent == isCurrent)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.originalName, originalName) || other.originalName == originalName)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.uploadedBy, uploadedBy) || other.uploadedBy == uploadedBy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,certificateNumber,laboratory,calibratedAt,expiresAt,daysLeft,isCurrent,status,statusLabel,originalName);
+int get hashCode => Object.hash(runtimeType,id,certificateNumber,laboratory,calibratedAt,expiresAt,daysLeft,isCurrent,status,statusLabel,originalName,notes,uploadedBy);
 
 @override
 String toString() {
-  return 'CalibrationCertificate(id: $id, certificateNumber: $certificateNumber, laboratory: $laboratory, calibratedAt: $calibratedAt, expiresAt: $expiresAt, daysLeft: $daysLeft, isCurrent: $isCurrent, status: $status, statusLabel: $statusLabel, originalName: $originalName)';
+  return 'CalibrationCertificate(id: $id, certificateNumber: $certificateNumber, laboratory: $laboratory, calibratedAt: $calibratedAt, expiresAt: $expiresAt, daysLeft: $daysLeft, isCurrent: $isCurrent, status: $status, statusLabel: $statusLabel, originalName: $originalName, notes: $notes, uploadedBy: $uploadedBy)';
 }
 
 
@@ -2371,11 +2643,11 @@ abstract mixin class $CalibrationCertificateCopyWith<$Res>  {
   factory $CalibrationCertificateCopyWith(CalibrationCertificate value, $Res Function(CalibrationCertificate) _then) = _$CalibrationCertificateCopyWithImpl;
 @useResult
 $Res call({
- int id, String? certificateNumber, String? laboratory, String? calibratedAt, String? expiresAt, int? daysLeft, bool isCurrent, String status, String? statusLabel, String? originalName
+ int id, String? certificateNumber, String? laboratory, String? calibratedAt, String? expiresAt, int? daysLeft, bool isCurrent, String status, String? statusLabel, String? originalName, String? notes, CertificateUploader? uploadedBy
 });
 
 
-
+$CertificateUploaderCopyWith<$Res>? get uploadedBy;
 
 }
 /// @nodoc
@@ -2388,7 +2660,7 @@ class _$CalibrationCertificateCopyWithImpl<$Res>
 
 /// Create a copy of CalibrationCertificate
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? certificateNumber = freezed,Object? laboratory = freezed,Object? calibratedAt = freezed,Object? expiresAt = freezed,Object? daysLeft = freezed,Object? isCurrent = null,Object? status = null,Object? statusLabel = freezed,Object? originalName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? certificateNumber = freezed,Object? laboratory = freezed,Object? calibratedAt = freezed,Object? expiresAt = freezed,Object? daysLeft = freezed,Object? isCurrent = null,Object? status = null,Object? statusLabel = freezed,Object? originalName = freezed,Object? notes = freezed,Object? uploadedBy = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,certificateNumber: freezed == certificateNumber ? _self.certificateNumber : certificateNumber // ignore: cast_nullable_to_non_nullable
@@ -2400,10 +2672,24 @@ as int?,isCurrent: null == isCurrent ? _self.isCurrent : isCurrent // ignore: ca
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,statusLabel: freezed == statusLabel ? _self.statusLabel : statusLabel // ignore: cast_nullable_to_non_nullable
 as String?,originalName: freezed == originalName ? _self.originalName : originalName // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,uploadedBy: freezed == uploadedBy ? _self.uploadedBy : uploadedBy // ignore: cast_nullable_to_non_nullable
+as CertificateUploader?,
   ));
 }
+/// Create a copy of CalibrationCertificate
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CertificateUploaderCopyWith<$Res>? get uploadedBy {
+    if (_self.uploadedBy == null) {
+    return null;
+  }
 
+  return $CertificateUploaderCopyWith<$Res>(_self.uploadedBy!, (value) {
+    return _then(_self.copyWith(uploadedBy: value));
+  });
+}
 }
 
 
@@ -2485,10 +2771,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName,  String? notes,  CertificateUploader? uploadedBy)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CalibrationCertificate() when $default != null:
-return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName);case _:
+return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName,_that.notes,_that.uploadedBy);case _:
   return orElse();
 
 }
@@ -2506,10 +2792,10 @@ return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibrat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName,  String? notes,  CertificateUploader? uploadedBy)  $default,) {final _that = this;
 switch (_that) {
 case _CalibrationCertificate():
-return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName);case _:
+return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName,_that.notes,_that.uploadedBy);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2526,10 +2812,10 @@ return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibrat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? certificateNumber,  String? laboratory,  String? calibratedAt,  String? expiresAt,  int? daysLeft,  bool isCurrent,  String status,  String? statusLabel,  String? originalName,  String? notes,  CertificateUploader? uploadedBy)?  $default,) {final _that = this;
 switch (_that) {
 case _CalibrationCertificate() when $default != null:
-return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName);case _:
+return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibratedAt,_that.expiresAt,_that.daysLeft,_that.isCurrent,_that.status,_that.statusLabel,_that.originalName,_that.notes,_that.uploadedBy);case _:
   return null;
 
 }
@@ -2541,7 +2827,7 @@ return $default(_that.id,_that.certificateNumber,_that.laboratory,_that.calibrat
 @JsonSerializable()
 
 class _CalibrationCertificate implements CalibrationCertificate {
-  const _CalibrationCertificate({required this.id, this.certificateNumber, this.laboratory, this.calibratedAt, this.expiresAt, this.daysLeft, this.isCurrent = false, this.status = '', this.statusLabel, this.originalName});
+  const _CalibrationCertificate({required this.id, this.certificateNumber, this.laboratory, this.calibratedAt, this.expiresAt, this.daysLeft, this.isCurrent = false, this.status = '', this.statusLabel, this.originalName, this.notes, this.uploadedBy});
   factory _CalibrationCertificate.fromJson(Map<String, dynamic> json) => _$CalibrationCertificateFromJson(json);
 
 @override final  int id;
@@ -2554,6 +2840,8 @@ class _CalibrationCertificate implements CalibrationCertificate {
 @override@JsonKey() final  String status;
 @override final  String? statusLabel;
 @override final  String? originalName;
+@override final  String? notes;
+@override final  CertificateUploader? uploadedBy;
 
 /// Create a copy of CalibrationCertificate
 /// with the given fields replaced by the non-null parameter values.
@@ -2568,16 +2856,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CalibrationCertificate&&(identical(other.id, id) || other.id == id)&&(identical(other.certificateNumber, certificateNumber) || other.certificateNumber == certificateNumber)&&(identical(other.laboratory, laboratory) || other.laboratory == laboratory)&&(identical(other.calibratedAt, calibratedAt) || other.calibratedAt == calibratedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.daysLeft, daysLeft) || other.daysLeft == daysLeft)&&(identical(other.isCurrent, isCurrent) || other.isCurrent == isCurrent)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.originalName, originalName) || other.originalName == originalName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CalibrationCertificate&&(identical(other.id, id) || other.id == id)&&(identical(other.certificateNumber, certificateNumber) || other.certificateNumber == certificateNumber)&&(identical(other.laboratory, laboratory) || other.laboratory == laboratory)&&(identical(other.calibratedAt, calibratedAt) || other.calibratedAt == calibratedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.daysLeft, daysLeft) || other.daysLeft == daysLeft)&&(identical(other.isCurrent, isCurrent) || other.isCurrent == isCurrent)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.originalName, originalName) || other.originalName == originalName)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.uploadedBy, uploadedBy) || other.uploadedBy == uploadedBy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,certificateNumber,laboratory,calibratedAt,expiresAt,daysLeft,isCurrent,status,statusLabel,originalName);
+int get hashCode => Object.hash(runtimeType,id,certificateNumber,laboratory,calibratedAt,expiresAt,daysLeft,isCurrent,status,statusLabel,originalName,notes,uploadedBy);
 
 @override
 String toString() {
-  return 'CalibrationCertificate(id: $id, certificateNumber: $certificateNumber, laboratory: $laboratory, calibratedAt: $calibratedAt, expiresAt: $expiresAt, daysLeft: $daysLeft, isCurrent: $isCurrent, status: $status, statusLabel: $statusLabel, originalName: $originalName)';
+  return 'CalibrationCertificate(id: $id, certificateNumber: $certificateNumber, laboratory: $laboratory, calibratedAt: $calibratedAt, expiresAt: $expiresAt, daysLeft: $daysLeft, isCurrent: $isCurrent, status: $status, statusLabel: $statusLabel, originalName: $originalName, notes: $notes, uploadedBy: $uploadedBy)';
 }
 
 
@@ -2588,11 +2876,11 @@ abstract mixin class _$CalibrationCertificateCopyWith<$Res> implements $Calibrat
   factory _$CalibrationCertificateCopyWith(_CalibrationCertificate value, $Res Function(_CalibrationCertificate) _then) = __$CalibrationCertificateCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? certificateNumber, String? laboratory, String? calibratedAt, String? expiresAt, int? daysLeft, bool isCurrent, String status, String? statusLabel, String? originalName
+ int id, String? certificateNumber, String? laboratory, String? calibratedAt, String? expiresAt, int? daysLeft, bool isCurrent, String status, String? statusLabel, String? originalName, String? notes, CertificateUploader? uploadedBy
 });
 
 
-
+@override $CertificateUploaderCopyWith<$Res>? get uploadedBy;
 
 }
 /// @nodoc
@@ -2605,7 +2893,7 @@ class __$CalibrationCertificateCopyWithImpl<$Res>
 
 /// Create a copy of CalibrationCertificate
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? certificateNumber = freezed,Object? laboratory = freezed,Object? calibratedAt = freezed,Object? expiresAt = freezed,Object? daysLeft = freezed,Object? isCurrent = null,Object? status = null,Object? statusLabel = freezed,Object? originalName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? certificateNumber = freezed,Object? laboratory = freezed,Object? calibratedAt = freezed,Object? expiresAt = freezed,Object? daysLeft = freezed,Object? isCurrent = null,Object? status = null,Object? statusLabel = freezed,Object? originalName = freezed,Object? notes = freezed,Object? uploadedBy = freezed,}) {
   return _then(_CalibrationCertificate(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,certificateNumber: freezed == certificateNumber ? _self.certificateNumber : certificateNumber // ignore: cast_nullable_to_non_nullable
@@ -2617,11 +2905,25 @@ as int?,isCurrent: null == isCurrent ? _self.isCurrent : isCurrent // ignore: ca
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,statusLabel: freezed == statusLabel ? _self.statusLabel : statusLabel // ignore: cast_nullable_to_non_nullable
 as String?,originalName: freezed == originalName ? _self.originalName : originalName // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,uploadedBy: freezed == uploadedBy ? _self.uploadedBy : uploadedBy // ignore: cast_nullable_to_non_nullable
+as CertificateUploader?,
   ));
 }
 
+/// Create a copy of CalibrationCertificate
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CertificateUploaderCopyWith<$Res>? get uploadedBy {
+    if (_self.uploadedBy == null) {
+    return null;
+  }
 
+  return $CertificateUploaderCopyWith<$Res>(_self.uploadedBy!, (value) {
+    return _then(_self.copyWith(uploadedBy: value));
+  });
+}
 }
 
 

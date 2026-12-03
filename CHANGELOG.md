@@ -2,6 +2,27 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.6.0+17] - 2026-12-03
+### Añadido
+- Almacenes: **crear, editar y eliminar almacenes**, con búsqueda por nombre o código.
+- Almacenes: **crear, editar y eliminar zonas** (tipo, rangos de temperatura y humedad) y **ubicaciones** (volumen, calculable con las medidas, y peso máximo), desde el detalle del almacén. Cada acción exige su permiso.
+- Almacenes: lista de **usuarios con acceso** a cada almacén.
+- El detalle muestra el tipo y las condiciones de cada zona.
+- Almacenes: **activar o desactivar** un almacén al editarlo. **Requiere el backend actualizado** (uno anterior ignora el cambio). Con él, además, quien crea un almacén queda asignado, los códigos se conservan al editar y no se puede eliminar lo que está en uso.
+- Monitoreo: registrar un equipo **con certificado adjunto** también requiere el backend actualizado (uno anterior responde con error); mientras tanto se puede cargar desde la ficha del equipo.
+
+### Corregido
+- Las barras de ocupación ya no se cortan con el texto del sistema ampliado.
+
+## [1.5.0+16] - 2026-12-03
+### Añadido
+- Monitoreo: **registrar equipos** (almacén, zona con sus condiciones, nombre, variable y unidad, con certificado de calibración opcional), **editarlos** (incluida la reactivación) y **desactivarlos**, según permisos.
+- Monitoreo: **cargar certificados de calibración** (foto o PDF/imagen hasta 10 MB, vencimiento, fecha de calibración, número, laboratorio y observaciones) y **retirar** los cargados por error. El historial muestra fecha de calibración, quién cargó y observaciones.
+- Monitoreo: filtros por almacén, zona, tipo y estado de calibración, aviso de calibraciones pendientes y pantalla de **control estadístico** (Cp, Cpk, límites y lecturas fuera de control).
+
+### Corregido
+- Las etiquetas bajo las gráficas y el estado de cada certificado ya no se cortan con el texto del sistema ampliado.
+
 ## [1.4.0+15] - 2026-11-27
 ### Añadido
 - Órdenes de servicio: la sección ahora **lista las órdenes** (la más reciente primero, con paginación), con búsqueda por número de orden o por documento del paciente y filtro por estado de facturación (todas, sin facturar, facturadas, anuladas). Reemplaza la búsqueda por número exacto. **Requiere el backend actualizado.**

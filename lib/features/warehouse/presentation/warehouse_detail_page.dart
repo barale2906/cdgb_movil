@@ -1,16 +1,26 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_capacity.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_capacity_provider.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
+import 'package:sga_bojanini/core/warehouse/zone.dart';
+import 'package:sga_bojanini/core/warehouse/zone_repository.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
 import 'package:sga_bojanini/core/widgets/info_row.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/features/warehouse/presentation/capacity_bars.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/location_row.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/warehouse_menu.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/warehouse_paths.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/zone_tile.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Detalle de un almacén: datos básicos y capacidad por zona y ubicación.
@@ -29,8 +39,35 @@ class WarehouseDetailPage extends ConsumerWidget {
         ?.where((w) => w.id == warehouseId)
         .firstOrNull;
 
+    final permissions = ref.watch(permissionServiceProvider);
+    final tree = capacity.value;
+    final name = summary?.name ?? tree?.name;
+    // Tipo y condiciones de cada zona: complemento que no bloquea la vista.
+    final zones = permissions.can('zonas.ver')
+        ? ref.watch(zonesProvider).value ?? const <Zone>[]
+        : const <Zone>[];
+
     return Scaffold(
-      appBar: AppBar(title: Text(summary?.name ?? l10n.warehouseDetailTitle)),
+      appBar: AppBar(
+        title: Text(name ?? l10n.warehouseDetailTitle),
+        actions: [
+          if (tree != null)
+            WarehouseMenu(
+              warehouseId: warehouseId,
+              name: name ?? tree.name,
+              hasStock: hasStock(tree.capacityVolume, tree.capacityWeight),
+            ),
+        ],
+      ),
+      floatingActionButton: permissions.can('zonas.crear') && tree != null
+          ? FloatingActionButton.extended(
+              onPressed: () => unawaited(
+                context.push(WarehousePaths.newZone(warehouseId)),
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.zoneAdd),
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -47,7 +84,12 @@ class WarehouseDetailPage extends ConsumerWidget {
                   onRefresh: () => ref.refresh(
                     warehouseCapacityProvider(warehouseId).future,
                   ),
-                  child: _Content(summary: summary, capacity: data),
+                  child: _Content(
+                    warehouseId: warehouseId,
+                    summary: summary,
+                    capacity: data,
+                    zones: {for (final zone in zones) zone.id: zone},
+                  ),
                 ),
               ),
             ),
@@ -59,10 +101,17 @@ class WarehouseDetailPage extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.summary, required this.capacity});
+  const _Content({
+    required this.warehouseId,
+    required this.summary,
+    required this.capacity,
+    required this.zones,
+  });
 
+  final int warehouseId;
   final WarehouseSummary? summary;
   final WarehouseCapacity capacity;
+  final Map<int, Zone> zones;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +119,12 @@ class _Content extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.fabClearance,
+      ),
       children: [
         InfoRow(
           label: l10n.warehouseCode,
@@ -100,55 +154,14 @@ class _Content extends StatelessWidget {
             message: l10n.capacityNoZones,
           )
         else
-          for (final zone in capacity.zones) _ZoneTile(zone: zone),
-      ],
-    );
-  }
-}
-
-class _ZoneTile extends StatelessWidget {
-  const _ZoneTile({required this.zone});
-
-  final ZoneCapacity zone;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: ExpansionTile(
-          shape: const Border(),
-          collapsedShape: const Border(),
-          title: Text(zone.name),
-          subtitle: Text(l10n.capacityLocationCount(zone.locations.length)),
-          childrenPadding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            CapacityBars(
-              volume: zone.capacityVolume,
-              weight: zone.capacityWeight,
+          for (final zone in capacity.zones)
+            ZoneTile(
+              key: ValueKey(zone.id),
+              warehouseId: warehouseId,
+              zone: zone,
+              details: zones[zone.id],
             ),
-            for (final location in zone.locations) ...[
-              const Divider(height: AppSpacing.lg),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  location.code == null
-                      ? location.name
-                      : '${location.name} · ${location.code}',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              CapacityBars(
-                volume: location.capacityVolume,
-                weight: location.capacityWeight,
-              ),
-            ],
-          ],
-        ),
-      ),
+      ],
     );
   }
 }

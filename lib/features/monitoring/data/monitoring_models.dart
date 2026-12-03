@@ -25,6 +25,8 @@ abstract class SensorZone with _$SensorZone {
     required int id,
     String? name,
     String? code,
+    String? type,
+    int? warehouseId,
     @DoubleConverter() double? tempMin,
     @DoubleConverter() double? tempMax,
     @DoubleConverter() double? humidityMin,
@@ -71,6 +73,7 @@ abstract class Sensor with _$Sensor {
     @SensorTypeConverter() @Default(SensorType.unknown) SensorType type,
     @Default('') String unit,
     String? code,
+    int? zoneId,
     @Default(true) bool isActive,
     SensorZone? zone,
     SensorCalibration? calibration,
@@ -155,6 +158,14 @@ abstract class TrendAnalysis with _$TrendAnalysis {
 }
 
 @freezed
+abstract class CertificateUploader with _$CertificateUploader {
+  const factory CertificateUploader({String? name}) = _CertificateUploader;
+
+  factory CertificateUploader.fromJson(Map<String, dynamic> json) =>
+      _$CertificateUploaderFromJson(json);
+}
+
+@freezed
 abstract class CalibrationCertificate with _$CalibrationCertificate {
   const factory CalibrationCertificate({
     required int id,
@@ -167,6 +178,8 @@ abstract class CalibrationCertificate with _$CalibrationCertificate {
     @Default('') String status,
     String? statusLabel,
     String? originalName,
+    String? notes,
+    CertificateUploader? uploadedBy,
   }) = _CalibrationCertificate;
 
   factory CalibrationCertificate.fromJson(Map<String, dynamic> json) =>

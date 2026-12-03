@@ -2487,16 +2487,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get assetDocumentAdd => 'Agregar documento';
 
   @override
-  String get assetDocumentTakePhoto => 'Tomar una foto';
+  String get attachmentTakePhoto => 'Tomar una foto';
 
   @override
-  String get assetDocumentGallery => 'Elegir de la galería';
+  String get attachmentGallery => 'Elegir de la galería';
 
   @override
-  String get assetDocumentFile => 'Elegir un archivo (PDF o imagen)';
+  String get attachmentFile => 'Elegir un archivo (PDF o imagen)';
 
   @override
-  String get assetDocumentTooLarge =>
+  String get attachmentTooLarge =>
       'El archivo supera los 10 MB. Elija uno más liviano.';
 
   @override
@@ -3781,4 +3781,425 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get variantNoSuppliers => 'Sin proveedores registrados.';
+
+  @override
+  String get sensorNew => 'Nuevo equipo';
+
+  @override
+  String get sensorNewTitle => 'Nuevo equipo de monitoreo';
+
+  @override
+  String get sensorEditTitle => 'Editar equipo';
+
+  @override
+  String get sensorEdit => 'Editar equipo';
+
+  @override
+  String get sensorDeactivate => 'Desactivar equipo';
+
+  @override
+  String sensorDeactivateConfirm(String name) {
+    return '¿Desactivar «$name»? Se conservan sus lecturas y certificados. Puede reactivarlo al editarlo.';
+  }
+
+  @override
+  String get sensorDeactivated => 'Equipo desactivado.';
+
+  @override
+  String get sensorCreated => 'Equipo creado.';
+
+  @override
+  String get sensorUpdated => 'Equipo actualizado.';
+
+  @override
+  String get sensorSave => 'Guardar equipo';
+
+  @override
+  String get sensorCreate => 'Crear equipo';
+
+  @override
+  String get sensorName => 'Nombre del equipo';
+
+  @override
+  String get sensorTypeField => 'Variable que mide';
+
+  @override
+  String get sensorUnit => 'Unidad';
+
+  @override
+  String get sensorWarehouse => 'Almacén';
+
+  @override
+  String get sensorZoneField => 'Zona';
+
+  @override
+  String get sensorZoneEmpty => 'Este almacén no tiene zonas activas.';
+
+  @override
+  String get sensorNoZones => 'No hay almacenes con zonas activas.';
+
+  @override
+  String zoneConditions(String temperature, String humidity) {
+    return 'Condiciones de la zona: temperatura $temperature; humedad $humidity.';
+  }
+
+  @override
+  String get zoneNoRange => 'sin rango';
+
+  @override
+  String get sensorActive => 'Equipo activo';
+
+  @override
+  String get sensorAttachCertificate => 'Adjuntar certificado de calibración';
+
+  @override
+  String get sensorAttachCertificateHelp =>
+      'Opcional: si no lo tiene a la mano, cárguelo después en Calibraciones.';
+
+  @override
+  String get sensorTimeout =>
+      'El servidor tardó en responder. Revise la lista de equipos antes de repetir.';
+
+  @override
+  String get sensorFilters => 'Filtros';
+
+  @override
+  String sensorFiltersActive(int count) {
+    return 'Filtros ($count activos)';
+  }
+
+  @override
+  String get sensorFilterAll => 'Todos';
+
+  @override
+  String get sensorFilterType => 'Tipo';
+
+  @override
+  String get sensorFilterCalibration => 'Calibración';
+
+  @override
+  String get sensorFilterEmpty => 'No hay equipos para los filtros elegidos.';
+
+  @override
+  String sensorCalibrationIssues(int expired, int expiring, int missing) {
+    return 'Calibración de equipos: $expired vencidos, $expiring por vencer y $missing sin certificado.';
+  }
+
+  @override
+  String get calibrationUpload => 'Cargar certificado';
+
+  @override
+  String get calibrationUploadTitle => 'Nuevo certificado';
+
+  @override
+  String get calibrationFile => 'Archivo del certificado';
+
+  @override
+  String get calibrationChooseFile => 'Elegir archivo (PDF o imagen)';
+
+  @override
+  String get calibrationChangeFile => 'Cambiar archivo';
+
+  @override
+  String get calibrationFileRequired => 'Adjunte el archivo del certificado.';
+
+  @override
+  String get calibrationExpiresAt => 'Fecha de vencimiento';
+
+  @override
+  String get calibrationCalibratedAt => 'Fecha de calibración (opcional)';
+
+  @override
+  String get calibrationNumber => 'Número de certificado (opcional)';
+
+  @override
+  String get calibrationLaboratory => 'Laboratorio (opcional)';
+
+  @override
+  String get calibrationNotes => 'Observaciones (opcional)';
+
+  @override
+  String get calibrationDatesOrder =>
+      'El vencimiento no puede ser anterior a la calibración.';
+
+  @override
+  String get calibrationUploaded => 'Certificado cargado.';
+
+  @override
+  String get calibrationTimeout =>
+      'El servidor tardó en responder. Revise el historial de certificados antes de repetir.';
+
+  @override
+  String get calibrationRemove => 'Retirar certificado';
+
+  @override
+  String get calibrationRemoveCurrent =>
+      'Úselo solo si se cargó por error: el certificado anterior volverá a quedar como vigente.';
+
+  @override
+  String get calibrationRemoveHistory =>
+      '¿Retirar este certificado del historial? Úselo solo si se cargó por error.';
+
+  @override
+  String get calibrationRemoved => 'Certificado retirado.';
+
+  @override
+  String calibrationDoneAt(String date) {
+    return 'Calibrado el $date';
+  }
+
+  @override
+  String calibrationUploadedBy(String name) {
+    return 'Cargado por $name';
+  }
+
+  @override
+  String get controlTitle => 'Control estadístico';
+
+  @override
+  String get controlMean => 'Promedio';
+
+  @override
+  String get controlStdDev => 'Desviación estándar';
+
+  @override
+  String get controlCp => 'Cp (capacidad)';
+
+  @override
+  String get controlCpk => 'Cpk (capacidad real)';
+
+  @override
+  String get controlUcl => 'Límite de control superior';
+
+  @override
+  String get controlUwl => 'Límite de advertencia superior';
+
+  @override
+  String get controlLwl => 'Límite de advertencia inferior';
+
+  @override
+  String get controlLcl => 'Límite de control inferior';
+
+  @override
+  String get controlOutCount => 'Puntos fuera de control';
+
+  @override
+  String get controlCapable => 'Proceso capaz';
+
+  @override
+  String get controlNotCapable => 'Proceso no capaz';
+
+  @override
+  String get controlCapableHelp =>
+      'Cp y Cpk de 1,33 o más indican un proceso capaz y centrado.';
+
+  @override
+  String get controlNotEnough =>
+      'Se necesitan al menos dos lecturas en el periodo.';
+
+  @override
+  String controlChartLabel(String lcl, String ucl) {
+    return 'Lecturas del periodo frente a los límites de control $lcl a $ucl';
+  }
+
+  @override
+  String get controlOutTitle => 'Lecturas fuera de control';
+
+  @override
+  String controlDeviation(String value) {
+    return '$value desviaciones del promedio';
+  }
+
+  @override
+  String get fieldName => 'Nombre';
+
+  @override
+  String get codeFromNameHelp =>
+      'Si lo deja vacío, se genera a partir del nombre.';
+
+  @override
+  String validationMin(String value) {
+    return 'No puede ser menor que $value.';
+  }
+
+  @override
+  String validationMax(String value) {
+    return 'No puede ser mayor que $value.';
+  }
+
+  @override
+  String get validationMaxBelowMin =>
+      'El máximo no puede ser menor que el mínimo.';
+
+  @override
+  String get deleteHasStock => 'Tiene existencias registradas.';
+
+  @override
+  String get deleteNotChecked =>
+      'Antes de eliminar, verifique que no tenga existencias ni equipos.';
+
+  @override
+  String get warehouseSearch => 'Buscar por nombre o código';
+
+  @override
+  String get warehouseNew => 'Nuevo almacén';
+
+  @override
+  String get warehouseNewTitle => 'Nuevo almacén';
+
+  @override
+  String get warehouseEditTitle => 'Editar almacén';
+
+  @override
+  String get warehouseEdit => 'Editar almacén';
+
+  @override
+  String get warehouseCreate => 'Crear almacén';
+
+  @override
+  String get warehouseCreated => 'Almacén creado.';
+
+  @override
+  String get warehouseCreatedUnassigned =>
+      'Almacén creado. Aún no está asignado a usted: pida a un administrador que se lo asigne.';
+
+  @override
+  String get warehouseUpdated => 'Almacén actualizado.';
+
+  @override
+  String get warehouseActive => 'Almacén activo';
+
+  @override
+  String get warehouseActiveHelp =>
+      'Un almacén inactivo no entra en la carga de inventario inicial; los demás movimientos siguen permitidos.';
+
+  @override
+  String get warehouseDelete => 'Eliminar almacén';
+
+  @override
+  String warehouseDeleteConfirm(String name) {
+    return '¿Eliminar el almacén «$name» con sus zonas y ubicaciones?';
+  }
+
+  @override
+  String get warehouseDeleted => 'Almacén eliminado.';
+
+  @override
+  String get warehouseTimeout =>
+      'El servidor tardó en responder y el cambio pudo haberse guardado. Revise antes de repetirlo.';
+
+  @override
+  String get warehouseUsersTitle => 'Usuarios con acceso';
+
+  @override
+  String get warehouseUsersEmpty => 'Este almacén no tiene usuarios asignados.';
+
+  @override
+  String get zoneAdd => 'Agregar zona';
+
+  @override
+  String get zoneNewTitle => 'Nueva zona';
+
+  @override
+  String get zoneEditTitle => 'Editar zona';
+
+  @override
+  String get zoneEdit => 'Editar zona';
+
+  @override
+  String get zoneCreate => 'Crear zona';
+
+  @override
+  String get zoneSaved => 'Zona guardada.';
+
+  @override
+  String get zoneDelete => 'Eliminar zona';
+
+  @override
+  String zoneDeleteConfirm(String name) {
+    return '¿Eliminar la zona «$name» con sus ubicaciones?';
+  }
+
+  @override
+  String get zoneDeleted => 'Zona eliminada.';
+
+  @override
+  String get zoneType => 'Tipo de zona';
+
+  @override
+  String get zoneTypeAmbient => 'Ambiente';
+
+  @override
+  String get zoneTypeCold => 'Refrigerado';
+
+  @override
+  String get zoneTypeFrozen => 'Congelado';
+
+  @override
+  String get zoneTypeControlled => 'Controlado';
+
+  @override
+  String get zoneTempMin => 'Temperatura mínima (°C)';
+
+  @override
+  String get zoneTempMax => 'Temperatura máxima (°C)';
+
+  @override
+  String get zoneHumidityMin => 'Humedad mínima (%)';
+
+  @override
+  String get zoneHumidityMax => 'Humedad máxima (%)';
+
+  @override
+  String get locationAdd => 'Agregar ubicación';
+
+  @override
+  String get locationNewTitle => 'Nueva ubicación';
+
+  @override
+  String get locationEditTitle => 'Editar ubicación';
+
+  @override
+  String get locationEdit => 'Editar ubicación';
+
+  @override
+  String get locationCreate => 'Crear ubicación';
+
+  @override
+  String get locationSaved => 'Ubicación guardada.';
+
+  @override
+  String get locationDelete => 'Eliminar ubicación';
+
+  @override
+  String locationDeleteConfirm(String name) {
+    return '¿Eliminar la ubicación «$name»?';
+  }
+
+  @override
+  String get locationDeleted => 'Ubicación eliminada.';
+
+  @override
+  String locationOptions(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get locationDimensionsHelp =>
+      'Opcional: con alto, ancho y largo se calcula el volumen.';
+
+  @override
+  String get locationHeight => 'Alto (cm)';
+
+  @override
+  String get locationWidth => 'Ancho (cm)';
+
+  @override
+  String get locationLength => 'Largo (cm)';
+
+  @override
+  String get locationVolume => 'Volumen (cm³)';
+
+  @override
+  String get locationMaxWeight => 'Peso máximo (kg)';
 }

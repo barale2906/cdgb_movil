@@ -39,6 +39,9 @@ abstract final class AppSpacing {
   static const double xl = 32;
   static const double xxl = 48;
   static const double xxxl = 64;
+
+  /// Margen inferior de una lista para que el botón flotante no la tape.
+  static const double fabClearance = 88;
 }
 
 abstract final class AppRadius {

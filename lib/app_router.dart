@@ -35,7 +35,6 @@ import 'package:sga_bojanini/features/notifications/presentation/notifications_p
 import 'package:sga_bojanini/features/purchasing/presentation/purchasing_page.dart';
 import 'package:sga_bojanini/features/reports/presentation/reports_page.dart';
 import 'package:sga_bojanini/features/service_orders/presentation/service_orders_page.dart';
-import 'package:sga_bojanini/features/warehouse/presentation/warehouse_detail_page.dart';
 import 'package:sga_bojanini/features/warehouse/presentation/warehouses_page.dart';
 import 'package:sga_bojanini/routes/asset_routes.dart';
 import 'package:sga_bojanini/routes/clinical_routes.dart';
@@ -47,6 +46,7 @@ import 'package:sga_bojanini/routes/purchasing_routes.dart';
 import 'package:sga_bojanini/routes/report_routes.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 import 'package:sga_bojanini/routes/service_order_routes.dart';
+import 'package:sga_bojanini/routes/warehouse_routes.dart';
 
 /// Mapa de rutas y guardas. Vive en la raíz (no en `core/`) porque es el
 /// único lugar que compone pantallas de varias features.
@@ -87,12 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
         ],
       ),
-      GoRoute(
-        path: '${AppSection.warehouses.path}/:id',
-        builder: (_, state) => WarehouseDetailPage(
-          warehouseId: int.parse(state.pathParameters['id']!),
-        ),
-      ),
+      ...warehouseRoutes(ref),
       GoRoute(
         path: '${AppSection.catalog.path}/products/:id',
         builder: (_, state) => ProductDetailPage(

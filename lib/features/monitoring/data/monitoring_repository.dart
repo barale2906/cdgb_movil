@@ -7,7 +7,9 @@ import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/features/monitoring/data/alert_rule_request.dart';
+import 'package:sga_bojanini/features/monitoring/data/control_chart.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
+import 'package:sga_bojanini/features/monitoring/data/sensor_requests.dart';
 
 /// Resultado de registrar una lectura: la lectura y cuántas alertas generó.
 class ReadingResult {
@@ -35,6 +37,37 @@ class MonitoringRepository {
     return Sensor.fromJson(ApiResponse.object(response));
   });
 
+  /// Crea el equipo; con [certificate] todo viaja en un solo multipart.
+  /// Escritura: nunca se reintenta sola.
+  Future<Sensor> createSensor(
+    SensorDraft draft, {
+    CalibrationDraft? certificate,
+  }) => apiCall(() async {
+    final response = await _dio.post<dynamic>(
+      '/sensors',
+      data: certificate == null
+          ? draft.toJson()
+          : _multipart(
+              certificate,
+              prefix: CalibrationDraft.sensorPrefix,
+              extra: draft.toJson(),
+            ),
+    );
+    return Sensor.fromJson(ApiResponse.object(response));
+  });
+
+  Future<Sensor> updateSensor(int id, SensorDraft draft) => apiCall(() async {
+    final response = await _dio.put<dynamic>(
+      '/sensors/$id',
+      data: draft.toJson(),
+    );
+    return Sensor.fromJson(ApiResponse.object(response));
+  });
+
+  /// El servidor no borra: desactiva el equipo y conserva su historial.
+  Future<void> deactivateSensor(int id) =>
+      apiCall(() => _dio.delete<dynamic>('/sensors/$id'));
+
   Future<List<Reading>> readings(
     int sensorId, {
     required DateTime from,
@@ -57,6 +90,18 @@ class MonitoringRepository {
       queryParameters: _range(from, to),
     );
     return TrendAnalysis.fromJson(ApiResponse.object(response));
+  });
+
+  Future<ControlChart> controlChart(
+    int sensorId, {
+    required DateTime from,
+    required DateTime to,
+  }) => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/sensors/$sensorId/statistics',
+      queryParameters: _range(from, to),
+    );
+    return ControlChart.fromJson(ApiResponse.object(response));
   });
 
   /// Lectura manual (escritura: nunca se reintenta sola).
@@ -88,6 +133,22 @@ class MonitoringRepository {
         );
         return ApiResponse.list(response, CalibrationCertificate.fromJson);
       });
+
+  /// Carga un certificado, que pasa a ser el vigente.
+  Future<CalibrationCertificate> uploadCalibration(
+    int sensorId,
+    CalibrationDraft draft,
+  ) => apiCall(() async {
+    final response = await _dio.post<dynamic>(
+      '/sensors/$sensorId/calibrations',
+      data: _multipart(draft),
+    );
+    return CalibrationCertificate.fromJson(ApiResponse.object(response));
+  });
+
+  /// Retira un certificado cargado por error (borrado lógico).
+  Future<void> deleteCalibration(int id) =>
+      apiCall(() => _dio.delete<dynamic>('/calibrations/$id'));
 
   /// Certificado (PDF o imagen) como bytes; el enlace directo daría 401.
   Future<Uint8List> downloadCalibration(int id) => apiCall(() async {
@@ -139,6 +200,19 @@ class MonitoringRepository {
   Future<void> deleteAlertRule(int id) => apiCall(() async {
     final response = await _dio.delete<dynamic>('/alert-rules/$id');
     ApiResponse.message(response);
+  });
+
+  static FormData _multipart(
+    CalibrationDraft draft, {
+    String prefix = '',
+    Json extra = const {},
+  }) => FormData.fromMap({
+    ...extra,
+    ...draft.toFields(prefix),
+    '${prefix}file': MultipartFile.fromBytes(
+      draft.file.bytes,
+      filename: draft.file.name,
+    ),
   });
 
   static Map<String, String> _range(DateTime from, DateTime to) => {

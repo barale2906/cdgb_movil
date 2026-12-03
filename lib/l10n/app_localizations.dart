@@ -4678,29 +4678,29 @@ abstract class AppLocalizations {
   /// **'Agregar documento'**
   String get assetDocumentAdd;
 
-  /// No description provided for @assetDocumentTakePhoto.
+  /// No description provided for @attachmentTakePhoto.
   ///
   /// In es, this message translates to:
   /// **'Tomar una foto'**
-  String get assetDocumentTakePhoto;
+  String get attachmentTakePhoto;
 
-  /// No description provided for @assetDocumentGallery.
+  /// No description provided for @attachmentGallery.
   ///
   /// In es, this message translates to:
   /// **'Elegir de la galería'**
-  String get assetDocumentGallery;
+  String get attachmentGallery;
 
-  /// No description provided for @assetDocumentFile.
+  /// No description provided for @attachmentFile.
   ///
   /// In es, this message translates to:
   /// **'Elegir un archivo (PDF o imagen)'**
-  String get assetDocumentFile;
+  String get attachmentFile;
 
-  /// No description provided for @assetDocumentTooLarge.
+  /// No description provided for @attachmentTooLarge.
   ///
   /// In es, this message translates to:
   /// **'El archivo supera los 10 MB. Elija uno más liviano.'**
-  String get assetDocumentTooLarge;
+  String get attachmentTooLarge;
 
   /// No description provided for @assetDocumentExpired.
   ///
@@ -7023,6 +7023,762 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin proveedores registrados.'**
   String get variantNoSuppliers;
+
+  /// No description provided for @sensorNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo equipo'**
+  String get sensorNew;
+
+  /// No description provided for @sensorNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo equipo de monitoreo'**
+  String get sensorNewTitle;
+
+  /// No description provided for @sensorEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar equipo'**
+  String get sensorEditTitle;
+
+  /// No description provided for @sensorEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar equipo'**
+  String get sensorEdit;
+
+  /// No description provided for @sensorDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar equipo'**
+  String get sensorDeactivate;
+
+  /// No description provided for @sensorDeactivateConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar «{name}»? Se conservan sus lecturas y certificados. Puede reactivarlo al editarlo.'**
+  String sensorDeactivateConfirm(String name);
+
+  /// No description provided for @sensorDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo desactivado.'**
+  String get sensorDeactivated;
+
+  /// No description provided for @sensorCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo creado.'**
+  String get sensorCreated;
+
+  /// No description provided for @sensorUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo actualizado.'**
+  String get sensorUpdated;
+
+  /// No description provided for @sensorSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar equipo'**
+  String get sensorSave;
+
+  /// No description provided for @sensorCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear equipo'**
+  String get sensorCreate;
+
+  /// No description provided for @sensorName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del equipo'**
+  String get sensorName;
+
+  /// No description provided for @sensorTypeField.
+  ///
+  /// In es, this message translates to:
+  /// **'Variable que mide'**
+  String get sensorTypeField;
+
+  /// No description provided for @sensorUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidad'**
+  String get sensorUnit;
+
+  /// No description provided for @sensorWarehouse.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén'**
+  String get sensorWarehouse;
+
+  /// No description provided for @sensorZoneField.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona'**
+  String get sensorZoneField;
+
+  /// No description provided for @sensorZoneEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Este almacén no tiene zonas activas.'**
+  String get sensorZoneEmpty;
+
+  /// No description provided for @sensorNoZones.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay almacenes con zonas activas.'**
+  String get sensorNoZones;
+
+  /// No description provided for @zoneConditions.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones de la zona: temperatura {temperature}; humedad {humidity}.'**
+  String zoneConditions(String temperature, String humidity);
+
+  /// No description provided for @zoneNoRange.
+  ///
+  /// In es, this message translates to:
+  /// **'sin rango'**
+  String get zoneNoRange;
+
+  /// No description provided for @sensorActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo activo'**
+  String get sensorActive;
+
+  /// No description provided for @sensorAttachCertificate.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjuntar certificado de calibración'**
+  String get sensorAttachCertificate;
+
+  /// No description provided for @sensorAttachCertificateHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional: si no lo tiene a la mano, cárguelo después en Calibraciones.'**
+  String get sensorAttachCertificateHelp;
+
+  /// No description provided for @sensorTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'El servidor tardó en responder. Revise la lista de equipos antes de repetir.'**
+  String get sensorTimeout;
+
+  /// No description provided for @sensorFilters.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros'**
+  String get sensorFilters;
+
+  /// No description provided for @sensorFiltersActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros ({count} activos)'**
+  String sensorFiltersActive(int count);
+
+  /// No description provided for @sensorFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get sensorFilterAll;
+
+  /// No description provided for @sensorFilterType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get sensorFilterType;
+
+  /// No description provided for @sensorFilterCalibration.
+  ///
+  /// In es, this message translates to:
+  /// **'Calibración'**
+  String get sensorFilterCalibration;
+
+  /// No description provided for @sensorFilterEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay equipos para los filtros elegidos.'**
+  String get sensorFilterEmpty;
+
+  /// No description provided for @sensorCalibrationIssues.
+  ///
+  /// In es, this message translates to:
+  /// **'Calibración de equipos: {expired} vencidos, {expiring} por vencer y {missing} sin certificado.'**
+  String sensorCalibrationIssues(int expired, int expiring, int missing);
+
+  /// No description provided for @calibrationUpload.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar certificado'**
+  String get calibrationUpload;
+
+  /// No description provided for @calibrationUploadTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo certificado'**
+  String get calibrationUploadTitle;
+
+  /// No description provided for @calibrationFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo del certificado'**
+  String get calibrationFile;
+
+  /// No description provided for @calibrationChooseFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir archivo (PDF o imagen)'**
+  String get calibrationChooseFile;
+
+  /// No description provided for @calibrationChangeFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar archivo'**
+  String get calibrationChangeFile;
+
+  /// No description provided for @calibrationFileRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjunte el archivo del certificado.'**
+  String get calibrationFileRequired;
+
+  /// No description provided for @calibrationExpiresAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de vencimiento'**
+  String get calibrationExpiresAt;
+
+  /// No description provided for @calibrationCalibratedAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de calibración (opcional)'**
+  String get calibrationCalibratedAt;
+
+  /// No description provided for @calibrationNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de certificado (opcional)'**
+  String get calibrationNumber;
+
+  /// No description provided for @calibrationLaboratory.
+  ///
+  /// In es, this message translates to:
+  /// **'Laboratorio (opcional)'**
+  String get calibrationLaboratory;
+
+  /// No description provided for @calibrationNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones (opcional)'**
+  String get calibrationNotes;
+
+  /// No description provided for @calibrationDatesOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'El vencimiento no puede ser anterior a la calibración.'**
+  String get calibrationDatesOrder;
+
+  /// No description provided for @calibrationUploaded.
+  ///
+  /// In es, this message translates to:
+  /// **'Certificado cargado.'**
+  String get calibrationUploaded;
+
+  /// No description provided for @calibrationTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'El servidor tardó en responder. Revise el historial de certificados antes de repetir.'**
+  String get calibrationTimeout;
+
+  /// No description provided for @calibrationRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Retirar certificado'**
+  String get calibrationRemove;
+
+  /// No description provided for @calibrationRemoveCurrent.
+  ///
+  /// In es, this message translates to:
+  /// **'Úselo solo si se cargó por error: el certificado anterior volverá a quedar como vigente.'**
+  String get calibrationRemoveCurrent;
+
+  /// No description provided for @calibrationRemoveHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Retirar este certificado del historial? Úselo solo si se cargó por error.'**
+  String get calibrationRemoveHistory;
+
+  /// No description provided for @calibrationRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Certificado retirado.'**
+  String get calibrationRemoved;
+
+  /// No description provided for @calibrationDoneAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Calibrado el {date}'**
+  String calibrationDoneAt(String date);
+
+  /// No description provided for @calibrationUploadedBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargado por {name}'**
+  String calibrationUploadedBy(String name);
+
+  /// No description provided for @controlTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Control estadístico'**
+  String get controlTitle;
+
+  /// No description provided for @controlMean.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio'**
+  String get controlMean;
+
+  /// No description provided for @controlStdDev.
+  ///
+  /// In es, this message translates to:
+  /// **'Desviación estándar'**
+  String get controlStdDev;
+
+  /// No description provided for @controlCp.
+  ///
+  /// In es, this message translates to:
+  /// **'Cp (capacidad)'**
+  String get controlCp;
+
+  /// No description provided for @controlCpk.
+  ///
+  /// In es, this message translates to:
+  /// **'Cpk (capacidad real)'**
+  String get controlCpk;
+
+  /// No description provided for @controlUcl.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de control superior'**
+  String get controlUcl;
+
+  /// No description provided for @controlUwl.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de advertencia superior'**
+  String get controlUwl;
+
+  /// No description provided for @controlLwl.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de advertencia inferior'**
+  String get controlLwl;
+
+  /// No description provided for @controlLcl.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite de control inferior'**
+  String get controlLcl;
+
+  /// No description provided for @controlOutCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos fuera de control'**
+  String get controlOutCount;
+
+  /// No description provided for @controlCapable.
+  ///
+  /// In es, this message translates to:
+  /// **'Proceso capaz'**
+  String get controlCapable;
+
+  /// No description provided for @controlNotCapable.
+  ///
+  /// In es, this message translates to:
+  /// **'Proceso no capaz'**
+  String get controlNotCapable;
+
+  /// No description provided for @controlCapableHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Cp y Cpk de 1,33 o más indican un proceso capaz y centrado.'**
+  String get controlCapableHelp;
+
+  /// No description provided for @controlNotEnough.
+  ///
+  /// In es, this message translates to:
+  /// **'Se necesitan al menos dos lecturas en el periodo.'**
+  String get controlNotEnough;
+
+  /// No description provided for @controlChartLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Lecturas del periodo frente a los límites de control {lcl} a {ucl}'**
+  String controlChartLabel(String lcl, String ucl);
+
+  /// No description provided for @controlOutTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lecturas fuera de control'**
+  String get controlOutTitle;
+
+  /// No description provided for @controlDeviation.
+  ///
+  /// In es, this message translates to:
+  /// **'{value} desviaciones del promedio'**
+  String controlDeviation(String value);
+
+  /// No description provided for @fieldName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get fieldName;
+
+  /// No description provided for @codeFromNameHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Si lo deja vacío, se genera a partir del nombre.'**
+  String get codeFromNameHelp;
+
+  /// No description provided for @validationMin.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede ser menor que {value}.'**
+  String validationMin(String value);
+
+  /// No description provided for @validationMax.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede ser mayor que {value}.'**
+  String validationMax(String value);
+
+  /// No description provided for @validationMaxBelowMin.
+  ///
+  /// In es, this message translates to:
+  /// **'El máximo no puede ser menor que el mínimo.'**
+  String get validationMaxBelowMin;
+
+  /// No description provided for @deleteHasStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiene existencias registradas.'**
+  String get deleteHasStock;
+
+  /// No description provided for @deleteNotChecked.
+  ///
+  /// In es, this message translates to:
+  /// **'Antes de eliminar, verifique que no tenga existencias ni equipos.'**
+  String get deleteNotChecked;
+
+  /// No description provided for @warehouseSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o código'**
+  String get warehouseSearch;
+
+  /// No description provided for @warehouseNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo almacén'**
+  String get warehouseNew;
+
+  /// No description provided for @warehouseNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo almacén'**
+  String get warehouseNewTitle;
+
+  /// No description provided for @warehouseEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar almacén'**
+  String get warehouseEditTitle;
+
+  /// No description provided for @warehouseEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar almacén'**
+  String get warehouseEdit;
+
+  /// No description provided for @warehouseCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear almacén'**
+  String get warehouseCreate;
+
+  /// No description provided for @warehouseCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén creado.'**
+  String get warehouseCreated;
+
+  /// No description provided for @warehouseCreatedUnassigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén creado. Aún no está asignado a usted: pida a un administrador que se lo asigne.'**
+  String get warehouseCreatedUnassigned;
+
+  /// No description provided for @warehouseUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén actualizado.'**
+  String get warehouseUpdated;
+
+  /// No description provided for @warehouseActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén activo'**
+  String get warehouseActive;
+
+  /// No description provided for @warehouseActiveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Un almacén inactivo no entra en la carga de inventario inicial; los demás movimientos siguen permitidos.'**
+  String get warehouseActiveHelp;
+
+  /// No description provided for @warehouseDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar almacén'**
+  String get warehouseDelete;
+
+  /// No description provided for @warehouseDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el almacén «{name}» con sus zonas y ubicaciones?'**
+  String warehouseDeleteConfirm(String name);
+
+  /// No description provided for @warehouseDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacén eliminado.'**
+  String get warehouseDeleted;
+
+  /// No description provided for @warehouseTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'El servidor tardó en responder y el cambio pudo haberse guardado. Revise antes de repetirlo.'**
+  String get warehouseTimeout;
+
+  /// No description provided for @warehouseUsersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios con acceso'**
+  String get warehouseUsersTitle;
+
+  /// No description provided for @warehouseUsersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Este almacén no tiene usuarios asignados.'**
+  String get warehouseUsersEmpty;
+
+  /// No description provided for @zoneAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar zona'**
+  String get zoneAdd;
+
+  /// No description provided for @zoneNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva zona'**
+  String get zoneNewTitle;
+
+  /// No description provided for @zoneEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar zona'**
+  String get zoneEditTitle;
+
+  /// No description provided for @zoneEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar zona'**
+  String get zoneEdit;
+
+  /// No description provided for @zoneCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear zona'**
+  String get zoneCreate;
+
+  /// No description provided for @zoneSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona guardada.'**
+  String get zoneSaved;
+
+  /// No description provided for @zoneDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar zona'**
+  String get zoneDelete;
+
+  /// No description provided for @zoneDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la zona «{name}» con sus ubicaciones?'**
+  String zoneDeleteConfirm(String name);
+
+  /// No description provided for @zoneDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Zona eliminada.'**
+  String get zoneDeleted;
+
+  /// No description provided for @zoneType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de zona'**
+  String get zoneType;
+
+  /// No description provided for @zoneTypeAmbient.
+  ///
+  /// In es, this message translates to:
+  /// **'Ambiente'**
+  String get zoneTypeAmbient;
+
+  /// No description provided for @zoneTypeCold.
+  ///
+  /// In es, this message translates to:
+  /// **'Refrigerado'**
+  String get zoneTypeCold;
+
+  /// No description provided for @zoneTypeFrozen.
+  ///
+  /// In es, this message translates to:
+  /// **'Congelado'**
+  String get zoneTypeFrozen;
+
+  /// No description provided for @zoneTypeControlled.
+  ///
+  /// In es, this message translates to:
+  /// **'Controlado'**
+  String get zoneTypeControlled;
+
+  /// No description provided for @zoneTempMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Temperatura mínima (°C)'**
+  String get zoneTempMin;
+
+  /// No description provided for @zoneTempMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Temperatura máxima (°C)'**
+  String get zoneTempMax;
+
+  /// No description provided for @zoneHumidityMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Humedad mínima (%)'**
+  String get zoneHumidityMin;
+
+  /// No description provided for @zoneHumidityMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Humedad máxima (%)'**
+  String get zoneHumidityMax;
+
+  /// No description provided for @locationAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar ubicación'**
+  String get locationAdd;
+
+  /// No description provided for @locationNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva ubicación'**
+  String get locationNewTitle;
+
+  /// No description provided for @locationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar ubicación'**
+  String get locationEditTitle;
+
+  /// No description provided for @locationEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar ubicación'**
+  String get locationEdit;
+
+  /// No description provided for @locationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear ubicación'**
+  String get locationCreate;
+
+  /// No description provided for @locationSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación guardada.'**
+  String get locationSaved;
+
+  /// No description provided for @locationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar ubicación'**
+  String get locationDelete;
+
+  /// No description provided for @locationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la ubicación «{name}»?'**
+  String locationDeleteConfirm(String name);
+
+  /// No description provided for @locationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicación eliminada.'**
+  String get locationDeleted;
+
+  /// No description provided for @locationOptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones de {name}'**
+  String locationOptions(String name);
+
+  /// No description provided for @locationDimensionsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional: con alto, ancho y largo se calcula el volumen.'**
+  String get locationDimensionsHelp;
+
+  /// No description provided for @locationHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Alto (cm)'**
+  String get locationHeight;
+
+  /// No description provided for @locationWidth.
+  ///
+  /// In es, this message translates to:
+  /// **'Ancho (cm)'**
+  String get locationWidth;
+
+  /// No description provided for @locationLength.
+  ///
+  /// In es, this message translates to:
+  /// **'Largo (cm)'**
+  String get locationLength;
+
+  /// No description provided for @locationVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen (cm³)'**
+  String get locationVolume;
+
+  /// No description provided for @locationMaxWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso máximo (kg)'**
+  String get locationMaxWeight;
 }
 
 class _AppLocalizationsDelegate
