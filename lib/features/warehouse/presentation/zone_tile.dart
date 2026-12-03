@@ -123,7 +123,7 @@ class ZoneTile extends ConsumerWidget {
           .deleteZone(warehouseId, zone.id),
       error: () => ref.read(warehouseActionsProvider).error,
       done: l10n.zoneDeleted,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
     );
   }
 }

@@ -82,7 +82,7 @@ class _Content extends StatelessWidget {
         if (product.requiresColdChain || product.productType == ProductType.kit)
           const SizedBox(height: AppSpacing.md),
         InfoRow(label: l10n.productBarcode, value: product.barcode, mono: true),
-        InfoRow(label: l10n.warehouseDescription, value: product.description),
+        InfoRow(label: l10n.fieldDescription, value: product.description),
         InfoRow(label: l10n.productCategory, value: product.category?.name),
         InfoRow(
           label: l10n.productClassification,

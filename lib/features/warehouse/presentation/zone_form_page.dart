@@ -105,7 +105,7 @@ class _ZoneFormState extends ConsumerState<_ZoneForm> {
     return WriteForm(
       submission: submission,
       submitLabel: widget.zone == null ? l10n.zoneCreate : l10n.actionSave,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
       onSubmit: _save,
       children: [
         TextFormField(
@@ -123,7 +123,7 @@ class _ZoneFormState extends ConsumerState<_ZoneForm> {
           maxLength: 50,
           textCapitalization: TextCapitalization.characters,
           decoration: InputDecoration(
-            labelText: l10n.warehouseCode,
+            labelText: l10n.fieldCode,
             helperText: l10n.codeFromNameHelp,
             helperMaxLines: 3,
             errorText: submission.fieldError('code'),
@@ -156,7 +156,7 @@ class _ZoneFormState extends ConsumerState<_ZoneForm> {
           controller: _description,
           maxLines: 3,
           textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: l10n.warehouseDescription),
+          decoration: InputDecoration(labelText: l10n.fieldDescription),
         ),
       ],
     );

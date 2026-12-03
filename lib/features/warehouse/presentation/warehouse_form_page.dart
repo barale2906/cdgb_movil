@@ -107,7 +107,7 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
       submitLabel: widget.warehouse == null
           ? l10n.warehouseCreate
           : l10n.actionSave,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
       onSubmit: _save,
       children: [
         TextFormField(
@@ -125,7 +125,7 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
           maxLength: 50,
           textCapitalization: TextCapitalization.characters,
           decoration: InputDecoration(
-            labelText: l10n.warehouseCode,
+            labelText: l10n.fieldCode,
             helperText: l10n.codeFromNameHelp,
             helperMaxLines: 3,
             errorText: submission.fieldError('code'),
@@ -140,7 +140,7 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
           controller: _description,
           maxLines: 3,
           textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: l10n.warehouseDescription),
+          decoration: InputDecoration(labelText: l10n.fieldDescription),
         ),
         if (widget.warehouse != null)
           SwitchListTile(

@@ -364,13 +364,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get warehouseDetailTitle => 'Almacén';
 
   @override
-  String get warehouseCode => 'Código';
+  String get fieldCode => 'Código';
 
   @override
   String get warehouseAddress => 'Dirección';
 
   @override
-  String get warehouseDescription => 'Descripción';
+  String get fieldDescription => 'Descripción';
 
   @override
   String get capacityTitle => 'Capacidad';
@@ -4085,7 +4085,165 @@ class AppLocalizationsEs extends AppLocalizations {
   String get warehouseDeleted => 'Almacén eliminado.';
 
   @override
-  String get warehouseTimeout =>
+  String get catalogSettingsTitle => 'Categorías, unidades y clasificaciones';
+
+  @override
+  String get catalogTabCategories => 'Categorías';
+
+  @override
+  String get catalogTabUnits => 'Unidades';
+
+  @override
+  String get catalogTabClassifications => 'Clasificaciones';
+
+  @override
+  String recordOptions(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get recordEdit => 'Editar';
+
+  @override
+  String get recordDelete => 'Eliminar';
+
+  @override
+  String get categorySearch => 'Buscar categoría';
+
+  @override
+  String get categoryEmpty => 'No hay categorías.';
+
+  @override
+  String get categoryNew => 'Nueva categoría';
+
+  @override
+  String get categoryEditTitle => 'Editar categoría';
+
+  @override
+  String get categoryCreate => 'Crear categoría';
+
+  @override
+  String get categoryCreated => 'Categoría creada.';
+
+  @override
+  String get categoryUpdated => 'Categoría actualizada.';
+
+  @override
+  String get categoryDelete => 'Eliminar categoría';
+
+  @override
+  String categoryDeleteConfirm(String name) {
+    return '¿Eliminar la categoría «$name»? Sus subcategorías quedarán sin categoría superior.';
+  }
+
+  @override
+  String get categoryDeleted => 'Categoría eliminada.';
+
+  @override
+  String get categoryParent => 'Categoría superior';
+
+  @override
+  String get categoryNoParent => 'Ninguna';
+
+  @override
+  String get categoryActive => 'Categoría activa';
+
+  @override
+  String get unitSearch => 'Buscar unidad';
+
+  @override
+  String get unitEmpty => 'No hay unidades de medida.';
+
+  @override
+  String get unitNew => 'Nueva unidad';
+
+  @override
+  String get unitEditTitle => 'Editar unidad';
+
+  @override
+  String get unitCreate => 'Crear unidad';
+
+  @override
+  String get unitCreated => 'Unidad creada.';
+
+  @override
+  String get unitUpdated => 'Unidad actualizada.';
+
+  @override
+  String get unitDelete => 'Eliminar unidad';
+
+  @override
+  String unitDeleteConfirm(String name) {
+    return '¿Eliminar la unidad «$name»?';
+  }
+
+  @override
+  String get unitDeleted => 'Unidad eliminada.';
+
+  @override
+  String get unitAbbreviation => 'Abreviatura';
+
+  @override
+  String get unitIsBase => 'Unidad base';
+
+  @override
+  String get unitActive => 'Unidad activa';
+
+  @override
+  String get classificationSearch => 'Buscar clasificación';
+
+  @override
+  String get classificationEmpty => 'No hay clasificaciones.';
+
+  @override
+  String get classificationNew => 'Nueva clasificación';
+
+  @override
+  String get classificationEditTitle => 'Editar clasificación';
+
+  @override
+  String get classificationCreate => 'Crear clasificación';
+
+  @override
+  String get classificationCreated => 'Clasificación creada.';
+
+  @override
+  String get classificationUpdated => 'Clasificación actualizada.';
+
+  @override
+  String get classificationDelete => 'Eliminar clasificación';
+
+  @override
+  String classificationDeleteConfirm(String name) {
+    return '¿Eliminar la clasificación «$name»? Verifique antes que ningún producto la use.';
+  }
+
+  @override
+  String get classificationDeleted => 'Clasificación eliminada.';
+
+  @override
+  String get classificationFields => 'Datos que pide a sus productos';
+
+  @override
+  String get flagSanitaryRegistration => 'Registro sanitario';
+
+  @override
+  String get flagConcentration => 'Concentración';
+
+  @override
+  String get flagRiskLevel => 'Nivel de riesgo';
+
+  @override
+  String get flagPharmaFields => 'Datos de medicamento';
+
+  @override
+  String get flagDeviceFields => 'Datos de dispositivo';
+
+  @override
+  String get flagLabBrand => 'Laboratorio o marca';
+
+  @override
+  String get writeMaybeSaved =>
       'El servidor tardó en responder y el cambio pudo haberse guardado. Revise antes de repetirlo.';
 
   @override

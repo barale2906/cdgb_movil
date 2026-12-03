@@ -76,7 +76,7 @@ class WarehouseMenu extends ConsumerWidget {
           .deleteWarehouse(warehouseId),
       error: () => ref.read(warehouseActionsProvider).error,
       done: l10n.warehouseDeleted,
-      timeoutWarning: l10n.warehouseTimeout,
+      timeoutWarning: l10n.writeMaybeSaved,
     );
     if (deleted && router.canPop()) router.pop();
   }

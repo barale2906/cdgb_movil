@@ -127,12 +127,12 @@ class _Content extends StatelessWidget {
       ),
       children: [
         InfoRow(
-          label: l10n.warehouseCode,
+          label: l10n.fieldCode,
           value: summary?.code ?? capacity.code,
           mono: true,
         ),
         InfoRow(label: l10n.warehouseAddress, value: summary?.address),
-        InfoRow(label: l10n.warehouseDescription, value: summary?.description),
+        InfoRow(label: l10n.fieldDescription, value: summary?.description),
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.capacityTitle, style: textTheme.titleSmall),
         const SizedBox(height: AppSpacing.sm),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,43 +10,58 @@ import 'package:sga_bojanini/core/catalog/supplier.dart';
 import 'package:sga_bojanini/core/catalog/supplier_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/searchable_list.dart';
+import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_paths.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_widgets.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 const _suppliersPermission = 'proveedores.ver';
 
-/// Consulta del catálogo: productos y, con permiso, proveedores.
+/// Catálogo: productos y, con permiso, proveedores; y el acceso a las listas
+/// de referencia.
 class CatalogPage extends ConsumerWidget {
   const CatalogPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final showSuppliers = ref
-        .watch(permissionServiceProvider)
-        .can(_suppliersPermission);
+    final permissions = ref.watch(permissionServiceProvider);
+    final showSuppliers = permissions.can(_suppliersPermission);
+    final showSettings = permissions.can(catalogViewPermission);
 
-    if (!showSuppliers) return const _ProductsTab();
-
-    return DefaultTabController(
-      length: 2,
-      child: Column(
-        children: [
+    final content = showSuppliers
+        ? const TabBarView(children: [_ProductsTab(), _SuppliersTab()])
+        : const _ProductsTab();
+    final page = Column(
+      children: [
+        if (showSuppliers || showSettings)
           Material(
             color: AppColors.surface,
-            child: TabBar(
-              tabs: [
-                Tab(text: l10n.catalogTabProducts),
-                Tab(text: l10n.catalogTabSuppliers),
+            child: Row(
+              children: [
+                Expanded(
+                  child: showSuppliers
+                      ? TabBar(
+                          tabs: [
+                            Tab(text: l10n.catalogTabProducts),
+                            Tab(text: l10n.catalogTabSuppliers),
+                          ],
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                if (showSettings)
+                  IconButton(
+                    tooltip: l10n.catalogSettingsTitle,
+                    icon: const Icon(Icons.tune),
+                    onPressed: () =>
+                        unawaited(context.push(CatalogSettingsPaths.settings)),
+                  ),
               ],
             ),
           ),
-          const Expanded(
-            child: TabBarView(children: [_ProductsTab(), _SuppliersTab()]),
-          ),
-        ],
-      ),
+        Expanded(child: content),
+      ],
     );
+    return showSuppliers ? DefaultTabController(length: 2, child: page) : page;
   }
 }
 
