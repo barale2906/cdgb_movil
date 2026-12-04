@@ -6,7 +6,7 @@ import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
 import 'package:sga_bojanini/features/cost_centers/data/medical_service_node.dart';
 
-/// Servicios médicos y tarifas, solo lectura
+/// Consulta de servicios médicos y tarifas
 /// (`docs/app-movil/13-cost-center.md` del backend).
 class ServiceCatalogRepository {
   const ServiceCatalogRepository(this._dio, this._cache);
@@ -14,19 +14,28 @@ class ServiceCatalogRepository {
   final Dio _dio;
   final ReadCache _cache;
 
-  /// Árbol de servicios activos; sin red, la última copia.
-  Future<List<MedicalServiceNode>> tree() => cachedList(
-    cache: _cache,
-    key: 'service_tree',
-    fetch: () => apiCall(() async {
+  /// Árbol de servicios activos (sin red, la última copia) o, con
+  /// [activeOnly] en `false`, completo y siempre en línea.
+  Future<List<MedicalServiceNode>> tree({bool activeOnly = true}) {
+    Future<List<Json>> fetch() => apiCall(() async {
       final response = await _dio.get<dynamic>(
         '/medical-services/tree',
-        queryParameters: {'only_active': 1},
+        queryParameters: {if (activeOnly) 'only_active': 1},
       );
       return ApiResponse.rawList(response);
-    }),
-    parse: MedicalServiceNode.fromJson,
-  );
+    });
+    if (!activeOnly) {
+      return fetch().then(
+        (raw) => raw.map(MedicalServiceNode.fromJson).toList(),
+      );
+    }
+    return cachedList(
+      cache: _cache,
+      key: 'service_tree',
+      fetch: fetch,
+      parse: MedicalServiceNode.fromJson,
+    );
+  }
 
   Future<List<ProcedurePrice>> prices(int procedureId) => apiCall(() async {
     final response = await _dio.get<dynamic>(

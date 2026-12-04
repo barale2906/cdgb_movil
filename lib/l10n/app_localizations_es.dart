@@ -4878,4 +4878,216 @@ class AppLocalizationsEs extends AppLocalizations {
   String approvalRemoveStep(int number) {
     return 'Quitar paso $number';
   }
+
+  @override
+  String get costCentersTabTemplates => 'Plantillas';
+
+  @override
+  String get costCenterNew => 'Nuevo centro';
+
+  @override
+  String get costCenterEditTitle => 'Editar centro de costo';
+
+  @override
+  String get costCenterCreate => 'Crear centro';
+
+  @override
+  String get costCenterCreated => 'Centro de costo creado.';
+
+  @override
+  String get costCenterUpdated => 'Centro de costo actualizado.';
+
+  @override
+  String get costCenterType => 'Tipo';
+
+  @override
+  String get costCenterActive => 'Centro activo';
+
+  @override
+  String get costCenterDelete => 'Eliminar centro';
+
+  @override
+  String get costCenterDeleted => 'Centro de costo eliminado.';
+
+  @override
+  String costCenterDeleteConfirm(String name) {
+    return 'Se eliminará «$name». Si está en uso, el servidor no lo permitirá.';
+  }
+
+  @override
+  String get serviceNew => 'Nuevo servicio';
+
+  @override
+  String get serviceEditTitle => 'Editar servicio';
+
+  @override
+  String get serviceCreate => 'Crear servicio';
+
+  @override
+  String get serviceCreated => 'Servicio creado.';
+
+  @override
+  String get serviceUpdated => 'Servicio actualizado.';
+
+  @override
+  String get serviceDelete => 'Eliminar servicio';
+
+  @override
+  String get serviceDeleted => 'Servicio eliminado.';
+
+  @override
+  String get serviceActive => 'Servicio activo';
+
+  @override
+  String get serviceExternalCode => 'Código externo (opcional)';
+
+  @override
+  String get serviceNoProcedures => 'Sin procedimientos.';
+
+  @override
+  String get serviceAddProcedure => 'Agregar procedimiento';
+
+  @override
+  String get servicePrices => 'Tarifas';
+
+  @override
+  String get procedureNew => 'Nuevo procedimiento';
+
+  @override
+  String get procedureEditTitle => 'Editar procedimiento';
+
+  @override
+  String get procedureCreate => 'Crear procedimiento';
+
+  @override
+  String get procedureCreated => 'Procedimiento creado.';
+
+  @override
+  String get procedureUpdated => 'Procedimiento actualizado.';
+
+  @override
+  String get procedureDelete => 'Eliminar procedimiento';
+
+  @override
+  String get procedureDeleted => 'Procedimiento eliminado.';
+
+  @override
+  String get procedureActive => 'Procedimiento activo';
+
+  @override
+  String get procedureParent => 'Servicio al que pertenece';
+
+  @override
+  String get priceNew => 'Nueva tarifa';
+
+  @override
+  String get priceEditTitle => 'Editar tarifa';
+
+  @override
+  String get priceCreate => 'Crear tarifa';
+
+  @override
+  String get priceCreated => 'Tarifa creada.';
+
+  @override
+  String get priceUpdated => 'Tarifa actualizada.';
+
+  @override
+  String get priceDelete => 'Eliminar tarifa';
+
+  @override
+  String get priceDeleted => 'Tarifa eliminada.';
+
+  @override
+  String get priceAmount => 'Valor unitario';
+
+  @override
+  String get priceFrom => 'Vigente desde';
+
+  @override
+  String get priceUntil => 'Vigente hasta (opcional)';
+
+  @override
+  String get priceRangeError =>
+      'La fecha final no puede ser anterior a la inicial.';
+
+  @override
+  String get priceNotes => 'Observaciones (opcional)';
+
+  @override
+  String get priceActive => 'Tarifa activa';
+
+  @override
+  String get templateNew => 'Nueva plantilla';
+
+  @override
+  String get templateEditTitle => 'Editar plantilla';
+
+  @override
+  String get templateCreate => 'Crear plantilla';
+
+  @override
+  String get templateCreated => 'Plantilla creada.';
+
+  @override
+  String get templateUpdated => 'Plantilla actualizada.';
+
+  @override
+  String get templateDelete => 'Eliminar plantilla';
+
+  @override
+  String get templateDeleted => 'Plantilla eliminada.';
+
+  @override
+  String get templateService => 'Servicio o procedimiento';
+
+  @override
+  String get templateTitle => 'Título';
+
+  @override
+  String get templateContent => 'Texto de la plantilla';
+
+  @override
+  String get templateFormatWarning =>
+      'Si cambia el texto se pierde el formato (negritas, listas) aplicado en el web.';
+
+  @override
+  String get templateActive => 'Plantilla activa';
+
+  @override
+  String get templateUntitled => 'Plantilla sin título';
+
+  @override
+  String get templatesEmpty => 'No hay plantillas de evolución.';
+
+  @override
+  String get clinicalRecordEdit => 'Editar registro';
+
+  @override
+  String get clinicalRecordEdited => 'Registro actualizado.';
+
+  @override
+  String get clinicalRecordExternalId => 'ID en el sistema clínico (HIS)';
+
+  @override
+  String get clinicalRecordFirstName => 'Nombres';
+
+  @override
+  String get clinicalRecordLastName => 'Apellidos';
+
+  @override
+  String get clinicalRecordNotes => 'Notas (opcional)';
+
+  @override
+  String get clinicalRecordActive => 'Registro activo';
+
+  @override
+  String get clinicalRecordProcedure => 'Procedimiento';
+
+  @override
+  String get clinicalRecordChangeService => 'Cambiar procedimiento';
+
+  @override
+  String get clinicalRecordQuantityPositive =>
+      'La cantidad debe ser mayor a cero.';
 }

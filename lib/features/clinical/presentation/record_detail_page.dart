@@ -14,6 +14,7 @@ import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/clinical/application/clinical_providers.dart';
 import 'package:sga_bojanini/features/clinical/presentation/clinical_labels.dart';
 import 'package:sga_bojanini/features/clinical/presentation/delete_record_button.dart';
+import 'package:sga_bojanini/features/clinical/presentation/edit_record_button.dart';
 import 'package:sga_bojanini/features/clinical/presentation/patient_detail_page.dart';
 import 'package:sga_bojanini/features/clinical/presentation/record_notes_sections.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -128,6 +129,7 @@ class _Content extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
+        EditRecordButton(recordId: record.id),
         DeleteRecordButton(record: record),
       ],
     );

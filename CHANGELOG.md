@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.10.0+21] - 2026-12-03
+### Añadido
+- Centros de costo: **crear, editar y eliminar centros**, con incluir inactivos.
+- **Servicios y procedimientos**: crear, editar, activar o desactivar y eliminar; **tarifas** de cada procedimiento.
+- Nueva pestaña **Plantillas** de evolución clínica: crear, editar y eliminar.
+- Registros clínicos: **corregir un registro** (procedimiento, paciente, cantidad, valor, fecha, notas y estado).
+
+Las tarifas se ven ahora en una pantalla propia. La carga de listas de precios desde Excel sigue siendo solo del web.
+
+**Requiere el backend actualizado** para ver las notas de un registro al editarlo.
+
 ## [1.9.0+20] - 2026-12-03
 ### Añadido
 - Compras: **flujos de aprobación** — ver, crear, editar, activar o desactivar y eliminar (rol de cada paso, pasos opcionales y monto mínimo).

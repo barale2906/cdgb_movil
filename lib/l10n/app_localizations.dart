@@ -8991,6 +8991,420 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Quitar paso {number}'**
   String approvalRemoveStep(int number);
+
+  /// No description provided for @costCentersTabTemplates.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas'**
+  String get costCentersTabTemplates;
+
+  /// No description provided for @costCenterNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo centro'**
+  String get costCenterNew;
+
+  /// No description provided for @costCenterEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar centro de costo'**
+  String get costCenterEditTitle;
+
+  /// No description provided for @costCenterCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear centro'**
+  String get costCenterCreate;
+
+  /// No description provided for @costCenterCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo creado.'**
+  String get costCenterCreated;
+
+  /// No description provided for @costCenterUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo actualizado.'**
+  String get costCenterUpdated;
+
+  /// No description provided for @costCenterType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get costCenterType;
+
+  /// No description provided for @costCenterActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro activo'**
+  String get costCenterActive;
+
+  /// No description provided for @costCenterDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar centro'**
+  String get costCenterDelete;
+
+  /// No description provided for @costCenterDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo eliminado.'**
+  String get costCenterDeleted;
+
+  /// No description provided for @costCenterDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará «{name}». Si está en uso, el servidor no lo permitirá.'**
+  String costCenterDeleteConfirm(String name);
+
+  /// No description provided for @serviceNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo servicio'**
+  String get serviceNew;
+
+  /// No description provided for @serviceEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar servicio'**
+  String get serviceEditTitle;
+
+  /// No description provided for @serviceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear servicio'**
+  String get serviceCreate;
+
+  /// No description provided for @serviceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio creado.'**
+  String get serviceCreated;
+
+  /// No description provided for @serviceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio actualizado.'**
+  String get serviceUpdated;
+
+  /// No description provided for @serviceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar servicio'**
+  String get serviceDelete;
+
+  /// No description provided for @serviceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio eliminado.'**
+  String get serviceDeleted;
+
+  /// No description provided for @serviceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio activo'**
+  String get serviceActive;
+
+  /// No description provided for @serviceExternalCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Código externo (opcional)'**
+  String get serviceExternalCode;
+
+  /// No description provided for @serviceNoProcedures.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin procedimientos.'**
+  String get serviceNoProcedures;
+
+  /// No description provided for @serviceAddProcedure.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar procedimiento'**
+  String get serviceAddProcedure;
+
+  /// No description provided for @servicePrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifas'**
+  String get servicePrices;
+
+  /// No description provided for @procedureNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo procedimiento'**
+  String get procedureNew;
+
+  /// No description provided for @procedureEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar procedimiento'**
+  String get procedureEditTitle;
+
+  /// No description provided for @procedureCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear procedimiento'**
+  String get procedureCreate;
+
+  /// No description provided for @procedureCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento creado.'**
+  String get procedureCreated;
+
+  /// No description provided for @procedureUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento actualizado.'**
+  String get procedureUpdated;
+
+  /// No description provided for @procedureDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar procedimiento'**
+  String get procedureDelete;
+
+  /// No description provided for @procedureDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento eliminado.'**
+  String get procedureDeleted;
+
+  /// No description provided for @procedureActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento activo'**
+  String get procedureActive;
+
+  /// No description provided for @procedureParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio al que pertenece'**
+  String get procedureParent;
+
+  /// No description provided for @priceNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarifa'**
+  String get priceNew;
+
+  /// No description provided for @priceEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar tarifa'**
+  String get priceEditTitle;
+
+  /// No description provided for @priceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear tarifa'**
+  String get priceCreate;
+
+  /// No description provided for @priceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa creada.'**
+  String get priceCreated;
+
+  /// No description provided for @priceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa actualizada.'**
+  String get priceUpdated;
+
+  /// No description provided for @priceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar tarifa'**
+  String get priceDelete;
+
+  /// No description provided for @priceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa eliminada.'**
+  String get priceDeleted;
+
+  /// No description provided for @priceAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor unitario'**
+  String get priceAmount;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente desde'**
+  String get priceFrom;
+
+  /// No description provided for @priceUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente hasta (opcional)'**
+  String get priceUntil;
+
+  /// No description provided for @priceRangeError.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha final no puede ser anterior a la inicial.'**
+  String get priceRangeError;
+
+  /// No description provided for @priceNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones (opcional)'**
+  String get priceNotes;
+
+  /// No description provided for @priceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa activa'**
+  String get priceActive;
+
+  /// No description provided for @templateNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva plantilla'**
+  String get templateNew;
+
+  /// No description provided for @templateEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar plantilla'**
+  String get templateEditTitle;
+
+  /// No description provided for @templateCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear plantilla'**
+  String get templateCreate;
+
+  /// No description provided for @templateCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla creada.'**
+  String get templateCreated;
+
+  /// No description provided for @templateUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla actualizada.'**
+  String get templateUpdated;
+
+  /// No description provided for @templateDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar plantilla'**
+  String get templateDelete;
+
+  /// No description provided for @templateDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla eliminada.'**
+  String get templateDeleted;
+
+  /// No description provided for @templateService.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio o procedimiento'**
+  String get templateService;
+
+  /// No description provided for @templateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get templateTitle;
+
+  /// No description provided for @templateContent.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto de la plantilla'**
+  String get templateContent;
+
+  /// No description provided for @templateFormatWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Si cambia el texto se pierde el formato (negritas, listas) aplicado en el web.'**
+  String get templateFormatWarning;
+
+  /// No description provided for @templateActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla activa'**
+  String get templateActive;
+
+  /// No description provided for @templateUntitled.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla sin título'**
+  String get templateUntitled;
+
+  /// No description provided for @templatesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay plantillas de evolución.'**
+  String get templatesEmpty;
+
+  /// No description provided for @clinicalRecordEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar registro'**
+  String get clinicalRecordEdit;
+
+  /// No description provided for @clinicalRecordEdited.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro actualizado.'**
+  String get clinicalRecordEdited;
+
+  /// No description provided for @clinicalRecordExternalId.
+  ///
+  /// In es, this message translates to:
+  /// **'ID en el sistema clínico (HIS)'**
+  String get clinicalRecordExternalId;
+
+  /// No description provided for @clinicalRecordFirstName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombres'**
+  String get clinicalRecordFirstName;
+
+  /// No description provided for @clinicalRecordLastName.
+  ///
+  /// In es, this message translates to:
+  /// **'Apellidos'**
+  String get clinicalRecordLastName;
+
+  /// No description provided for @clinicalRecordNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas (opcional)'**
+  String get clinicalRecordNotes;
+
+  /// No description provided for @clinicalRecordActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro activo'**
+  String get clinicalRecordActive;
+
+  /// No description provided for @clinicalRecordProcedure.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento'**
+  String get clinicalRecordProcedure;
+
+  /// No description provided for @clinicalRecordChangeService.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar procedimiento'**
+  String get clinicalRecordChangeService;
+
+  /// No description provided for @clinicalRecordQuantityPositive.
+  ///
+  /// In es, this message translates to:
+  /// **'La cantidad debe ser mayor a cero.'**
+  String get clinicalRecordQuantityPositive;
 }
 
 class _AppLocalizationsDelegate

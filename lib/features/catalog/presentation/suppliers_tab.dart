@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/catalog/supplier.dart';
 import 'package:sga_bojanini/core/catalog/supplier_providers.dart';
+import 'package:sga_bojanini/core/widgets/admin_list.dart';
 import 'package:sga_bojanini/features/catalog/application/supplier_admin.dart';
-import 'package:sga_bojanini/features/catalog/presentation/admin_list.dart';
 import 'package:sga_bojanini/features/catalog/presentation/supplier_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 

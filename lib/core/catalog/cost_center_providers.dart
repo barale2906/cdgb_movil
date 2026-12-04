@@ -14,20 +14,21 @@ class CostCenterRepository {
   final Dio _dio;
   final ReadCache _cache;
 
-  /// Activos, filtrados por texto (nombre o código); vacío = todos. El
-  /// listado completo guarda copia local y, sin red, se usa.
-  Future<List<CostCenter>> list({String search = ''}) {
+  /// Activos (o todos, con [activeOnly] en `false`), filtrados por texto
+  /// (nombre o código). El listado completo de activos guarda copia local y,
+  /// sin red, se usa.
+  Future<List<CostCenter>> list({String search = '', bool activeOnly = true}) {
     Future<List<Json>> fetch() => apiCall(() async {
       final response = await _dio.get<dynamic>(
         '/cost-centers',
         queryParameters: {
-          'is_active': 1,
+          if (activeOnly) 'is_active': 1,
           if (search.isNotEmpty) 'search': search,
         },
       );
       return ApiResponse.rawList(response);
     });
-    if (search.isNotEmpty) {
+    if (search.isNotEmpty || !activeOnly) {
       return fetch().then((raw) => raw.map(CostCenter.fromJson).toList());
     }
     return cachedList(

@@ -40,6 +40,7 @@ import 'package:sga_bojanini/routes/asset_routes.dart';
 import 'package:sga_bojanini/routes/catalog_routes.dart';
 import 'package:sga_bojanini/routes/clinical_routes.dart';
 import 'package:sga_bojanini/routes/consumption_routes.dart';
+import 'package:sga_bojanini/routes/cost_center_routes.dart';
 import 'package:sga_bojanini/routes/inventory_routes.dart';
 import 'package:sga_bojanini/routes/maintenance_routes.dart';
 import 'package:sga_bojanini/routes/monitoring_routes.dart';
@@ -109,6 +110,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ...reportRoutes(ref),
       ...monitoringRoutes(ref),
       ...clinicalRoutes(ref),
+      ...costCenterRoutes(ref),
       ...serviceOrderRoutes(ref),
       ...consumptionRoutes(ref),
       GoRoute(

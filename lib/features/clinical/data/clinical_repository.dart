@@ -7,6 +7,7 @@ import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
 import 'package:sga_bojanini/features/clinical/data/evolution.dart';
+import 'package:sga_bojanini/features/clinical/data/record_changes.dart';
 import 'package:sga_bojanini/features/clinical/data/sale_request.dart';
 
 /// Filtros de la lista de registros. El servidor no pagina esta lista: se
@@ -81,6 +82,15 @@ class ClinicalRepository {
         );
         return ProcedureRecord.fromJson(ApiResponse.object(response));
       });
+
+  /// Corrige un registro (escritura: nunca se reintenta sola). Lo que no se
+  /// envía (vendedor, remitente, orden, descuento) lo conserva el servidor.
+  Future<void> updateRecord(int id, RecordChanges changes) => apiCall(
+    () => _dio.put<dynamic>(
+      '/patient-procedure-records/$id',
+      data: changes.toJson(),
+    ),
+  );
 
   Future<List<Evolution>> evolutions(int recordId) => apiCall(() async {
     final response = await _dio.get<dynamic>(

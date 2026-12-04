@@ -30,6 +30,7 @@ abstract class ProcedureRecord with _$ProcedureRecord {
     String? serviceDate,
     String? seller,
     String? referrer,
+    String? notes,
     @Default(true) bool isActive,
   }) = _ProcedureRecord;
 

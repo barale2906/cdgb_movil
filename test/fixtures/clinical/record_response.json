@@ -31,6 +31,7 @@
     "service_date": "2026-11-23",
     "seller": null,
     "referrer": "Remitente Prueba",
+    "notes": "Control en 8 días",
     "is_active": true
   }
 }
