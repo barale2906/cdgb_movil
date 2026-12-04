@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/users/user_repository.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
+import 'package:sga_bojanini/core/widgets/check_list.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/admin/application/admin_providers.dart';
-import 'package:sga_bojanini/features/admin/data/user_repository.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Almacenes o equipos de monitoreo que puede ver y operar un usuario.
@@ -91,18 +92,14 @@ class _AssignmentFormState extends ConsumerState<_AssignmentForm> {
           AssignmentKind.sensors => l10n.userSensorsHelp,
         }),
         if (items.isEmpty) Text(l10n.userAssignmentEmpty),
-        for (final item in items)
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(item.name),
-            subtitle: item.code == null ? null : Text(item.code!),
-            value: _selected.contains(item.id),
-            onChanged: (checked) => setState(
-              () => _selected = checked ?? false
-                  ? {..._selected, item.id}
-                  : _selected.difference({item.id}),
-            ),
-          ),
+        CheckList(
+          items: [
+            for (final item in items)
+              (id: item.id, title: item.name, subtitle: item.code),
+          ],
+          selected: _selected,
+          onChanged: (value) => setState(() => _selected = value),
+        ),
       ],
     );
   }

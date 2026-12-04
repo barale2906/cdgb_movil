@@ -5490,4 +5490,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get maintenanceExport => 'Exportar cronograma (Excel)';
+
+  @override
+  String get sensorUsers => 'Usuarios con acceso';
+
+  @override
+  String get sensorUsersHelp =>
+      'Quienes marque podrán ver este equipo y registrar sus lecturas.';
+
+  @override
+  String get readingLoading => 'Consultando el último registro…';
+
+  @override
+  String readingLast(String detail) {
+    return 'Último registro: $detail';
+  }
+
+  @override
+  String get movementProduct => 'Producto';
+
+  @override
+  String get movementBrand => 'Marca o laboratorio';
+
+  @override
+  String get movementLot => 'Lote';
+
+  @override
+  String get movementExpiry => 'Vence';
+
+  @override
+  String get movementQuantity => 'Cantidad';
+
+  @override
+  String get movementDate => 'Fecha';
+
+  @override
+  String get movementUser => 'Registrado por';
+
+  @override
+  String get movementReason => 'Motivo';
+
+  @override
+  String get movementNotes => 'Notas';
 }

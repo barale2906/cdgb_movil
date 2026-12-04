@@ -2353,5 +2353,19 @@
   "assetListLabels": "Etiquetas de esta lista (PDF)",
   "assetExportInventory": "Exportar inventario (Excel)",
   "assetLabelAction": "Etiqueta QR (PDF)",
-  "maintenanceExport": "Exportar cronograma (Excel)"
+  "maintenanceExport": "Exportar cronograma (Excel)",
+  "sensorUsers": "Usuarios con acceso",
+  "sensorUsersHelp": "Quienes marque podrán ver este equipo y registrar sus lecturas.",
+  "readingLoading": "Consultando el último registro…",
+  "readingLast": "Último registro: {detail}",
+  "@readingLast": {"placeholders": {"detail": {"type": "String"}}},
+  "movementProduct": "Producto",
+  "movementBrand": "Marca o laboratorio",
+  "movementLot": "Lote",
+  "movementExpiry": "Vence",
+  "movementQuantity": "Cantidad",
+  "movementDate": "Fecha",
+  "movementUser": "Registrado por",
+  "movementReason": "Motivo",
+  "movementNotes": "Notas"
 }

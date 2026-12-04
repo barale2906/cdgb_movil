@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sga_bojanini/core/access/role.dart';
+import 'package:sga_bojanini/core/widgets/check_list.dart';
 import 'package:sga_bojanini/features/admin/presentation/permission_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -29,17 +30,14 @@ class RoleChecklist extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l10n.userRoles, style: theme.textTheme.titleSmall),
-          for (final role in roles)
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(roleLabel(role.name)),
-              value: selected.contains(role.id),
-              onChanged: (checked) => onChanged(
-                checked ?? false
-                    ? {...selected, role.id}
-                    : selected.difference({role.id}),
-              ),
-            ),
+          CheckList(
+            items: [
+              for (final role in roles)
+                (id: role.id, title: roleLabel(role.name), subtitle: null),
+            ],
+            selected: selected,
+            onChanged: onChanged,
+          ),
           if (field.errorText case final error?)
             Text(error, style: TextStyle(color: theme.colorScheme.error)),
         ],

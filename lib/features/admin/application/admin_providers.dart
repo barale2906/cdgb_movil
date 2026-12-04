@@ -6,9 +6,9 @@ import 'package:sga_bojanini/core/access/role_repository.dart';
 import 'package:sga_bojanini/core/auth/auth_user.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/paging/paged_notifier.dart';
+import 'package:sga_bojanini/core/users/user_repository.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/admin/data/role_admin_repository.dart';
-import 'package:sga_bojanini/features/admin/data/user_repository.dart';
 
 /// Permiso que convierte a un usuario en aprobador de descuentos.
 const discountApproverPermission = 'ordenes_servicio.aprobar';

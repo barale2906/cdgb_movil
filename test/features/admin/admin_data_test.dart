@@ -3,10 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sga_bojanini/core/auth/auth_user.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/no_auto_retry.dart';
+import 'package:sga_bojanini/core/users/user_drafts.dart';
+import 'package:sga_bojanini/core/users/user_repository.dart';
 import 'package:sga_bojanini/features/admin/application/admin_providers.dart';
 import 'package:sga_bojanini/features/admin/data/role_admin_repository.dart';
-import 'package:sga_bojanini/features/admin/data/user_drafts.dart';
-import 'package:sga_bojanini/features/admin/data/user_repository.dart';
 
 import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/fixtures.dart';

@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.13.0+24] - 2026-12-03
+### Añadido
+- Monitoreo: **usuarios con acceso** a cada equipo, y el **último registro** a la vista al anotar una lectura manual.
+- Inventario: desde el **historial** se abre el comprobante de cada movimiento o, si no tiene, sus datos.
+
 ## [1.12.0+23] - 2026-12-03
 ### Añadido
 - Activos: **categorías, sedes y sitios** (crear, editar, desactivar y eliminar), **etiquetas QR en PDF** (de un activo o de la lista filtrada) y exportación a **Excel** del inventario y del cronograma de mantenimiento.

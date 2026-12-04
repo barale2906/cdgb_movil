@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/access/role_repository.dart';
-import 'package:sga_bojanini/features/admin/data/user_repository.dart';
+import 'package:sga_bojanini/core/users/user_repository.dart';
 import 'package:sga_bojanini/features/admin/presentation/admin_paths.dart';
 import 'package:sga_bojanini/features/admin/presentation/assignment_page.dart';
 import 'package:sga_bojanini/features/admin/presentation/role_form_page.dart';

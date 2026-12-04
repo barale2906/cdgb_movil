@@ -6,6 +6,7 @@ import 'package:sga_bojanini/core/widgets/paged_list_view.dart';
 import 'package:sga_bojanini/features/inventory/application/inventory_providers.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
 import 'package:sga_bojanini/features/inventory/presentation/inventory_labels.dart';
+import 'package:sga_bojanini/features/inventory/presentation/movement_detail_sheet.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Historial de movimientos individuales del almacén activo.
@@ -26,14 +27,24 @@ class HistoryTab extends ConsumerWidget {
       onRetry: notifier.retry,
       emptyMessage: l10n.historyEmpty,
       emptyIcon: Icons.history,
-      itemBuilder: (context, line) => MovementLineTile(line: line),
+      itemBuilder: (context, line) => MovementLineTile(
+        line: line,
+        onTap: () => openMovement(context, line),
+      ),
     );
   }
 }
 
 /// Línea de movimiento: tipo, producto, lote y cantidad.
 class MovementLineTile extends StatelessWidget {
-  const MovementLineTile({required this.line, super.key, this.card = true});
+  const MovementLineTile({
+    required this.line,
+    super.key,
+    this.card = true,
+    this.onTap,
+  });
+
+  final VoidCallback? onTap;
 
   final MovementLine line;
 
@@ -46,6 +57,7 @@ class MovementLineTile extends StatelessWidget {
     final date = line.movementDate ?? line.createdAt;
     final tile = ListTile(
       minTileHeight: AppSizes.minTouchTarget,
+      onTap: onTap,
       title: Text(line.productName ?? l10n.notAvailable),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

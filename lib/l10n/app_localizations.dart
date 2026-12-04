@@ -9963,6 +9963,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Exportar cronograma (Excel)'**
   String get maintenanceExport;
+
+  /// No description provided for @sensorUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios con acceso'**
+  String get sensorUsers;
+
+  /// No description provided for @sensorUsersHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Quienes marque podrán ver este equipo y registrar sus lecturas.'**
+  String get sensorUsersHelp;
+
+  /// No description provided for @readingLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Consultando el último registro…'**
+  String get readingLoading;
+
+  /// No description provided for @readingLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Último registro: {detail}'**
+  String readingLast(String detail);
+
+  /// No description provided for @movementProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto'**
+  String get movementProduct;
+
+  /// No description provided for @movementBrand.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca o laboratorio'**
+  String get movementBrand;
+
+  /// No description provided for @movementLot.
+  ///
+  /// In es, this message translates to:
+  /// **'Lote'**
+  String get movementLot;
+
+  /// No description provided for @movementExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence'**
+  String get movementExpiry;
+
+  /// No description provided for @movementQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get movementQuantity;
+
+  /// No description provided for @movementDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get movementDate;
+
+  /// No description provided for @movementUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado por'**
+  String get movementUser;
+
+  /// No description provided for @movementReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo'**
+  String get movementReason;
+
+  /// No description provided for @movementNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get movementNotes;
 }
 
 class _AppLocalizationsDelegate

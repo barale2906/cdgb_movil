@@ -1,5 +1,5 @@
 import 'package:sga_bojanini/core/navigation/app_section.dart';
-import 'package:sga_bojanini/features/admin/data/user_repository.dart';
+import 'package:sga_bojanini/core/users/user_repository.dart';
 
 /// Rutas de usuarios y roles.
 abstract final class AdminPaths {

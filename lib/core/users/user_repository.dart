@@ -5,7 +5,7 @@ import 'package:sga_bojanini/core/auth/auth_user.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
-import 'package:sga_bojanini/features/admin/data/user_drafts.dart';
+import 'package:sga_bojanini/core/users/user_drafts.dart';
 
 /// Filtros de la lista de usuarios.
 @immutable

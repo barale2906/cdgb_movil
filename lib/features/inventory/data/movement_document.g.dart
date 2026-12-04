@@ -28,6 +28,7 @@ _MovementLine _$MovementLineFromJson(Map<String, dynamic> json) =>
     _MovementLine(
       id: (json['id'] as num).toInt(),
       movementType: json['movement_type'] as String,
+      movementDocumentId: (json['movement_document_id'] as num?)?.toInt(),
       quantity: const DoubleConverter().fromJson(json['quantity']),
       warehouseId: (json['warehouse_id'] as num?)?.toInt(),
       productVariantId: (json['product_variant_id'] as num?)?.toInt(),
@@ -50,6 +51,7 @@ Map<String, dynamic> _$MovementLineToJson(_MovementLine instance) =>
     <String, dynamic>{
       'id': instance.id,
       'movement_type': instance.movementType,
+      'movement_document_id': instance.movementDocumentId,
       'quantity': const DoubleConverter().toJson(instance.quantity),
       'warehouse_id': instance.warehouseId,
       'product_variant_id': instance.productVariantId,
