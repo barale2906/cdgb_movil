@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "message": "Menú de navegación",
+  "data": [
+    {
+      "key": "admin", "label": "Administración", "icon": "settings", "route": null, "permission": null, "actions": [],
+      "children": [
+        { "key": "users", "label": "Usuarios", "icon": "users", "route": "users.index", "permission": "usuarios.ver", "actions": [], "children": [] },
+        { "key": "roles", "label": "Roles y permisos", "icon": "shield", "route": "roles.index", "permission": "roles.ver", "actions": [], "children": [] }
+      ]
+    }
+  ]
+}

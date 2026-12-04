@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.11.0+22] - 2026-12-03
+### Añadido
+- Nueva sección **Administración**: **usuarios** (crear, editar, activar o desactivar, eliminar, filtrar), asignación de **almacenes** y de **equipos de monitoreo** a cada usuario, **roles y permisos**, y consulta de los **aprobadores de descuentos**.
+
+**Requiere el backend actualizado:** uno anterior permite eliminar la propia cuenta, renombrar el rol de super administrador y responde con error al eliminar un rol usado en un flujo de aprobación.
+
 ## [1.10.0+21] - 2026-12-03
 ### Añadido
 - Centros de costo: **crear, editar y eliminar centros**, con incluir inactivos.

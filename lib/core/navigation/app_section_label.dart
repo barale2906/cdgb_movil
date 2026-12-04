@@ -17,6 +17,7 @@ extension AppSectionLabel on AppSection {
     AppSection.monitoring => l10n.navMonitoring,
     AppSection.consumptions => l10n.navConsumptions,
     AppSection.reports => l10n.navReports,
+    AppSection.admin => l10n.navAdmin,
     AppSection.audit => l10n.navAudit,
   };
 }

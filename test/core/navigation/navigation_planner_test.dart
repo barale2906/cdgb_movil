@@ -81,16 +81,22 @@ void main() {
     final plan = _plan(
       [
         'integrations.index',
-        'users.index',
-        'roles.index',
         'asset-catalogs.index',
         'price-lists.index',
       ],
-      ['integraciones.ver', 'usuarios.ver', 'roles.ver', 'activos.ver'],
+      ['integraciones.ver', 'activos.ver'],
       onUnknown: unknown.add,
     );
     expect(plan.all, [AppSection.dashboard]);
     expect(unknown, isEmpty);
+  });
+
+  test('administración se abre con usuarios o roles en el menú', () {
+    final plan = _plan(['users.index', 'roles.index'], ['usuarios.ver']);
+    final onlyRoles = _plan(['roles.index'], ['roles.ver']);
+
+    expect(plan.more, [AppSection.admin]);
+    expect(onlyRoles.all, isNot(contains(AppSection.admin)));
   });
 
   test('una clave desconocida se ignora y se reporta', () {

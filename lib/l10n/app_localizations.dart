@@ -9411,6 +9411,324 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.'**
   String get clinicalRecordNotesHelp;
+
+  /// No description provided for @navAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administración'**
+  String get navAdmin;
+
+  /// No description provided for @adminTabUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get adminTabUsers;
+
+  /// No description provided for @adminTabRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Roles'**
+  String get adminTabRoles;
+
+  /// No description provided for @adminTabApprovers.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobadores'**
+  String get adminTabApprovers;
+
+  /// No description provided for @userNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo usuario'**
+  String get userNew;
+
+  /// No description provided for @userEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar usuario'**
+  String get userEditTitle;
+
+  /// No description provided for @userCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear usuario'**
+  String get userCreate;
+
+  /// No description provided for @userCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.'**
+  String get userCreated;
+
+  /// No description provided for @userUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario actualizado.'**
+  String get userUpdated;
+
+  /// No description provided for @userDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar usuario'**
+  String get userDelete;
+
+  /// No description provided for @userDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará a {name}. Esta acción no se puede deshacer.'**
+  String userDeleteConfirm(String name);
+
+  /// No description provided for @userDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario eliminado.'**
+  String get userDeleted;
+
+  /// No description provided for @userSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o correo'**
+  String get userSearchHint;
+
+  /// No description provided for @userFilterActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get userFilterActive;
+
+  /// No description provided for @userFilterInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactivos'**
+  String get userFilterInactive;
+
+  /// No description provided for @usersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay usuarios con esos filtros.'**
+  String get usersEmpty;
+
+  /// No description provided for @userNoRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin roles'**
+  String get userNoRoles;
+
+  /// No description provided for @userEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get userEmail;
+
+  /// No description provided for @userPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono (opcional)'**
+  String get userPhone;
+
+  /// No description provided for @userPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña'**
+  String get userPassword;
+
+  /// No description provided for @userPasswordKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Déjela vacía para conservar la actual.'**
+  String get userPasswordKeep;
+
+  /// No description provided for @userPasswordShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Use al menos {count} caracteres.'**
+  String userPasswordShort(String count);
+
+  /// No description provided for @userPasswordShow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar contraseña'**
+  String get userPasswordShow;
+
+  /// No description provided for @userPasswordHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar contraseña'**
+  String get userPasswordHide;
+
+  /// No description provided for @userActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario activo'**
+  String get userActive;
+
+  /// No description provided for @userSelfActiveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede desactivar su propia cuenta.'**
+  String get userSelfActiveHelp;
+
+  /// No description provided for @userRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Roles'**
+  String get userRoles;
+
+  /// No description provided for @userRoleRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Elija al menos un rol. Para quitar el acceso, desactive el usuario.'**
+  String get userRoleRequired;
+
+  /// No description provided for @userWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacenes asignados'**
+  String get userWarehouses;
+
+  /// No description provided for @userSensors.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos asignados'**
+  String get userSensors;
+
+  /// No description provided for @userWarehousesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar, los equipos de monitoreo del usuario se reemplazan por los de estos almacenes.'**
+  String get userWarehousesHelp;
+
+  /// No description provided for @userSensorsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos de monitoreo que el usuario puede ver y operar.'**
+  String get userSensorsHelp;
+
+  /// No description provided for @userAssignmentEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay elementos disponibles para asignar.'**
+  String get userAssignmentEmpty;
+
+  /// No description provided for @userAssignmentSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignación guardada.'**
+  String get userAssignmentSaved;
+
+  /// No description provided for @approversHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios que pueden aprobar descuentos en órdenes de servicio. Para cambiarlo, edite sus roles.'**
+  String get approversHelp;
+
+  /// No description provided for @approversEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún usuario puede aprobar descuentos.'**
+  String get approversEmpty;
+
+  /// No description provided for @roleNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo rol'**
+  String get roleNew;
+
+  /// No description provided for @roleEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar rol'**
+  String get roleEditTitle;
+
+  /// No description provided for @roleCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear rol'**
+  String get roleCreate;
+
+  /// No description provided for @roleCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol creado.'**
+  String get roleCreated;
+
+  /// No description provided for @roleUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol actualizado.'**
+  String get roleUpdated;
+
+  /// No description provided for @roleDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar rol'**
+  String get roleDelete;
+
+  /// No description provided for @roleDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará el rol {name}.'**
+  String roleDeleteConfirm(String name);
+
+  /// No description provided for @roleDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol eliminado.'**
+  String get roleDeleted;
+
+  /// No description provided for @rolesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay roles.'**
+  String get rolesEmpty;
+
+  /// No description provided for @roleName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del rol'**
+  String get roleName;
+
+  /// No description provided for @roleNameLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre de este rol no se puede cambiar.'**
+  String get roleNameLocked;
+
+  /// No description provided for @roleModuleAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los permisos de {module}'**
+  String roleModuleAll(String module);
+
+  /// No description provided for @roleSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Permisos: {permissions} · Usuarios: {users}'**
+  String roleSummary(int permissions, int users);
+
+  /// No description provided for @rolePermissions.
+  ///
+  /// In es, this message translates to:
+  /// **'Permisos marcados: {count}'**
+  String rolePermissions(int count);
+
+  /// No description provided for @roleModuleCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de {total}'**
+  String roleModuleCount(int count, int total);
+
+  /// No description provided for @permissionModule.
+  ///
+  /// In es, this message translates to:
+  /// **'{module, select, usuarios{Usuarios} roles{Roles} almacenes{Almacenes} zonas{Zonas} ubicaciones{Ubicaciones} generic_products{Productos} product_variants{Variantes de producto} proveedores{Proveedores} lotes{Lotes} stock{Existencias} movimientos{Movimientos} ordenes_compra{Órdenes de compra} ordenes_gasto{Órdenes de gasto} sensores{Equipos de monitoreo} lecturas{Lecturas} reglas_alerta{Reglas de alerta} auditoria{Auditoría} reportes{Reportes} integraciones{Integraciones} consumos{Consumos} tablero{Tablero} notificaciones{Notificaciones} centros_costo{Centros de costo} servicios_medicos{Servicios médicos} procedimientos{Procedimientos y tarifas} registros_procedimientos{Registros clínicos} plantillas_clinicas{Plantillas clínicas} evoluciones_clinicas{Evoluciones clínicas} medicamentos_procedimiento{Medicamentos del procedimiento} ordenes_servicio{Órdenes de servicio} listas_precios{Listas de precios} activos{Activos} activos_catalogos{Catálogos de activos} activos_traslados{Traslados de activos} activos_mantenimientos{Mantenimientos} activos_documentos{Documentos de activos} other{{module}}}'**
+  String permissionModule(String module);
+
+  /// No description provided for @permissionAction.
+  ///
+  /// In es, this message translates to:
+  /// **'{action, select, ver{Ver} crear{Crear} editar{Editar} eliminar{Eliminar} asignar{Asignar} importar{Importar} barcode{Códigos de barras} entrada{Entradas} salida{Salidas} transferir{Transferir} ajuste{Ajustes} devolucion{Devoluciones} baja{Bajas} confirmar{Confirmar} cancelar{Cancelar} enviar_correo{Enviar por correo} aprobar{Aprobar} enviar{Enviar} recibir{Recibir} consolidar{Consolidar} pagos{Pagos} factura{Facturas} exportar{Exportar} configurar{Configurar} dar_baja{Dar de baja} comentar{Comentar} solicitar{Solicitar} programar{Programar} ejecutar{Ejecutar} cargar{Cargar} other{{action}}}'**
+  String permissionAction(String action);
 }
 
 class _AppLocalizationsDelegate

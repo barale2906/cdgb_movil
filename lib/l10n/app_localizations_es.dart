@@ -5094,4 +5094,265 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get clinicalRecordNotesHelp =>
       'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.';
+
+  @override
+  String get navAdmin => 'Administración';
+
+  @override
+  String get adminTabUsers => 'Usuarios';
+
+  @override
+  String get adminTabRoles => 'Roles';
+
+  @override
+  String get adminTabApprovers => 'Aprobadores';
+
+  @override
+  String get userNew => 'Nuevo usuario';
+
+  @override
+  String get userEditTitle => 'Editar usuario';
+
+  @override
+  String get userCreate => 'Crear usuario';
+
+  @override
+  String get userCreated =>
+      'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.';
+
+  @override
+  String get userUpdated => 'Usuario actualizado.';
+
+  @override
+  String get userDelete => 'Eliminar usuario';
+
+  @override
+  String userDeleteConfirm(String name) {
+    return 'Se eliminará a $name. Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get userDeleted => 'Usuario eliminado.';
+
+  @override
+  String get userSearchHint => 'Buscar por nombre o correo';
+
+  @override
+  String get userFilterActive => 'Activos';
+
+  @override
+  String get userFilterInactive => 'Inactivos';
+
+  @override
+  String get usersEmpty => 'No hay usuarios con esos filtros.';
+
+  @override
+  String get userNoRoles => 'Sin roles';
+
+  @override
+  String get userEmail => 'Correo';
+
+  @override
+  String get userPhone => 'Teléfono (opcional)';
+
+  @override
+  String get userPassword => 'Contraseña';
+
+  @override
+  String get userPasswordKeep => 'Déjela vacía para conservar la actual.';
+
+  @override
+  String userPasswordShort(String count) {
+    return 'Use al menos $count caracteres.';
+  }
+
+  @override
+  String get userPasswordShow => 'Mostrar contraseña';
+
+  @override
+  String get userPasswordHide => 'Ocultar contraseña';
+
+  @override
+  String get userActive => 'Usuario activo';
+
+  @override
+  String get userSelfActiveHelp => 'No puede desactivar su propia cuenta.';
+
+  @override
+  String get userRoles => 'Roles';
+
+  @override
+  String get userRoleRequired =>
+      'Elija al menos un rol. Para quitar el acceso, desactive el usuario.';
+
+  @override
+  String get userWarehouses => 'Almacenes asignados';
+
+  @override
+  String get userSensors => 'Equipos asignados';
+
+  @override
+  String get userWarehousesHelp =>
+      'Al guardar, los equipos de monitoreo del usuario se reemplazan por los de estos almacenes.';
+
+  @override
+  String get userSensorsHelp =>
+      'Equipos de monitoreo que el usuario puede ver y operar.';
+
+  @override
+  String get userAssignmentEmpty =>
+      'No hay elementos disponibles para asignar.';
+
+  @override
+  String get userAssignmentSaved => 'Asignación guardada.';
+
+  @override
+  String get approversHelp =>
+      'Usuarios que pueden aprobar descuentos en órdenes de servicio. Para cambiarlo, edite sus roles.';
+
+  @override
+  String get approversEmpty => 'Ningún usuario puede aprobar descuentos.';
+
+  @override
+  String get roleNew => 'Nuevo rol';
+
+  @override
+  String get roleEditTitle => 'Editar rol';
+
+  @override
+  String get roleCreate => 'Crear rol';
+
+  @override
+  String get roleCreated => 'Rol creado.';
+
+  @override
+  String get roleUpdated => 'Rol actualizado.';
+
+  @override
+  String get roleDelete => 'Eliminar rol';
+
+  @override
+  String roleDeleteConfirm(String name) {
+    return 'Se eliminará el rol $name.';
+  }
+
+  @override
+  String get roleDeleted => 'Rol eliminado.';
+
+  @override
+  String get rolesEmpty => 'No hay roles.';
+
+  @override
+  String get roleName => 'Nombre del rol';
+
+  @override
+  String get roleNameLocked => 'El nombre de este rol no se puede cambiar.';
+
+  @override
+  String roleModuleAll(String module) {
+    return 'Todos los permisos de $module';
+  }
+
+  @override
+  String roleSummary(int permissions, int users) {
+    return 'Permisos: $permissions · Usuarios: $users';
+  }
+
+  @override
+  String rolePermissions(int count) {
+    return 'Permisos marcados: $count';
+  }
+
+  @override
+  String roleModuleCount(int count, int total) {
+    return '$count de $total';
+  }
+
+  @override
+  String permissionModule(String module) {
+    String _temp0 = intl.Intl.selectLogic(
+      module,
+      {
+        'usuarios': 'Usuarios',
+        'roles': 'Roles',
+        'almacenes': 'Almacenes',
+        'zonas': 'Zonas',
+        'ubicaciones': 'Ubicaciones',
+        'generic_products': 'Productos',
+        'product_variants': 'Variantes de producto',
+        'proveedores': 'Proveedores',
+        'lotes': 'Lotes',
+        'stock': 'Existencias',
+        'movimientos': 'Movimientos',
+        'ordenes_compra': 'Órdenes de compra',
+        'ordenes_gasto': 'Órdenes de gasto',
+        'sensores': 'Equipos de monitoreo',
+        'lecturas': 'Lecturas',
+        'reglas_alerta': 'Reglas de alerta',
+        'auditoria': 'Auditoría',
+        'reportes': 'Reportes',
+        'integraciones': 'Integraciones',
+        'consumos': 'Consumos',
+        'tablero': 'Tablero',
+        'notificaciones': 'Notificaciones',
+        'centros_costo': 'Centros de costo',
+        'servicios_medicos': 'Servicios médicos',
+        'procedimientos': 'Procedimientos y tarifas',
+        'registros_procedimientos': 'Registros clínicos',
+        'plantillas_clinicas': 'Plantillas clínicas',
+        'evoluciones_clinicas': 'Evoluciones clínicas',
+        'medicamentos_procedimiento': 'Medicamentos del procedimiento',
+        'ordenes_servicio': 'Órdenes de servicio',
+        'listas_precios': 'Listas de precios',
+        'activos': 'Activos',
+        'activos_catalogos': 'Catálogos de activos',
+        'activos_traslados': 'Traslados de activos',
+        'activos_mantenimientos': 'Mantenimientos',
+        'activos_documentos': 'Documentos de activos',
+        'other': '$module',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String permissionAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(
+      action,
+      {
+        'ver': 'Ver',
+        'crear': 'Crear',
+        'editar': 'Editar',
+        'eliminar': 'Eliminar',
+        'asignar': 'Asignar',
+        'importar': 'Importar',
+        'barcode': 'Códigos de barras',
+        'entrada': 'Entradas',
+        'salida': 'Salidas',
+        'transferir': 'Transferir',
+        'ajuste': 'Ajustes',
+        'devolucion': 'Devoluciones',
+        'baja': 'Bajas',
+        'confirmar': 'Confirmar',
+        'cancelar': 'Cancelar',
+        'enviar_correo': 'Enviar por correo',
+        'aprobar': 'Aprobar',
+        'enviar': 'Enviar',
+        'recibir': 'Recibir',
+        'consolidar': 'Consolidar',
+        'pagos': 'Pagos',
+        'factura': 'Facturas',
+        'exportar': 'Exportar',
+        'configurar': 'Configurar',
+        'dar_baja': 'Dar de baja',
+        'comentar': 'Comentar',
+        'solicitar': 'Solicitar',
+        'programar': 'Programar',
+        'ejecutar': 'Ejecutar',
+        'cargar': 'Cargar',
+        'other': '$action',
+      },
+    );
+    return '$_temp0';
+  }
 }
