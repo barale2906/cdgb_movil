@@ -4,12 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
-import 'package:sga_bojanini/core/catalog/supplier.dart';
-import 'package:sga_bojanini/core/catalog/supplier_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
-import 'package:sga_bojanini/core/widgets/searchable_list.dart';
 import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_paths.dart';
 import 'package:sga_bojanini/features/catalog/presentation/products_tab.dart';
+import 'package:sga_bojanini/features/catalog/presentation/suppliers_tab.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 const _suppliersPermission = 'proveedores.ver';
@@ -27,7 +25,7 @@ class CatalogPage extends ConsumerWidget {
     final showSettings = permissions.can(catalogViewPermission);
 
     final content = showSuppliers
-        ? const TabBarView(children: [ProductsTab(), _SuppliersTab()])
+        ? const TabBarView(children: [ProductsTab(), SuppliersTab()])
         : const ProductsTab();
     final page = Column(
       children: [
@@ -60,28 +58,5 @@ class CatalogPage extends ConsumerWidget {
       ],
     );
     return showSuppliers ? DefaultTabController(length: 2, child: page) : page;
-  }
-}
-
-class _SuppliersTab extends StatelessWidget {
-  const _SuppliersTab();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SearchableList<Supplier>(
-      provider: supplierSearchProvider,
-      searchHint: l10n.catalogSearchSuppliers,
-      emptyMessage: l10n.catalogEmptySuppliers,
-      itemBuilder: (context, supplier) => Card(
-        child: ListTile(
-          minTileHeight: AppSizes.minTouchTarget,
-          title: Text(supplier.name),
-          subtitle: supplier.taxId == null ? null : Text(supplier.taxId!),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push('/catalog/suppliers/${supplier.id}'),
-        ),
-      ),
-    );
   }
 }

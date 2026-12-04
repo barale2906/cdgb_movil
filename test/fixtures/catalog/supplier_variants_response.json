@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "message": "Variantes del proveedor",
+  "data": [
+    {
+      "id": 50, "lab_brand": "MarcaX", "brand_sku": "MX-10", "is_active": true,
+      "generic": { "id": 5, "name": "Gasa estéril 10x10", "barcode": "100005", "category": { "id": 3, "name": "Curación", "code": "CUR" } },
+      "pivot": { "supplier_sku": "REF-9", "product_presentation_id": 20, "lead_time_days": 3, "unit_price": 12500, "is_preferred": true }
+    }
+  ]
+}

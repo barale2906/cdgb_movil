@@ -4622,4 +4622,142 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get presentationAlreadyAssigned => 'Ya asignada';
+
+  @override
+  String get validationEmail => 'Ingrese un correo válido.';
+
+  @override
+  String get supplierTypeBoth => 'Inventario y gasto';
+
+  @override
+  String get supplierType => 'Tipo de proveedor';
+
+  @override
+  String get supplierNew => 'Nuevo proveedor';
+
+  @override
+  String get supplierEditTitle => 'Editar proveedor';
+
+  @override
+  String get supplierCreate => 'Crear proveedor';
+
+  @override
+  String get supplierCreated => 'Proveedor creado.';
+
+  @override
+  String get supplierUpdated => 'Proveedor actualizado.';
+
+  @override
+  String get supplierActive => 'Proveedor activo';
+
+  @override
+  String get supplierDelete => 'Eliminar proveedor';
+
+  @override
+  String supplierDeleteConfirm(String name) {
+    return '¿Eliminar el proveedor «$name»?';
+  }
+
+  @override
+  String get supplierDeleted => 'Proveedor eliminado.';
+
+  @override
+  String get supplierProducts => 'Productos que suministra';
+
+  @override
+  String get supplierNoProducts => 'Sin productos asignados.';
+
+  @override
+  String get supplierAssignProduct => 'Asignar producto';
+
+  @override
+  String get supplierAssignCategory => 'Asignar por categoría';
+
+  @override
+  String get supplierRemoveCategory => 'Quitar por categoría';
+
+  @override
+  String get supplierRemoveCategoryConfirm =>
+      'Se quitarán de este proveedor todos los productos de la categoría, con sus precios.';
+
+  @override
+  String get supplierCategoryHelp =>
+      'Se asignan las variantes activas de la categoría que aún no tenga, con estas condiciones.';
+
+  @override
+  String get termsEditTitle => 'Condiciones de suministro';
+
+  @override
+  String get termsChooseProduct => 'Elegir producto';
+
+  @override
+  String get termsVariant => 'Variante';
+
+  @override
+  String get termsNoVariants =>
+      'El proveedor ya tiene todas las variantes de este producto.';
+
+  @override
+  String get termsPresentation => 'Presentación de compra';
+
+  @override
+  String get termsNoPresentation => 'Sin presentación';
+
+  @override
+  String get termsSku => 'Referencia del proveedor';
+
+  @override
+  String get termsPrice => 'Precio unitario';
+
+  @override
+  String get termsLeadTime => 'Días de entrega';
+
+  @override
+  String get termsPreferred => 'Proveedor preferido';
+
+  @override
+  String get termsPreferredShort => 'Preferido';
+
+  @override
+  String get termsSaved => 'Condiciones guardadas.';
+
+  @override
+  String get termsRemove => 'Quitar del proveedor';
+
+  @override
+  String termsRemoveConfirm(String name) {
+    return '¿Quitar «$name» de este proveedor?';
+  }
+
+  @override
+  String get termsRemoved => 'Producto quitado.';
+
+  @override
+  String termsLeadTimeValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días de entrega',
+      one: '1 día de entrega',
+      zero: 'Entrega inmediata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierCategoryRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se quitaron $count variantes.',
+      one: 'Se quitó 1 variante.',
+      zero: 'La categoría no tenía productos asignados.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierCategoryAssigned(int assigned, int skipped) {
+    return 'Variantes asignadas: $assigned. Ya estaban: $skipped.';
+  }
 }

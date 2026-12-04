@@ -6,27 +6,31 @@ import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
 
-/// Consulta de proveedores (solo lectura).
+/// Consulta de proveedores.
 class SupplierRepository {
   const SupplierRepository(this._dio, this._cache);
 
   final Dio _dio;
   final ReadCache _cache;
 
-  /// Proveedores activos. El listado completo (sin texto) guarda copia local
-  /// y, sin red, se usa; las búsquedas con texto siempre son en línea.
-  Future<List<Supplier>> suppliers({String search = ''}) {
+  /// Proveedores activos (o todos, con [activeOnly] en `false`). El listado
+  /// completo de activos guarda copia local y, sin red, se usa; las búsquedas
+  /// con texto y el listado con inactivos siempre son en línea.
+  Future<List<Supplier>> suppliers({
+    String search = '',
+    bool activeOnly = true,
+  }) {
     Future<List<Json>> fetch() => apiCall(() async {
       final response = await _dio.get<dynamic>(
         '/suppliers',
         queryParameters: {
-          'is_active': true,
+          if (activeOnly) 'is_active': true,
           if (search.isNotEmpty) 'search': search,
         },
       );
       return ApiResponse.rawList(response);
     });
-    if (search.isNotEmpty) {
+    if (search.isNotEmpty || !activeOnly) {
       return fetch().then((raw) => raw.map(Supplier.fromJson).toList());
     }
     return cachedList(

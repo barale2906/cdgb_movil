@@ -10,6 +10,7 @@ import 'package:sga_bojanini/features/catalog/presentation/presentation_form_pag
 import 'package:sga_bojanini/features/catalog/presentation/unit_form_page.dart';
 import 'package:sga_bojanini/routes/product_routes.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
+import 'package:sga_bojanini/routes/supplier_routes.dart';
 
 /// Rutas del catálogo: productos y listas de referencia.
 List<GoRoute> catalogRoutes(Ref ref) {
@@ -22,6 +23,7 @@ List<GoRoute> catalogRoutes(Ref ref) {
 
   return [
     ...productRoutes(ref),
+    ...supplierRoutes(ref),
     GoRoute(
       path: CatalogSettingsPaths.settings,
       redirect: requires(ref, catalogViewPermission),

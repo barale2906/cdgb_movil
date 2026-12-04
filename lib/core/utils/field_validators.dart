@@ -44,6 +44,15 @@ TextValidator optionalInteger(
   return floor != null && number < floor ? l10n.validationMaxBelowMin : null;
 };
 
+/// Correo opcional con forma `algo@dominio.ext`.
+TextValidator optionalEmail(AppLocalizations l10n) => (value) {
+  final text = (value ?? '').trim();
+  if (text.isEmpty) return null;
+  return _email.hasMatch(text) ? null : l10n.validationEmail;
+};
+
+final RegExp _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
 /// Texto sin espacios sobrantes, o `null` si quedó vacío.
 String? blankToNull(String text) {
   final trimmed = text.trim();

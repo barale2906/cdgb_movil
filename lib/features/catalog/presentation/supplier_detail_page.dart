@@ -8,6 +8,10 @@ import 'package:sga_bojanini/core/widgets/info_row.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
+import 'package:sga_bojanini/features/catalog/data/supplier_drafts.dart';
+import 'package:sga_bojanini/features/catalog/presentation/supplier_menu.dart';
+import 'package:sga_bojanini/features/catalog/presentation/supplier_type_labels.dart';
+import 'package:sga_bojanini/features/catalog/presentation/supplier_variants_section.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 class SupplierDetailPage extends ConsumerWidget {
@@ -23,6 +27,9 @@ class SupplierDetailPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(supplier.value?.name ?? l10n.supplierDetailTitle),
+        actions: [
+          if (supplier.value case final data?) SupplierMenu(supplier: data),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -58,19 +65,23 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isExpense = supplier.supplierType == 'expense';
+    final type = supplierTypeOf(supplier.supplierType);
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: StatusChip(
-            label: isExpense
-                ? l10n.supplierTypeExpense
-                : l10n.supplierTypeInventory,
-            kind: isExpense ? StatusKind.special : StatusKind.info,
-          ),
+        Wrap(
+          spacing: AppSpacing.sm,
+          children: [
+            StatusChip(
+              label: supplierTypeLabel(l10n, type),
+              kind: type == SupplierType.expense
+                  ? StatusKind.special
+                  : StatusKind.info,
+            ),
+            if (!supplier.isActive)
+              StatusChip(label: l10n.statusInactive, kind: StatusKind.error),
+          ],
         ),
         const SizedBox(height: AppSpacing.md),
         InfoRow(label: l10n.supplierTaxId, value: supplier.taxId, mono: true),
@@ -79,6 +90,10 @@ class _Content extends StatelessWidget {
         InfoRow(label: l10n.supplierEmail, value: supplier.email),
         InfoRow(label: l10n.supplierAddress, value: supplier.address),
         InfoRow(label: l10n.supplierNotes, value: supplier.notes),
+        if (type != SupplierType.expense) ...[
+          const SizedBox(height: AppSpacing.md),
+          SupplierVariantsSection(supplierId: supplier.id),
+        ],
       ],
     );
   }

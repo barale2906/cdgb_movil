@@ -8559,6 +8559,228 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ya asignada'**
   String get presentationAlreadyAssigned;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un correo válido.'**
+  String get validationEmail;
+
+  /// No description provided for @supplierTypeBoth.
+  ///
+  /// In es, this message translates to:
+  /// **'Inventario y gasto'**
+  String get supplierTypeBoth;
+
+  /// No description provided for @supplierType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de proveedor'**
+  String get supplierType;
+
+  /// No description provided for @supplierNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo proveedor'**
+  String get supplierNew;
+
+  /// No description provided for @supplierEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar proveedor'**
+  String get supplierEditTitle;
+
+  /// No description provided for @supplierCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear proveedor'**
+  String get supplierCreate;
+
+  /// No description provided for @supplierCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor creado.'**
+  String get supplierCreated;
+
+  /// No description provided for @supplierUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor actualizado.'**
+  String get supplierUpdated;
+
+  /// No description provided for @supplierActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor activo'**
+  String get supplierActive;
+
+  /// No description provided for @supplierDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar proveedor'**
+  String get supplierDelete;
+
+  /// No description provided for @supplierDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el proveedor «{name}»?'**
+  String supplierDeleteConfirm(String name);
+
+  /// No description provided for @supplierDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor eliminado.'**
+  String get supplierDeleted;
+
+  /// No description provided for @supplierProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Productos que suministra'**
+  String get supplierProducts;
+
+  /// No description provided for @supplierNoProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin productos asignados.'**
+  String get supplierNoProducts;
+
+  /// No description provided for @supplierAssignProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar producto'**
+  String get supplierAssignProduct;
+
+  /// No description provided for @supplierAssignCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar por categoría'**
+  String get supplierAssignCategory;
+
+  /// No description provided for @supplierRemoveCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar por categoría'**
+  String get supplierRemoveCategory;
+
+  /// No description provided for @supplierRemoveCategoryConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quitarán de este proveedor todos los productos de la categoría, con sus precios.'**
+  String get supplierRemoveCategoryConfirm;
+
+  /// No description provided for @supplierCategoryHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se asignan las variantes activas de la categoría que aún no tenga, con estas condiciones.'**
+  String get supplierCategoryHelp;
+
+  /// No description provided for @termsEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones de suministro'**
+  String get termsEditTitle;
+
+  /// No description provided for @termsChooseProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir producto'**
+  String get termsChooseProduct;
+
+  /// No description provided for @termsVariant.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante'**
+  String get termsVariant;
+
+  /// No description provided for @termsNoVariants.
+  ///
+  /// In es, this message translates to:
+  /// **'El proveedor ya tiene todas las variantes de este producto.'**
+  String get termsNoVariants;
+
+  /// No description provided for @termsPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación de compra'**
+  String get termsPresentation;
+
+  /// No description provided for @termsNoPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin presentación'**
+  String get termsNoPresentation;
+
+  /// No description provided for @termsSku.
+  ///
+  /// In es, this message translates to:
+  /// **'Referencia del proveedor'**
+  String get termsSku;
+
+  /// No description provided for @termsPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio unitario'**
+  String get termsPrice;
+
+  /// No description provided for @termsLeadTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Días de entrega'**
+  String get termsLeadTime;
+
+  /// No description provided for @termsPreferred.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor preferido'**
+  String get termsPreferred;
+
+  /// No description provided for @termsPreferredShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Preferido'**
+  String get termsPreferredShort;
+
+  /// No description provided for @termsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones guardadas.'**
+  String get termsSaved;
+
+  /// No description provided for @termsRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del proveedor'**
+  String get termsRemove;
+
+  /// No description provided for @termsRemoveConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar «{name}» de este proveedor?'**
+  String termsRemoveConfirm(String name);
+
+  /// No description provided for @termsRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto quitado.'**
+  String get termsRemoved;
+
+  /// No description provided for @termsLeadTimeValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Entrega inmediata} =1{1 día de entrega} other{{days} días de entrega}}'**
+  String termsLeadTimeValue(int days);
+
+  /// No description provided for @supplierCategoryRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{La categoría no tenía productos asignados.} =1{Se quitó 1 variante.} other{Se quitaron {count} variantes.}}'**
+  String supplierCategoryRemoved(int count);
+
+  /// No description provided for @supplierCategoryAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes asignadas: {assigned}. Ya estaban: {skipped}.'**
+  String supplierCategoryAssigned(int assigned, int skipped);
 }
 
 class _AppLocalizationsDelegate
