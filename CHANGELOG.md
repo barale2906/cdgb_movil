@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.14.0+25] - 2026-12-04
+### Añadido
+- Notificaciones: **Ver detalle** en los avisos que agrupan varios elementos (lotes por vencer, stock bajo, tendencias de sensores, necesidad de compra, activos y calibraciones).
+
+**Requiere el backend actualizado**, que envía una sola alerta con todos los productos en vez de una por producto o lote; con uno anterior no aparece el detalle de vencimientos, stock ni tendencias.
+
 ## [1.13.0+24] - 2026-12-03
 ### Añadido
 - Monitoreo: **usuarios con acceso** a cada equipo, y el **último registro** a la vista al anotar una lectura manual.

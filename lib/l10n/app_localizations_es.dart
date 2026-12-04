@@ -1185,6 +1185,74 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationUnread => 'Sin leer';
 
   @override
+  String get notificationViewDetail => 'Ver detalle';
+
+  @override
+  String notificationDetailMore(int count) {
+    return '… y $count más. La lista completa llega en el correo.';
+  }
+
+  @override
+  String get notificationDetailFullList =>
+      'La lista completa llega en el correo.';
+
+  @override
+  String notificationExpiringLine(
+    String product,
+    String lot,
+    String date,
+    int days,
+    String quantity,
+    String warehouses,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'en $days días',
+      one: 'en 1 día',
+      zero: 'hoy',
+    );
+    return '$product — lote $lot, vence el $date ($_temp0). Quedan $quantity unidades en $warehouses.';
+  }
+
+  @override
+  String notificationLowStockLine(
+    String product,
+    int stock,
+    int reorder,
+    String warehouse,
+  ) {
+    return '$product: stock $stock, reorden $reorder — $warehouse.';
+  }
+
+  @override
+  String notificationTrendLine(
+    String sensor,
+    String direction,
+    String confidence,
+  ) {
+    return 'Sensor $sensor: tendencia $direction (confianza: $confidence).';
+  }
+
+  @override
+  String get notificationSectionOverdue => 'Vencidos';
+
+  @override
+  String get notificationSectionUpcoming => 'Próximos';
+
+  @override
+  String get notificationSectionWarranties => 'Garantías';
+
+  @override
+  String get notificationSectionCertificates => 'Certificados de calibración';
+
+  @override
+  String get notificationSectionExpired => 'Vencidos';
+
+  @override
+  String get notificationSectionExpiring => 'Por vencer';
+
+  @override
   String get dashInventory => 'Inventario';
 
   @override

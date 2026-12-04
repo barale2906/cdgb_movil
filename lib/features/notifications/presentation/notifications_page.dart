@@ -14,6 +14,8 @@ import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/notifications/application/notification_target.dart';
 import 'package:sga_bojanini/features/notifications/application/notifications_providers.dart';
 import 'package:sga_bojanini/features/notifications/data/app_notification.dart';
+import 'package:sga_bojanini/features/notifications/presentation/notification_detail.dart';
+import 'package:sga_bojanini/features/notifications/presentation/notification_detail_sheet.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Centro de notificaciones: lista, filtro "sin leer", marcar leídas y abrir
@@ -50,15 +52,30 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
 
   Future<void> _open(AppNotification notification) async {
     final target = notificationTargetPath(notification);
-    if (!notification.isRead) {
-      try {
-        await ref.read(unreadCountProvider.notifier).markRead(notification.id);
-        ref.invalidate(notificationListProvider);
-      } on ApiException {
-        // Abrir el destino no depende de poder marcarla.
-      }
-    }
+    await _markRead(notification);
     if (target != null && mounted) context.go(target);
+  }
+
+  void _showDetail(
+    AppNotification notification,
+    List<NotificationDetailSection> sections,
+  ) {
+    showNotificationDetail(
+      context,
+      title: notification.title,
+      sections: sections,
+    );
+    unawaited(_markRead(notification));
+  }
+
+  Future<void> _markRead(AppNotification notification) async {
+    if (notification.isRead) return;
+    try {
+      await ref.read(unreadCountProvider.notifier).markRead(notification.id);
+      ref.invalidate(notificationListProvider);
+    } on ApiException {
+      // Ver el contenido no depende de poder marcarla.
+    }
   }
 
   @override
@@ -105,10 +122,16 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                 emptyMessage: _filter == NotificationFilter.unread
                     ? l10n.notificationsEmptyUnread
                     : l10n.notificationsEmpty,
-                itemBuilder: (context, item) => _NotificationTile(
-                  notification: item,
-                  onTap: () => unawaited(_open(item)),
-                ),
+                itemBuilder: (context, item) {
+                  final detail = notificationDetail(l10n, item);
+                  return _NotificationTile(
+                    notification: item,
+                    onTap: () => unawaited(_open(item)),
+                    onShowDetail: detail.isEmpty
+                        ? null
+                        : () => _showDetail(item, detail),
+                  );
+                },
               ),
             ),
           ],
@@ -119,10 +142,17 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
 }
 
 class _NotificationTile extends StatelessWidget {
-  const _NotificationTile({required this.notification, required this.onTap});
+  const _NotificationTile({
+    required this.notification,
+    required this.onTap,
+    this.onShowDetail,
+  });
 
   final AppNotification notification;
   final VoidCallback onTap;
+
+  /// `null` si la notificación no agrupa elementos.
+  final VoidCallback? onShowDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +212,11 @@ class _NotificationTile extends StatelessWidget {
                 ),
               ],
             ),
+            if (onShowDetail != null)
+              TextButton(
+                onPressed: onShowDetail,
+                child: Text(l10n.notificationViewDetail),
+              ),
           ],
         ),
       ),

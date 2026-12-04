@@ -2242,6 +2242,94 @@ abstract class AppLocalizations {
   /// **'Sin leer'**
   String get notificationUnread;
 
+  /// No description provided for @notificationViewDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver detalle'**
+  String get notificationViewDetail;
+
+  /// No description provided for @notificationDetailMore.
+  ///
+  /// In es, this message translates to:
+  /// **'… y {count} más. La lista completa llega en el correo.'**
+  String notificationDetailMore(int count);
+
+  /// No description provided for @notificationDetailFullList.
+  ///
+  /// In es, this message translates to:
+  /// **'La lista completa llega en el correo.'**
+  String get notificationDetailFullList;
+
+  /// No description provided for @notificationExpiringLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{product} — lote {lot}, vence el {date} ({days, plural, =0{hoy} =1{en 1 día} other{en {days} días}}). Quedan {quantity} unidades en {warehouses}.'**
+  String notificationExpiringLine(
+    String product,
+    String lot,
+    String date,
+    int days,
+    String quantity,
+    String warehouses,
+  );
+
+  /// No description provided for @notificationLowStockLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{product}: stock {stock}, reorden {reorder} — {warehouse}.'**
+  String notificationLowStockLine(
+    String product,
+    int stock,
+    int reorder,
+    String warehouse,
+  );
+
+  /// No description provided for @notificationTrendLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Sensor {sensor}: tendencia {direction} (confianza: {confidence}).'**
+  String notificationTrendLine(
+    String sensor,
+    String direction,
+    String confidence,
+  );
+
+  /// No description provided for @notificationSectionOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencidos'**
+  String get notificationSectionOverdue;
+
+  /// No description provided for @notificationSectionUpcoming.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos'**
+  String get notificationSectionUpcoming;
+
+  /// No description provided for @notificationSectionWarranties.
+  ///
+  /// In es, this message translates to:
+  /// **'Garantías'**
+  String get notificationSectionWarranties;
+
+  /// No description provided for @notificationSectionCertificates.
+  ///
+  /// In es, this message translates to:
+  /// **'Certificados de calibración'**
+  String get notificationSectionCertificates;
+
+  /// No description provided for @notificationSectionExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencidos'**
+  String get notificationSectionExpired;
+
+  /// No description provided for @notificationSectionExpiring.
+  ///
+  /// In es, this message translates to:
+  /// **'Por vencer'**
+  String get notificationSectionExpiring;
+
   /// No description provided for @dashInventory.
   ///
   /// In es, this message translates to:
