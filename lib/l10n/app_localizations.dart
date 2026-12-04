@@ -8337,6 +8337,228 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Registro sanitario eliminado.'**
   String get registrationDeleted;
+
+  /// No description provided for @catalogTabPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentaciones'**
+  String get catalogTabPresentations;
+
+  /// No description provided for @presentationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva presentación'**
+  String get presentationNew;
+
+  /// No description provided for @presentationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar presentación'**
+  String get presentationEditTitle;
+
+  /// No description provided for @presentationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear presentación'**
+  String get presentationCreate;
+
+  /// No description provided for @presentationCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación creada.'**
+  String get presentationCreated;
+
+  /// No description provided for @presentationUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación actualizada.'**
+  String get presentationUpdated;
+
+  /// No description provided for @presentationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar presentación'**
+  String get presentationDelete;
+
+  /// No description provided for @presentationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la presentación «{name}»?'**
+  String presentationDeleteConfirm(String name);
+
+  /// No description provided for @presentationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación eliminada.'**
+  String get presentationDeleted;
+
+  /// No description provided for @presentationSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar presentación'**
+  String get presentationSearch;
+
+  /// No description provided for @presentationEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay presentaciones registradas.'**
+  String get presentationEmpty;
+
+  /// No description provided for @presentationFactorValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{factor} unidades base'**
+  String presentationFactorValue(String factor);
+
+  /// No description provided for @presentationContainer.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de contenedor'**
+  String get presentationContainer;
+
+  /// No description provided for @presentationParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación superior'**
+  String get presentationParent;
+
+  /// No description provided for @presentationNoParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna (primer nivel)'**
+  String get presentationNoParent;
+
+  /// No description provided for @presentationPerParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántas caben en «{parent}»'**
+  String presentationPerParent(String parent);
+
+  /// No description provided for @presentationNotDivisible.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe dividir exactamente las {factor} unidades de la superior.'**
+  String presentationNotDivisible(String factor);
+
+  /// No description provided for @presentationFactor.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades base que contiene'**
+  String get presentationFactor;
+
+  /// No description provided for @presentationFactorPreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Contiene {factor} unidades base.'**
+  String presentationFactorPreview(String factor);
+
+  /// No description provided for @presentationLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay presentaciones que dependen de esta: no se pueden cambiar su superior ni su contenido.'**
+  String get presentationLocked;
+
+  /// No description provided for @presentationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación activa'**
+  String get presentationActive;
+
+  /// No description provided for @productPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentaciones'**
+  String get productPresentations;
+
+  /// No description provided for @productNoPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin presentaciones asignadas.'**
+  String get productNoPresentations;
+
+  /// No description provided for @productAssignPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar presentación'**
+  String get productAssignPresentation;
+
+  /// No description provided for @productChoosePresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir presentación'**
+  String get productChoosePresentation;
+
+  /// No description provided for @presentationForPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Para compras'**
+  String get presentationForPurchase;
+
+  /// No description provided for @presentationUseForPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar para compras'**
+  String get presentationUseForPurchase;
+
+  /// No description provided for @presentationRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del producto'**
+  String get presentationRemove;
+
+  /// No description provided for @presentationRemoveConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar la presentación «{name}» de este producto?'**
+  String presentationRemoveConfirm(String name);
+
+  /// No description provided for @presentationRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación quitada.'**
+  String get presentationRemoved;
+
+  /// No description provided for @presentationAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación asignada.'**
+  String get presentationAssigned;
+
+  /// No description provided for @presentationPurchaseSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación de compra actualizada.'**
+  String get presentationPurchaseSet;
+
+  /// No description provided for @kitEditRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar receta'**
+  String get kitEditRecipe;
+
+  /// No description provided for @kitRecipeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta del kit'**
+  String get kitRecipeTitle;
+
+  /// No description provided for @kitRecipeSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta guardada.'**
+  String get kitRecipeSaved;
+
+  /// No description provided for @kitNoComponents.
+  ///
+  /// In es, this message translates to:
+  /// **'Este kit no tiene componentes.'**
+  String get kitNoComponents;
+
+  /// No description provided for @presentationAlreadyAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya asignada'**
+  String get presentationAlreadyAssigned;
 }
 
 class _AppLocalizationsDelegate

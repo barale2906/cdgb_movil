@@ -5,7 +5,7 @@ import 'package:sga_bojanini/features/catalog/application/catalog_settings_provi
 import 'package:sga_bojanini/features/catalog/data/catalog_drafts.dart';
 import 'package:sga_bojanini/features/catalog/data/catalog_settings_repository.dart';
 
-/// Altas, cambios y bajas de categorías, unidades y clasificaciones. La lista
+/// Altas, cambios y bajas de las listas de referencia. La lista
 /// se recarga también tras un error, para ver qué quedó antes de repetir.
 class CatalogSettingsActions extends SubmissionNotifier {
   CatalogSettingsRepository get _repository =>
@@ -35,6 +35,10 @@ class CatalogSettingsActions extends SubmissionNotifier {
           ref
             ..invalidate(classificationSearchProvider)
             ..invalidate(classificationByIdProvider);
+        case CatalogKind.presentations:
+          ref
+            ..invalidate(allPresentationsProvider)
+            ..invalidate(presentationsProvider);
       }
       // Las fichas de producto muestran estos nombres.
       ref.invalidate(productDetailProvider);

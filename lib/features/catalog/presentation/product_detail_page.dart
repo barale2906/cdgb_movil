@@ -9,6 +9,8 @@ import 'package:sga_bojanini/core/widgets/info_row.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
+import 'package:sga_bojanini/features/catalog/presentation/kit_section.dart';
+import 'package:sga_bojanini/features/catalog/presentation/presentation_section.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_extra_sections.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_menu.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_widgets.dart';
@@ -128,25 +130,10 @@ class _Content extends StatelessWidget {
         if (product.productType == ProductType.kit)
           _KitAvailability(productId: product.id),
         ExpiringElsewhereSection(productId: product.id),
-        if (product.components.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.productKitComponents, style: textTheme.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          for (final component in product.components)
-            Card(
-              child: ListTile(
-                title: Text(component.component?.name ?? l10n.notAvailable),
-                subtitle: component.component?.barcode == null
-                    ? null
-                    : Text(component.component!.barcode!),
-                trailing: Text(
-                  l10n.productKitQuantity(
-                    AppFormat.decimal(component.quantityPerKit ?? 0),
-                  ),
-                ),
-              ),
-            ),
-        ],
+        if (product.productType == ProductType.kit)
+          KitSection(product: product)
+        else
+          PresentationSection(productId: product.id),
         const SizedBox(height: AppSpacing.md),
         VariantSection(product: product),
       ],

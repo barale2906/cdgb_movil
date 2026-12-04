@@ -35,5 +35,15 @@ void stubCatalogLists(FakeHttpAdapter adapter) {
       'GET',
       '/product-classifications',
       body: fixture('catalog/classifications_response.json'),
+    )
+    ..on(
+      'GET',
+      '/presentations',
+      body: fixture('catalog/presentations_catalog_response.json'),
+    )
+    ..on(
+      'GET',
+      '/generic-products/5/presentations',
+      body: fixture('catalog/product_presentations_response.json'),
     );
 }

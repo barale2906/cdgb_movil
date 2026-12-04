@@ -8,6 +8,9 @@ abstract final class ProductPaths {
 
   static String detail(int id) => '$products/$id';
   static String edit(int id) => '$products/$id/edit';
+  static String kitRecipe(int productId) => '$products/$productId/recipe';
+  static String pickPresentation(int productId) =>
+      '$products/$productId/pick-presentation';
   static String newVariant(int productId) =>
       '$products/$productId/variants/new';
   static String editVariant(int productId, int variantId) =>

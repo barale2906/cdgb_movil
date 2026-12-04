@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sga_bojanini/core/catalog/product_presentation.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
@@ -25,6 +26,10 @@ class CatalogSettingsRepository {
         search,
         ProductClassification.fromJson,
       );
+
+  /// El servidor no busca ni pagina presentaciones: llegan todas.
+  Future<List<ProductPresentation>> presentations() =>
+      _list(CatalogKind.presentations, '', ProductPresentation.fromJson);
 
   Future<ProductCategory> category(int id) =>
       _show(CatalogKind.categories, id, ProductCategory.fromJson);

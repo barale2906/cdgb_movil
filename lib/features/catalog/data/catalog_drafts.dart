@@ -5,7 +5,8 @@ import 'package:sga_bojanini/features/catalog/data/catalog_settings.dart';
 enum CatalogKind {
   categories('/categories'),
   units('/units-of-measure'),
-  classifications('/product-classifications')
+  classifications('/product-classifications'),
+  presentations('/presentations')
   ;
 
   const CatalogKind(this.path);
@@ -103,5 +104,52 @@ final class ClassificationDraft extends CatalogDraft {
     // Se envían todas: la que falte el servidor la toma como desactivada.
     for (final flag in ClassificationFlag.values)
       flag.apiKey: flags.contains(flag),
+  };
+}
+
+/// Empaque (caja, blíster…). El nivel y el factor se derivan de la
+/// presentación superior, si la hay.
+final class PresentationDraft extends CatalogDraft {
+  const PresentationDraft({
+    required this.name,
+    required this.code,
+    required this.unitId,
+    required this.factorToBase,
+    this.parentId,
+    this.quantityPerParent,
+    this.level = 1,
+    this.sortOrder = 0,
+    this.isActive,
+  });
+
+  final String name;
+  final String code;
+  final int unitId;
+  final int factorToBase;
+  final int? parentId;
+
+  /// Cuántas caben en una de la superior.
+  final int? quantityPerParent;
+  final int level;
+  final int sortOrder;
+
+  /// Solo al editar.
+  final bool? isActive;
+
+  @override
+  CatalogKind get kind => CatalogKind.presentations;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'code': code,
+    'units_of_measure_id': unitId,
+    // Se envían aunque sean nulos: así se vuelve al primer nivel.
+    'parent_id': parentId,
+    'quantity_per_parent': quantityPerParent,
+    'factor_to_base': factorToBase,
+    'level': level,
+    'sort_order': sortOrder,
+    'is_active': ?isActive,
   };
 }

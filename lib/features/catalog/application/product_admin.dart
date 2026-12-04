@@ -27,7 +27,14 @@ simpleProductSearchProvider = FutureProvider.autoDispose
       ];
     });
 
-/// Escrituras de productos, variantes y registros sanitarios. La ficha y las
+/// Receta de un kit.
+final FutureProviderFamily<List<KitLine>, int> kitLinesProvider = FutureProvider
+    .autoDispose
+    .family<List<KitLine>, int>(
+      (ref, id) => ref.watch(productAdminRepositoryProvider).kitLines(id),
+    );
+
+/// Escrituras sobre productos. La ficha y las
 /// listas se recargan también tras un error, para ver qué quedó antes de
 /// repetir.
 class ProductActions extends SubmissionNotifier {
@@ -62,6 +69,26 @@ class ProductActions extends SubmissionNotifier {
   Future<bool> deleteRegistration(int variantId, int id) =>
       _write(() => _repository.deleteRegistration(variantId, id));
 
+  Future<bool> attachPresentation(
+    int productId,
+    int presentationId, {
+    required bool isPurchaseDefault,
+    int sortOrder = 0,
+  }) => _write(
+    () => _repository.attachPresentation(
+      productId,
+      presentationId,
+      isPurchaseDefault: isPurchaseDefault,
+      sortOrder: sortOrder,
+    ),
+  );
+
+  Future<bool> detachPresentation(int productId, int presentationId) =>
+      _write(() => _repository.detachPresentation(productId, presentationId));
+
+  Future<bool> syncKit(int productId, List<KitLine> lines) =>
+      _write(() => _repository.syncKit(productId, lines));
+
   Future<bool> _write(Future<void> Function() action) async {
     if (state.isSubmitting) return false;
     final done = await run(action);
@@ -74,7 +101,9 @@ class ProductActions extends SubmissionNotifier {
     ref
       ..invalidate(productSearchProvider)
       ..invalidate(allProductSearchProvider)
-      ..invalidate(productDetailProvider);
+      ..invalidate(productDetailProvider)
+      ..invalidate(presentationsProvider)
+      ..invalidate(kitLinesProvider);
   }
 }
 

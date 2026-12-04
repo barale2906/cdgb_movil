@@ -4498,4 +4498,128 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registrationDeleted => 'Registro sanitario eliminado.';
+
+  @override
+  String get catalogTabPresentations => 'Presentaciones';
+
+  @override
+  String get presentationNew => 'Nueva presentación';
+
+  @override
+  String get presentationEditTitle => 'Editar presentación';
+
+  @override
+  String get presentationCreate => 'Crear presentación';
+
+  @override
+  String get presentationCreated => 'Presentación creada.';
+
+  @override
+  String get presentationUpdated => 'Presentación actualizada.';
+
+  @override
+  String get presentationDelete => 'Eliminar presentación';
+
+  @override
+  String presentationDeleteConfirm(String name) {
+    return '¿Eliminar la presentación «$name»?';
+  }
+
+  @override
+  String get presentationDeleted => 'Presentación eliminada.';
+
+  @override
+  String get presentationSearch => 'Buscar presentación';
+
+  @override
+  String get presentationEmpty => 'No hay presentaciones registradas.';
+
+  @override
+  String presentationFactorValue(String factor) {
+    return '$factor unidades base';
+  }
+
+  @override
+  String get presentationContainer => 'Tipo de contenedor';
+
+  @override
+  String get presentationParent => 'Presentación superior';
+
+  @override
+  String get presentationNoParent => 'Ninguna (primer nivel)';
+
+  @override
+  String presentationPerParent(String parent) {
+    return 'Cuántas caben en «$parent»';
+  }
+
+  @override
+  String presentationNotDivisible(String factor) {
+    return 'Debe dividir exactamente las $factor unidades de la superior.';
+  }
+
+  @override
+  String get presentationFactor => 'Unidades base que contiene';
+
+  @override
+  String presentationFactorPreview(String factor) {
+    return 'Contiene $factor unidades base.';
+  }
+
+  @override
+  String get presentationLocked =>
+      'Hay presentaciones que dependen de esta: no se pueden cambiar su superior ni su contenido.';
+
+  @override
+  String get presentationActive => 'Presentación activa';
+
+  @override
+  String get productPresentations => 'Presentaciones';
+
+  @override
+  String get productNoPresentations => 'Sin presentaciones asignadas.';
+
+  @override
+  String get productAssignPresentation => 'Asignar presentación';
+
+  @override
+  String get productChoosePresentation => 'Elegir presentación';
+
+  @override
+  String get presentationForPurchase => 'Para compras';
+
+  @override
+  String get presentationUseForPurchase => 'Usar para compras';
+
+  @override
+  String get presentationRemove => 'Quitar del producto';
+
+  @override
+  String presentationRemoveConfirm(String name) {
+    return '¿Quitar la presentación «$name» de este producto?';
+  }
+
+  @override
+  String get presentationRemoved => 'Presentación quitada.';
+
+  @override
+  String get presentationAssigned => 'Presentación asignada.';
+
+  @override
+  String get presentationPurchaseSet => 'Presentación de compra actualizada.';
+
+  @override
+  String get kitEditRecipe => 'Editar receta';
+
+  @override
+  String get kitRecipeTitle => 'Receta del kit';
+
+  @override
+  String get kitRecipeSaved => 'Receta guardada.';
+
+  @override
+  String get kitNoComponents => 'Este kit no tiene componentes.';
+
+  @override
+  String get presentationAlreadyAssigned => 'Ya asignada';
 }
