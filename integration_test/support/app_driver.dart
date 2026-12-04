@@ -59,12 +59,23 @@ class AppDriver {
     }
     fail(
       'No apareció $reason en ${timeout.inSeconds} s.\n'
-      'En pantalla: ${_visible()}',
+      'En pantalla: ${visibleTexts()}',
     );
   }
 
+  /// Espera a que desaparezca el indicador de carga [loading].
+  Future<void> waitUntilLoaded(
+    Finder loading, {
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final end = DateTime.now().add(timeout);
+    while (loading.evaluate().isNotEmpty && DateTime.now().isBefore(end)) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
   /// Textos y listas visibles (para diagnosticar un fallo).
-  String _visible() {
+  String visibleTexts() {
     final texts = [
       for (final w in find.byType(Text).evaluate().map((e) => e.widget))
         if (w is Text && (w.data ?? '').trim().isNotEmpty) w.data!.trim(),
