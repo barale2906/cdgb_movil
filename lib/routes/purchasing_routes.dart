@@ -1,11 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/access/role_repository.dart';
 import 'package:sga_bojanini/core/widgets/clinical_pickers.dart';
+import 'package:sga_bojanini/features/purchasing/application/approval_flows.dart';
 import 'package:sga_bojanini/features/purchasing/application/draft_permissions.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/approval_flow_form_page.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/approval_flow_paths.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/consolidate_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/consolidated_order_detail_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/expense_draft_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/expense_order_detail_page.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/expense_supplier_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchase_draft_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchase_order_detail_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/receive_expense_page.dart';
@@ -29,6 +34,27 @@ List<GoRoute> purchasingRoutes(Ref ref) {
       path: ExpenseDraftPage.newPath,
       redirect: requiresAll(ref, newExpensePermissions),
       builder: (_, _) => const ExpenseDraftPage(),
+    ),
+    GoRoute(
+      path: ApprovalFlowPaths.newFlow,
+      redirect: requiresAll(ref, [
+        approvalManagePermission,
+        roleViewPermission,
+      ]),
+      builder: (_, _) => const ApprovalFlowFormPage(),
+    ),
+    GoRoute(
+      path: '${ApprovalFlowPaths.flows}/:id/edit',
+      redirect: requiresAll(ref, [
+        approvalManagePermission,
+        roleViewPermission,
+      ]),
+      builder: (_, state) => ApprovalFlowFormPage(flowId: routeId(state)),
+    ),
+    GoRoute(
+      path: ExpenseSupplierPage.path,
+      redirect: requires(ref, 'ordenes_gasto.crear'),
+      builder: (_, _) => const ExpenseSupplierPage(),
     ),
     GoRoute(
       path: '$base/orders/:id',

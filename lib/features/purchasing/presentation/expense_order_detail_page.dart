@@ -14,6 +14,7 @@ import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/features/purchasing/application/order_actions.dart';
 import 'package:sga_bojanini/features/purchasing/application/orders_providers.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/accounting_dialog.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/expense_dialogs.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/expense_order_sections.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/order_widgets.dart';
@@ -196,10 +197,14 @@ class _Content extends ConsumerWidget {
               onPressed: busy
                   ? null
                   : () => unawaited(() async {
-                      final recipients = await askAccountingRecipients(context);
-                      if (recipients == null) return;
+                      final mail = await askAccountingMail(context);
+                      if (mail == null) return;
                       await run(
-                        actions.sendToAccounting(order.id, recipients),
+                        actions.sendToAccounting(
+                          order.id,
+                          mail.recipients,
+                          attachments: mail.attachments,
+                        ),
                         l10n.expenseAccountingSent,
                       );
                     }()),

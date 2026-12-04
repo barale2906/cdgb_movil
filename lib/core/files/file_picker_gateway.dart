@@ -23,8 +23,9 @@ abstract class FilePickerGateway {
   /// Foto de la galería (redimensionada); `null` si se cancela.
   Future<PickedFile?> pickPhoto();
 
-  /// PDF o imagen del almacenamiento; `null` si se cancela.
-  Future<PickedFile?> pickDocument();
+  /// Archivo del almacenamiento: PDF o imagen, o las [extensions] dadas;
+  /// `null` si se cancela.
+  Future<PickedFile?> pickDocument({List<String>? extensions});
 }
 
 /// `image_picker` (cámara y galería) y `file_picker` (PDF/imagen).
@@ -36,7 +37,7 @@ class DevicePickerGateway implements FilePickerGateway {
   static const maxPhotoSide = 2048.0;
   static const photoQuality = 85;
 
-  /// Extensiones que acepta el servidor.
+  /// Extensiones que acepta el servidor en la mayoría de los adjuntos.
   static const documentExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
 
   @override
@@ -57,10 +58,10 @@ class DevicePickerGateway implements FilePickerGateway {
   }
 
   @override
-  Future<PickedFile?> pickDocument() async {
+  Future<PickedFile?> pickDocument({List<String>? extensions}) async {
     final files = await FilePicker.pickFiles(
       type: FileType.custom,
-      allowedExtensions: documentExtensions,
+      allowedExtensions: extensions ?? documentExtensions,
     );
     final file = files.firstOrNull;
     if (file == null) return null;

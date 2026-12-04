@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sga_bojanini/core/catalog/supplier.dart';
+import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
@@ -47,6 +49,34 @@ class PaymentRequest {
   };
 }
 
+/// Proveedor de gastos que se crea desde la orden.
+class ExpenseSupplierDraft {
+  const ExpenseSupplierDraft({
+    required this.name,
+    this.taxId,
+    this.contactName,
+    this.phone,
+    this.email,
+    this.notes,
+  });
+
+  final String name;
+  final String? taxId;
+  final String? contactName;
+  final String? phone;
+  final String? email;
+  final String? notes;
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'tax_id': taxId,
+    'contact_name': contactName,
+    'phone': phone,
+    'email': email,
+    'notes': notes,
+  };
+}
+
 /// Órdenes de gasto: flujo común más factura, contabilidad y pagos.
 class ExpenseOrdersRepository extends OrdersRepository<ExpenseOrder> {
   ExpenseOrdersRepository(Dio dio)
@@ -64,14 +94,35 @@ class ExpenseOrdersRepository extends OrdersRepository<ExpenseOrder> {
     return ExpenseOrder.fromJson(ApiResponse.object(response));
   });
 
-  /// Envía la orden a contabilidad por correo (multipart; sin adjuntos).
-  Future<ExpenseOrder> sendToAccounting(int id, List<String> recipients) =>
+  /// Envía la orden a contabilidad por correo (multipart).
+  Future<ExpenseOrder> sendToAccounting(
+    int id,
+    List<String> recipients, {
+    List<PickedFile> attachments = const [],
+  }) => apiCall(() async {
+    final response = await dio.post<dynamic>(
+      '/$path/$id/send-accounting',
+      // Las listas necesitan el sufijo `[]` para que el servidor las lea.
+      data: FormData.fromMap({
+        'recipients': recipients,
+        if (attachments.isNotEmpty)
+          'attachments': [
+            for (final file in attachments)
+              MultipartFile.fromBytes(file.bytes, filename: file.name),
+          ],
+      }, ListFormat.multiCompatible),
+    );
+    return ExpenseOrder.fromJson(ApiResponse.object(response));
+  });
+
+  /// Crea un proveedor de gastos (`ordenes_gasto.crear`).
+  Future<Supplier> createSupplier(ExpenseSupplierDraft draft) =>
       apiCall(() async {
         final response = await dio.post<dynamic>(
-          '/$path/$id/send-accounting',
-          data: FormData.fromMap({'recipients': recipients}),
+          '/$path/supplier',
+          data: draft.toJson(),
         );
-        return ExpenseOrder.fromJson(ApiResponse.object(response));
+        return Supplier.fromJson(ApiResponse.object(response));
       });
 
   Future<List<ExpensePayment>> payments(int id) => apiCall(() async {

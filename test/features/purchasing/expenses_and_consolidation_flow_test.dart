@@ -1,7 +1,9 @@
+import 'package:dio/dio.dart' show FormData;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/app_harness.dart';
+import '../../helpers/fake_file_picker.dart';
 import '../../helpers/fake_http_adapter.dart';
 import '../../helpers/fixtures.dart';
 
@@ -248,6 +250,95 @@ void main() {
         hasLength(1),
       );
       expect(find.text('Orden enviada a contabilidad.'), findsOneWidget);
+    });
+
+    testWidgets('adjunta archivos de oficina y permite quitarlos', (
+      tester,
+    ) async {
+      await openPurchasing(
+        tester,
+        permissions: [..._view, 'ordenes_gasto.factura'],
+        tab: 'Gastos',
+        before: () => harness.adapter
+          ..on(
+            'GET',
+            '/expense-orders/32',
+            body: envelope(
+              (fixture('purchasing/expense_orders_response.json')['data']
+                      as List)
+                  .last,
+            ),
+          )
+          ..on(
+            'POST',
+            '/expense-orders/32/send-accounting',
+            body: fixture('purchasing/expense_order_response.json'),
+          ),
+      );
+      await tester.tap(find.text('OG-2026-0032'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Enviar a contabilidad').first);
+      await AppHarness.settle(tester);
+
+      for (final name in ['soporte.xlsx', 'sobra.pdf']) {
+        harness.picker.document = fakeFile(name);
+        await tester.tap(find.text('Adjuntar archivo'));
+        await AppHarness.settle(tester);
+        await tester.tap(find.textContaining('Excel o Word'));
+        await AppHarness.settle(tester);
+      }
+      expect(harness.picker.requestedExtensions, contains('docx'));
+      await tester.tap(find.byTooltip('Quitar sobra.pdf'));
+      await AppHarness.settle(tester);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Correos (separados por coma)'),
+        'conta@example.com',
+      );
+      await tester.tap(find.text('Enviar por correo'));
+      await AppHarness.settle(tester);
+
+      final form =
+          harness.adapter
+                  .callsTo('POST', '/expense-orders/32/send-accounting')
+                  .single
+                  .data
+              as FormData;
+      expect(form.files.map((file) => file.value.filename), ['soporte.xlsx']);
+    });
+
+    testWidgets('crea un proveedor de gasto desde el borrador', (tester) async {
+      await openPurchasing(
+        tester,
+        permissions: [..._view, 'ordenes_gasto.crear', 'proveedores.ver'],
+        tab: 'Gastos',
+        before: () => harness.adapter.on(
+          'POST',
+          '/expense-orders/supplier',
+          status: 201,
+          body: envelope({'id': 9, 'name': 'Aseo', 'supplier_type': 'expense'}),
+        ),
+      );
+      await tester.tap(find.text('Nueva orden de gasto'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Nuevo proveedor de gasto'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Crear proveedor'));
+      await AppHarness.settle(tester);
+      expect(find.text('Este campo es obligatorio.'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Nombre'),
+        'Aseo',
+      );
+      await tester.tap(find.text('Crear proveedor'));
+      await AppHarness.settle(tester);
+
+      expect(
+        harness.adapter.callsTo('POST', '/expense-orders/supplier'),
+        hasLength(1),
+      );
+      expect(find.text('Proveedor creado.'), findsOneWidget);
+      expect(find.text('Nuevo proveedor de gasto'), findsOneWidget);
     });
 
     testWidgets('sin factura registrada no se ofrece enviar a contabilidad', (

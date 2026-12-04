@@ -62,9 +62,14 @@ class OrderTile extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback onTap;
 
+  static const _stackScale = 1.3;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    // Con el texto muy ampliado el valor no cabe al lado: baja de línea.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > _stackScale;
+    final amount = Text(money(total), style: textTheme.titleSmall);
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.dialog),
@@ -80,6 +85,7 @@ class OrderTile extends StatelessWidget {
                     Text(code, style: textTheme.titleSmall),
                     if ((supplier ?? '').isNotEmpty) Text(supplier!),
                     if (date != null) Text(AppFormat.date(date!)),
+                    if (stacked) amount,
                     const SizedBox(height: AppSpacing.xs),
                     Wrap(
                       spacing: AppSpacing.sm,
@@ -92,7 +98,7 @@ class OrderTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(money(total), style: textTheme.titleSmall),
+              if (!stacked) amount,
               const Icon(Icons.chevron_right),
             ],
           ),
@@ -122,7 +128,9 @@ class OrderTotals extends StatelessWidget {
     Widget row(String label, double? value, {bool strong = false}) => Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: strong ? textTheme.titleSmall : null),
+        Expanded(
+          child: Text(label, style: strong ? textTheme.titleSmall : null),
+        ),
         Text(
           money(value),
           style: strong ? textTheme.titleSmall : textTheme.bodyMedium,

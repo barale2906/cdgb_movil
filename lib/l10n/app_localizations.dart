@@ -8817,6 +8817,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Código de barras {code}'**
   String barcodeSemantics(String code);
+
+  /// No description provided for @accountingFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir un archivo (PDF, imagen, Excel o Word)'**
+  String get accountingFile;
+
+  /// No description provided for @accountingAttach.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjuntar archivo'**
+  String get accountingAttach;
+
+  /// No description provided for @expenseSupplierNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo proveedor de gasto'**
+  String get expenseSupplierNew;
+
+  /// No description provided for @accountingRemoveFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {name}'**
+  String accountingRemoveFile(String name);
+
+  /// No description provided for @purchasingTabApprovals.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobaciones'**
+  String get purchasingTabApprovals;
+
+  /// No description provided for @approvalNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo flujo'**
+  String get approvalNew;
+
+  /// No description provided for @approvalEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar flujo de aprobación'**
+  String get approvalEditTitle;
+
+  /// No description provided for @approvalCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear flujo'**
+  String get approvalCreate;
+
+  /// No description provided for @approvalCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo creado.'**
+  String get approvalCreated;
+
+  /// No description provided for @approvalUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo actualizado.'**
+  String get approvalUpdated;
+
+  /// No description provided for @approvalDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar flujo'**
+  String get approvalDelete;
+
+  /// No description provided for @approvalDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo eliminado.'**
+  String get approvalDeleted;
+
+  /// No description provided for @approvalEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay flujos de aprobación.'**
+  String get approvalEmpty;
+
+  /// No description provided for @approvalAllOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Para órdenes de cualquier monto'**
+  String get approvalAllOrders;
+
+  /// No description provided for @approvalOptionalStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get approvalOptionalStep;
+
+  /// No description provided for @approvalActivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar'**
+  String get approvalActivate;
+
+  /// No description provided for @approvalDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get approvalDeactivate;
+
+  /// No description provided for @approvalMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto mínimo (COP)'**
+  String get approvalMinimum;
+
+  /// No description provided for @approvalMinimumHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Déjelo vacío para que sirva para órdenes de cualquier monto.'**
+  String get approvalMinimumHelp;
+
+  /// No description provided for @approvalActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo activo'**
+  String get approvalActive;
+
+  /// No description provided for @approvalSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos de aprobación'**
+  String get approvalSteps;
+
+  /// No description provided for @approvalRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol que aprueba'**
+  String get approvalRole;
+
+  /// No description provided for @approvalRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso obligatorio'**
+  String get approvalRequired;
+
+  /// No description provided for @approvalAddStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar paso'**
+  String get approvalAddStep;
+
+  /// No description provided for @approvalNeedsStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregue al menos un paso.'**
+  String get approvalNeedsStep;
+
+  /// No description provided for @approvalDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el flujo «{name}»?'**
+  String approvalDeleteConfirm(String name);
+
+  /// No description provided for @approvalFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Para órdenes desde {amount}'**
+  String approvalFrom(String amount);
+
+  /// No description provided for @approvalStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {number}'**
+  String approvalStep(int number);
+
+  /// No description provided for @approvalRemoveStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar paso {number}'**
+  String approvalRemoveStep(int number);
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.9.0+20] - 2026-12-03
+### Añadido
+- Compras: **flujos de aprobación** — ver, crear, editar, activar o desactivar y eliminar (rol de cada paso, pasos opcionales y monto mínimo).
+- Compras: **crear un proveedor de gasto** desde la orden y **adjuntar archivos** (PDF, imagen, Excel o Word) al enviar a contabilidad.
+
+### Corregido
+- «Enviar a contabilidad» fallaba siempre con un error de validación.
+- La lista de órdenes y sus totales ya no se cortan con el texto del sistema muy ampliado.
+
+**Requiere el backend actualizado** para que el monto mínimo de un flujo se aplique y para que un flujo con aprobaciones no se pueda eliminar ni cambiar de pasos.
+
 ## [1.8.0+19] - 2026-12-03
 ### Añadido
 - Catálogo: **productos simples y kits** — crear, editar, activar o desactivar y eliminar, con incluir inactivos en la lista; **variantes** y **registros sanitarios**.

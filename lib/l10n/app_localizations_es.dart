@@ -4780,4 +4780,102 @@ class AppLocalizationsEs extends AppLocalizations {
   String barcodeSemantics(String code) {
     return 'Código de barras $code';
   }
+
+  @override
+  String get accountingFile => 'Elegir un archivo (PDF, imagen, Excel o Word)';
+
+  @override
+  String get accountingAttach => 'Adjuntar archivo';
+
+  @override
+  String get expenseSupplierNew => 'Nuevo proveedor de gasto';
+
+  @override
+  String accountingRemoveFile(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String get purchasingTabApprovals => 'Aprobaciones';
+
+  @override
+  String get approvalNew => 'Nuevo flujo';
+
+  @override
+  String get approvalEditTitle => 'Editar flujo de aprobación';
+
+  @override
+  String get approvalCreate => 'Crear flujo';
+
+  @override
+  String get approvalCreated => 'Flujo creado.';
+
+  @override
+  String get approvalUpdated => 'Flujo actualizado.';
+
+  @override
+  String get approvalDelete => 'Eliminar flujo';
+
+  @override
+  String get approvalDeleted => 'Flujo eliminado.';
+
+  @override
+  String get approvalEmpty => 'No hay flujos de aprobación.';
+
+  @override
+  String get approvalAllOrders => 'Para órdenes de cualquier monto';
+
+  @override
+  String get approvalOptionalStep => 'Opcional';
+
+  @override
+  String get approvalActivate => 'Activar';
+
+  @override
+  String get approvalDeactivate => 'Desactivar';
+
+  @override
+  String get approvalMinimum => 'Monto mínimo (COP)';
+
+  @override
+  String get approvalMinimumHelp =>
+      'Déjelo vacío para que sirva para órdenes de cualquier monto.';
+
+  @override
+  String get approvalActive => 'Flujo activo';
+
+  @override
+  String get approvalSteps => 'Pasos de aprobación';
+
+  @override
+  String get approvalRole => 'Rol que aprueba';
+
+  @override
+  String get approvalRequired => 'Paso obligatorio';
+
+  @override
+  String get approvalAddStep => 'Agregar paso';
+
+  @override
+  String get approvalNeedsStep => 'Agregue al menos un paso.';
+
+  @override
+  String approvalDeleteConfirm(String name) {
+    return '¿Eliminar el flujo «$name»?';
+  }
+
+  @override
+  String approvalFrom(String amount) {
+    return 'Para órdenes desde $amount';
+  }
+
+  @override
+  String approvalStep(int number) {
+    return 'Paso $number';
+  }
+
+  @override
+  String approvalRemoveStep(int number) {
+    return 'Quitar paso $number';
+  }
 }
