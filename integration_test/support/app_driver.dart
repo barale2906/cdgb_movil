@@ -104,6 +104,8 @@ class AppDriver {
     await waitNoSnackBar();
     final finder = last ? find.text(text).last : find.text(text).first;
     await tester.ensureVisible(finder);
+    // El desplazamiento solo se refleja al dibujar el siguiente cuadro.
+    await tester.pump();
     await tester.tap(finder);
     await settle();
   }
