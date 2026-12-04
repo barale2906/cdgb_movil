@@ -52,7 +52,7 @@ class _RecordEditFormState extends ConsumerState<RecordEditForm> {
   late final _unitPrice = TextEditingController(
     text: AppFormat.plain(_record.unitPrice),
   );
-  late final _notes = TextEditingController(text: _record.notes);
+  final _notes = TextEditingController();
   late int? _serviceId = _record.medicalServiceId;
   late String? _serviceName = _record.medicalServiceName;
   late DateTime? _date = DateTime.tryParse(_record.serviceDate ?? '');
@@ -90,7 +90,6 @@ class _RecordEditFormState extends ConsumerState<RecordEditForm> {
     final date = _date;
     if (serviceId == null || date == null) return;
     final l10n = AppLocalizations.of(context);
-    final notes = _notes.text.trim();
     final saved = await ref
         .read(recordActionsProvider.notifier)
         .save(
@@ -105,8 +104,7 @@ class _RecordEditFormState extends ConsumerState<RecordEditForm> {
             unitPrice: AppFormat.parseDecimal(_unitPrice.text)!,
             serviceDate: ColombiaTime.formatDate(date),
             isActive: _active,
-            notes: blankToNull(notes),
-            sendNotes: notes != (_record.notes ?? ''),
+            notes: blankToNull(_notes.text),
           ),
         );
     if (!saved || !mounted) return;
@@ -185,12 +183,16 @@ class _RecordEditFormState extends ConsumerState<RecordEditForm> {
           lastDate: widget.today,
           onChanged: (value) => setState(() => _date = value),
         ),
-        LabeledTextField(
-          label: l10n.clinicalRecordNotes,
+        TextFormField(
           controller: _notes,
           maxLines: 3,
           maxLength: 500,
           textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.clinicalRecordNotes,
+            helperText: l10n.clinicalRecordNotesHelp,
+            helperMaxLines: 3,
+          ),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,

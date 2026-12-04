@@ -2249,5 +2249,6 @@
   "clinicalRecordActive": "Registro activo",
   "clinicalRecordProcedure": "Procedimiento",
   "clinicalRecordChangeService": "Cambiar procedimiento",
-  "clinicalRecordQuantityPositive": "La cantidad debe ser mayor a cero."
+  "clinicalRecordQuantityPositive": "La cantidad debe ser mayor a cero.",
+  "clinicalRecordNotesHelp": "Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas."
 }

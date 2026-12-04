@@ -15,7 +15,6 @@ class RecordChanges {
     required this.serviceDate,
     required this.isActive,
     this.notes,
-    this.sendNotes = false,
   });
 
   final int medicalServiceId;
@@ -29,10 +28,10 @@ class RecordChanges {
   /// `AAAA-MM-DD`, nunca futura.
   final String serviceDate;
   final bool isActive;
-  final String? notes;
 
-  /// Las notas solo viajan si se cambiaron: enviarlas vacías las borra.
-  final bool sendNotes;
+  /// Notas que reemplazan las guardadas. El servidor no las devuelve, así que
+  /// solo viajan si se escriben: enviarlas vacías las borraría.
+  final String? notes;
 
   Map<String, Object?> toJson() => {
     'medical_service_id': medicalServiceId,
@@ -44,6 +43,6 @@ class RecordChanges {
     'unit_price': unitPrice,
     'service_date': serviceDate,
     'is_active': isActive,
-    if (sendNotes) 'notes': notes,
+    'notes': ?notes,
   };
 }

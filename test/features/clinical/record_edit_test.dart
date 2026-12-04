@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sga_bojanini/core/clinical/procedure_record.dart';
-import 'package:sga_bojanini/core/network/api_response.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/fixtures.dart';
@@ -14,13 +12,6 @@ const _read = 'registros_procedimientos.ver';
 const _edit = 'registros_procedimientos.editar';
 
 void main() {
-  test('el registro trae sus notas', () {
-    final record = ProcedureRecord.fromJson(
-      fixture('clinical/record_response.json')['data'] as Json,
-    );
-    expect(record.notes, 'Control en 8 días');
-  });
-
   group('pantalla', () {
     late AppHarness harness;
 
@@ -78,7 +69,7 @@ void main() {
       expect(find.text('Editar registro'), findsNothing);
     });
 
-    testWidgets('guarda los cambios y no toca las notas', (tester) async {
+    testWidgets('guarda los cambios sin enviar las notas', (tester) async {
       await openForm(tester);
       await enterField(tester, 'Cantidad', '2,5');
       await tapAndSettle(tester, find.text('Guardar'));
@@ -97,12 +88,12 @@ void main() {
       expect(find.text('Registro actualizado.'), findsOneWidget);
     });
 
-    testWidgets('si se borran las notas, se envían vacías', (tester) async {
+    testWidgets('las notas escritas reemplazan las guardadas', (tester) async {
       await openForm(tester);
-      await enterField(tester, 'Notas (opcional)', '');
+      await enterField(tester, 'Notas (opcional)', 'Nueva nota');
       await tapAndSettle(tester, find.text('Guardar'));
 
-      expect(sent(), containsPair('notes', null));
+      expect(sent(), containsPair('notes', 'Nueva nota'));
     });
 
     testWidgets('cambia el procedimiento sin alterar el valor', (tester) async {

@@ -11,8 +11,6 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado
 
 Las tarifas se ven ahora en una pantalla propia. La carga de listas de precios desde Excel sigue siendo solo del web.
 
-**Requiere el backend actualizado** para ver las notas de un registro al editarlo.
-
 ## [1.9.0+20] - 2026-12-03
 ### Añadido
 - Compras: **flujos de aprobación** — ver, crear, editar, activar o desactivar y eliminar (rol de cada paso, pasos opcionales y monto mínimo).

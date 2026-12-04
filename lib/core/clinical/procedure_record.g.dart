@@ -29,7 +29,6 @@ _ProcedureRecord _$ProcedureRecordFromJson(Map<String, dynamic> json) =>
       serviceDate: json['service_date'] as String?,
       seller: json['seller'] as String?,
       referrer: json['referrer'] as String?,
-      notes: json['notes'] as String?,
       isActive: json['is_active'] as bool? ?? true,
     );
 
@@ -57,7 +56,6 @@ Map<String, dynamic> _$ProcedureRecordToJson(
   'service_date': instance.serviceDate,
   'seller': instance.seller,
   'referrer': instance.referrer,
-  'notes': instance.notes,
   'is_active': instance.isActive,
 };
 

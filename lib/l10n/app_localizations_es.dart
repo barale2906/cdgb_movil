@@ -5090,4 +5090,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get clinicalRecordQuantityPositive =>
       'La cantidad debe ser mayor a cero.';
+
+  @override
+  String get clinicalRecordNotesHelp =>
+      'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.';
 }

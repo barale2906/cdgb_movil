@@ -9405,6 +9405,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La cantidad debe ser mayor a cero.'**
   String get clinicalRecordQuantityPositive;
+
+  /// No description provided for @clinicalRecordNotesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.'**
+  String get clinicalRecordNotesHelp;
 }
 
 class _AppLocalizationsDelegate
