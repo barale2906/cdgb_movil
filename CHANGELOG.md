@@ -2,6 +2,15 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.8.0+19] - 2026-12-03
+### Añadido
+- Catálogo: **productos simples y kits** — crear, editar, activar o desactivar y eliminar, con incluir inactivos en la lista; **variantes** y **registros sanitarios**.
+- Catálogo: **presentaciones** (con jerarquía y contenido calculado), su asignación a cada producto con la de compras, y edición de la **receta de los kits**.
+- Catálogo: **proveedores** — crear, editar, activar o desactivar y eliminar; **productos que suministra** cada uno (precio, días de entrega, referencia, presentación y preferido), asignados uno a uno o por categoría.
+- Catálogo: **etiqueta de código de barras** en pantalla, para leerla o compartirla a imprimir, y listado de códigos.
+
+**Requiere el backend actualizado:** uno anterior permite eliminar presentaciones en uso (o responde con error), ignora quitarle la presentación superior, no indica cuál es la de compras y no deja vaciar la referencia o la presentación de un proveedor.
+
 ## [1.7.0+18] - 2026-12-03
 ### Añadido
 - Catálogo: **crear, editar y eliminar categorías, unidades de medida y clasificaciones** de producto, desde el botón de ajustes del catálogo, con búsqueda y según permisos. Las categorías y unidades se pueden activar y desactivar. **Requiere el backend actualizado:** uno anterior ignora la activación y, al eliminar una clasificación en uso, deja los productos sin ella.
