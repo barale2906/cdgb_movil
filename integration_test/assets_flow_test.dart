@@ -20,8 +20,9 @@ void main() {
       await app.tapTooltip('Nuevo activo');
       await app.enter('Nombre', name);
       await app.pick('Categoría', 'Equipo biomédico');
-      await app.pick('Sede', 'Sede Principal');
-      await app.pick('Lugar', 'Bodega');
+      // Las sedes y sitios dependen de los datos locales: sirve cualquiera.
+      await app.pickFirst('Sede');
+      await app.pickFirst('Lugar');
       await app.enter('Marca', 'MarcaPrueba');
       await app.tapButton('Guardar');
       await app.waitForText('Activo registrado.');

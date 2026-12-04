@@ -10,6 +10,13 @@ import 'package:sga_bojanini/core/widgets/form_fields.dart';
 const _email = String.fromEnvironment('TEST_EMAIL');
 const _password = String.fromEnvironment('TEST_PASSWORD');
 
+/// Almacén del backend local donde se hacen los movimientos: debe tener
+/// ubicaciones. Se cambia con `--dart-define=TEST_WAREHOUSE=…`.
+const _warehouse = String.fromEnvironment(
+  'TEST_WAREHOUSE',
+  defaultValue: 'Principal2Piso',
+);
+
 /// Conduce la app real contra el backend del destino elegido (`env/*.json`).
 class AppDriver {
   AppDriver(this.tester);
@@ -194,6 +201,19 @@ class AppDriver {
       find.textContaining('Hola,'),
       reason: 'la pantalla de inicio',
     );
+  }
+
+  /// Elige el almacén de pruebas como almacén activo (barra superior). La
+  /// lista es perezosa: hay que desplazarse hasta él.
+  Future<void> selectWarehouse() async {
+    await tapText('Seleccionar almacén');
+    await waitForText('Almacén activo');
+    await tester.scrollUntilVisible(
+      find.text(_warehouse),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText(_warehouse);
   }
 
   Future<void> openTab(String label) async {
