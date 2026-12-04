@@ -4360,4 +4360,142 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationMaxWeight => 'Peso máximo (kg)';
+
+  @override
+  String get validationInteger => 'Ingrese un número entero.';
+
+  @override
+  String get catalogShowInactive => 'Incluir inactivos';
+
+  @override
+  String get productNew => 'Nuevo producto';
+
+  @override
+  String get productEditTitle => 'Editar producto';
+
+  @override
+  String get productCreate => 'Crear producto';
+
+  @override
+  String get productCreated => 'Producto creado.';
+
+  @override
+  String get productUpdated => 'Producto actualizado.';
+
+  @override
+  String get productDelete => 'Eliminar producto';
+
+  @override
+  String productDeleteConfirm(String name) {
+    return '¿Eliminar el producto «$name»?';
+  }
+
+  @override
+  String get productDeleted => 'Producto eliminado.';
+
+  @override
+  String get productNoClassification => 'Sin clasificación';
+
+  @override
+  String get productRequiresColdChain => 'Requiere cadena de frío';
+
+  @override
+  String get productVolume => 'Volumen por unidad (cm³)';
+
+  @override
+  String get productWeight => 'Peso por unidad (kg)';
+
+  @override
+  String get productActive => 'Producto activo';
+
+  @override
+  String get productActiveHelp =>
+      'Un producto inactivo no aparece en las búsquedas para operar.';
+
+  @override
+  String get kitNeedsComponents => 'Agregue al menos un componente.';
+
+  @override
+  String get kitAddComponent => 'Agregar componente';
+
+  @override
+  String get kitChooseComponent => 'Elegir componente';
+
+  @override
+  String kitRemoveComponent(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String get kitQuantityPerKit => 'Cantidad por kit';
+
+  @override
+  String get variantNew => 'Agregar variante';
+
+  @override
+  String get variantEditTitle => 'Editar variante';
+
+  @override
+  String get variantCreate => 'Crear variante';
+
+  @override
+  String get variantCreated => 'Variante creada.';
+
+  @override
+  String get variantUpdated => 'Variante actualizada.';
+
+  @override
+  String get variantDelete => 'Eliminar variante';
+
+  @override
+  String variantDeleteConfirm(String name) {
+    return '¿Eliminar la variante «$name»?';
+  }
+
+  @override
+  String get variantDeleted => 'Variante eliminada.';
+
+  @override
+  String get variantUnbranded => 'Sin marca';
+
+  @override
+  String get variantSerie => 'Serie o referencia';
+
+  @override
+  String get variantUsefulLife => 'Vida útil';
+
+  @override
+  String get variantActive => 'Variante activa';
+
+  @override
+  String get registrationNew => 'Agregar registro sanitario';
+
+  @override
+  String get registrationEditTitle => 'Editar registro sanitario';
+
+  @override
+  String get registrationCreate => 'Guardar registro';
+
+  @override
+  String get registrationNumber => 'Número de registro';
+
+  @override
+  String get registrationExpiry => 'Fecha de vencimiento';
+
+  @override
+  String get registrationActive => 'Registro activo';
+
+  @override
+  String get registrationSaved => 'Registro sanitario guardado.';
+
+  @override
+  String get registrationDelete => 'Eliminar registro';
+
+  @override
+  String registrationDeleteConfirm(String number) {
+    return '¿Eliminar el registro sanitario «$number»?';
+  }
+
+  @override
+  String get registrationDeleted => 'Registro sanitario eliminado.';
 }

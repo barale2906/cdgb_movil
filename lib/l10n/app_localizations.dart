@@ -8079,6 +8079,264 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Peso máximo (kg)'**
   String get locationMaxWeight;
+
+  /// No description provided for @validationInteger.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un número entero.'**
+  String get validationInteger;
+
+  /// No description provided for @catalogShowInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Incluir inactivos'**
+  String get catalogShowInactive;
+
+  /// No description provided for @productNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo producto'**
+  String get productNew;
+
+  /// No description provided for @productEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar producto'**
+  String get productEditTitle;
+
+  /// No description provided for @productCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear producto'**
+  String get productCreate;
+
+  /// No description provided for @productCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto creado.'**
+  String get productCreated;
+
+  /// No description provided for @productUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto actualizado.'**
+  String get productUpdated;
+
+  /// No description provided for @productDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar producto'**
+  String get productDelete;
+
+  /// No description provided for @productDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el producto «{name}»?'**
+  String productDeleteConfirm(String name);
+
+  /// No description provided for @productDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto eliminado.'**
+  String get productDeleted;
+
+  /// No description provided for @productNoClassification.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin clasificación'**
+  String get productNoClassification;
+
+  /// No description provided for @productRequiresColdChain.
+  ///
+  /// In es, this message translates to:
+  /// **'Requiere cadena de frío'**
+  String get productRequiresColdChain;
+
+  /// No description provided for @productVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen por unidad (cm³)'**
+  String get productVolume;
+
+  /// No description provided for @productWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso por unidad (kg)'**
+  String get productWeight;
+
+  /// No description provided for @productActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto activo'**
+  String get productActive;
+
+  /// No description provided for @productActiveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Un producto inactivo no aparece en las búsquedas para operar.'**
+  String get productActiveHelp;
+
+  /// No description provided for @kitNeedsComponents.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregue al menos un componente.'**
+  String get kitNeedsComponents;
+
+  /// No description provided for @kitAddComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar componente'**
+  String get kitAddComponent;
+
+  /// No description provided for @kitChooseComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir componente'**
+  String get kitChooseComponent;
+
+  /// No description provided for @kitRemoveComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {name}'**
+  String kitRemoveComponent(String name);
+
+  /// No description provided for @kitQuantityPerKit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad por kit'**
+  String get kitQuantityPerKit;
+
+  /// No description provided for @variantNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar variante'**
+  String get variantNew;
+
+  /// No description provided for @variantEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar variante'**
+  String get variantEditTitle;
+
+  /// No description provided for @variantCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear variante'**
+  String get variantCreate;
+
+  /// No description provided for @variantCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante creada.'**
+  String get variantCreated;
+
+  /// No description provided for @variantUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante actualizada.'**
+  String get variantUpdated;
+
+  /// No description provided for @variantDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar variante'**
+  String get variantDelete;
+
+  /// No description provided for @variantDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la variante «{name}»?'**
+  String variantDeleteConfirm(String name);
+
+  /// No description provided for @variantDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante eliminada.'**
+  String get variantDeleted;
+
+  /// No description provided for @variantUnbranded.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin marca'**
+  String get variantUnbranded;
+
+  /// No description provided for @variantSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie o referencia'**
+  String get variantSerie;
+
+  /// No description provided for @variantUsefulLife.
+  ///
+  /// In es, this message translates to:
+  /// **'Vida útil'**
+  String get variantUsefulLife;
+
+  /// No description provided for @variantActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante activa'**
+  String get variantActive;
+
+  /// No description provided for @registrationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar registro sanitario'**
+  String get registrationNew;
+
+  /// No description provided for @registrationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar registro sanitario'**
+  String get registrationEditTitle;
+
+  /// No description provided for @registrationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar registro'**
+  String get registrationCreate;
+
+  /// No description provided for @registrationNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de registro'**
+  String get registrationNumber;
+
+  /// No description provided for @registrationExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de vencimiento'**
+  String get registrationExpiry;
+
+  /// No description provided for @registrationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro activo'**
+  String get registrationActive;
+
+  /// No description provided for @registrationSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro sanitario guardado.'**
+  String get registrationSaved;
+
+  /// No description provided for @registrationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar registro'**
+  String get registrationDelete;
+
+  /// No description provided for @registrationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el registro sanitario «{number}»?'**
+  String registrationDeleteConfirm(String number);
+
+  /// No description provided for @registrationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro sanitario eliminado.'**
+  String get registrationDeleted;
 }
 
 class _AppLocalizationsDelegate

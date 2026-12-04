@@ -28,7 +28,7 @@
         "brand_sku": "MX-10",
         "commercial_presentation": "Caja x 100",
         "serie_reference": null,
-        "useful_life": 24,
+        "useful_life": "5 años",
         "risk_level": "I",
         "is_active": true,
         "sanitary_registrations": [

@@ -28,6 +28,22 @@ TextValidator optionalNumber(
   return floor != null && number < floor ? l10n.validationMaxBelowMin : null;
 };
 
+/// Número entero opcional, con mínimo y, si se da [atLeast], no menor que
+/// ese otro valor.
+TextValidator optionalInteger(
+  AppLocalizations l10n, {
+  int? min,
+  String Function()? atLeast,
+}) => (value) {
+  final text = (value ?? '').trim();
+  if (text.isEmpty) return null;
+  final number = int.tryParse(text);
+  if (number == null) return l10n.validationInteger;
+  if (min != null && number < min) return l10n.validationMin('$min');
+  final floor = int.tryParse(atLeast?.call().trim() ?? '');
+  return floor != null && number < floor ? l10n.validationMaxBelowMin : null;
+};
+
 /// Texto sin espacios sobrantes, o `null` si quedó vacío.
 String? blankToNull(String text) {
   final trimmed = text.trim();

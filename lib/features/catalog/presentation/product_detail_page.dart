@@ -10,7 +10,9 @@ import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_extra_sections.dart';
+import 'package:sga_bojanini/features/catalog/presentation/product_menu.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_widgets.dart';
+import 'package:sga_bojanini/features/catalog/presentation/variant_section.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Detalle de un producto: datos, niveles de stock, variantes con registro
@@ -28,6 +30,9 @@ class ProductDetailPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(product.value?.name ?? l10n.productDetailTitle),
+        actions: [
+          if (product.value case final data?) ProductMenu(product: data),
+        ],
       ),
       body: SafeArea(
         child: Column(
@@ -81,6 +86,14 @@ class _Content extends StatelessWidget {
         ProductChips(product: product),
         if (product.requiresColdChain || product.productType == ProductType.kit)
           const SizedBox(height: AppSpacing.md),
+        if (!product.isActive)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: StatusChip(
+              label: l10n.statusInactive,
+              kind: StatusKind.error,
+            ),
+          ),
         InfoRow(label: l10n.productBarcode, value: product.barcode, mono: true),
         InfoRow(label: l10n.fieldDescription, value: product.description),
         InfoRow(label: l10n.productCategory, value: product.category?.name),
@@ -135,13 +148,7 @@ class _Content extends StatelessWidget {
             ),
         ],
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.productVariants, style: textTheme.titleSmall),
-        const SizedBox(height: AppSpacing.sm),
-        if (product.variants.isEmpty)
-          Text(l10n.productNoVariants, style: textTheme.bodyMedium)
-        else
-          for (final variant in product.variants)
-            _VariantCard(variant: variant),
+        VariantSection(product: product),
       ],
     );
   }
@@ -151,69 +158,6 @@ String? _unitLabel(UnitRef? unit) {
   if (unit == null) return null;
   final abbreviation = unit.abbreviation;
   return abbreviation == null ? unit.name : '${unit.name} ($abbreviation)';
-}
-
-class _VariantCard extends StatelessWidget {
-  const _VariantCard({required this.variant});
-
-  final ProductVariant variant;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InfoRow(label: l10n.variantBrand, value: variant.labBrand),
-              InfoRow(
-                label: l10n.variantSku,
-                value: variant.brandSku,
-                mono: true,
-              ),
-              InfoRow(
-                label: l10n.variantPresentation,
-                value: variant.commercialPresentation,
-              ),
-              InfoRow(label: l10n.variantRisk, value: variant.riskLevel),
-              VariantSuppliers(variantId: variant.id),
-              for (final registration in variant.sanitaryRegistrations)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: Wrap(
-                    spacing: AppSpacing.sm,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        '${l10n.variantSanitaryRegistration}: '
-                        '${registration.registrationNumber}',
-                      ),
-                      if (registration.isExpired)
-                        StatusChip(
-                          label: l10n.sanitaryExpired,
-                          kind: StatusKind.error,
-                          icon: Icons.error_outline,
-                        )
-                      else if (registration.expiryDate != null)
-                        StatusChip(
-                          label: l10n.sanitaryExpiresOn(
-                            AppFormat.date(registration.expiryDate!),
-                          ),
-                          kind: StatusKind.success,
-                        ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Cuántos kits se pueden armar hoy con el stock de componentes del almacén

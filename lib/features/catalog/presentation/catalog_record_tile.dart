@@ -1,18 +1,15 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
+import 'package:sga_bojanini/core/widgets/action_menu.dart';
 import 'package:sga_bojanini/core/widgets/confirm_write.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/catalog/application/catalog_settings_actions.dart';
 import 'package:sga_bojanini/features/catalog/data/catalog_drafts.dart';
 import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
-
-enum _RecordOption { edit, delete }
 
 /// Una categoría, unidad o clasificación, con sus acciones según permisos.
 class CatalogRecordTile extends ConsumerWidget {
@@ -42,12 +39,6 @@ class CatalogRecordTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final permissions = ref.watch(permissionServiceProvider);
     final busy = ref.watch(catalogSettingsActionsProvider).isSubmitting;
-    final options = {
-      if (permissions.canAll(catalogEditPermissions))
-        _RecordOption.edit: l10n.recordEdit,
-      if (permissions.can(catalogDeletePermission))
-        _RecordOption.delete: l10n.recordDelete,
-    };
     final details = subtitle;
     return Card(
       child: ListTile(
@@ -66,22 +57,19 @@ class CatalogRecordTile extends ConsumerWidget {
                     ),
                 ],
               ),
-        trailing: options.isEmpty
-            ? null
-            : PopupMenuButton<_RecordOption>(
-                tooltip: l10n.recordOptions(title),
-                enabled: !busy,
-                onSelected: (option) => unawaited(switch (option) {
-                  _RecordOption.edit => context.push(
-                    CatalogSettingsPaths.edit(kind, id),
-                  ),
-                  _RecordOption.delete => _delete(context, ref),
-                }),
-                itemBuilder: (_) => [
-                  for (final entry in options.entries)
-                    PopupMenuItem(value: entry.key, child: Text(entry.value)),
-                ],
+        trailing: ActionMenu(
+          tooltip: l10n.recordOptions(title),
+          enabled: !busy,
+          actions: [
+            if (permissions.canAll(catalogEditPermissions))
+              (
+                label: l10n.recordEdit,
+                run: () => context.push(CatalogSettingsPaths.edit(kind, id)),
               ),
+            if (permissions.can(catalogDeletePermission))
+              (label: l10n.recordDelete, run: () => _delete(context, ref)),
+          ],
+        ),
       ),
     );
   }

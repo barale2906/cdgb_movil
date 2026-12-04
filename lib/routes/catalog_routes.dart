@@ -7,6 +7,7 @@ import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_path
 import 'package:sga_bojanini/features/catalog/presentation/category_form_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/classification_form_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/unit_form_page.dart';
+import 'package:sga_bojanini/routes/product_routes.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 
 /// Listas de referencia del catálogo: categorías, unidades y clasificaciones.
@@ -18,6 +19,7 @@ List<GoRoute> catalogRoutes(Ref ref) {
   };
 
   return [
+    ...productRoutes(ref),
     GoRoute(
       path: CatalogSettingsPaths.settings,
       redirect: requires(ref, catalogViewPermission),
