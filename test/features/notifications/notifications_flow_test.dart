@@ -15,6 +15,7 @@ void main() {
     WidgetTester tester, {
     List<String> permissions = _permissions,
     int unread = 3,
+    String list = 'notifications/list_response.json',
   }) async {
     harness
       ..stubSignedInUser(
@@ -24,11 +25,7 @@ void main() {
       ..stubInventoryReads()
       ..stubDashboard(unread: unread)
       ..storeSession();
-    harness.adapter.on(
-      'GET',
-      '/notifications',
-      body: fixture('notifications/list_response.json'),
-    );
+    harness.adapter.on('GET', '/notifications', body: fixture(list));
     await harness.pump(tester);
   }
 
@@ -174,6 +171,33 @@ void main() {
         .map((r) => r.queryParameters['unread_only'])
         .toList();
     expect(filters, contains(true));
+  });
+
+  testWidgets('"Ver detalle" lista los lotes agrupados y la marca leída', (
+    tester,
+  ) async {
+    await open(tester, list: 'notifications/consolidated_response.json');
+    harness.adapter.on('PUT', '/notifications/c-1/read', body: envelope(null));
+    await openCenter(tester);
+
+    await tester.tap(find.text('Ver detalle').first);
+    await AppHarness.settle(tester);
+
+    expect(find.textContaining('lote L-001'), findsOneWidget);
+    expect(find.textContaining('lote L-002'), findsOneWidget);
+    expect(
+      harness.adapter.callsTo('PUT', '/notifications/c-1/read'),
+      hasLength(1),
+    );
+  });
+
+  testWidgets('sin elementos agrupados no se ofrece "Ver detalle"', (
+    tester,
+  ) async {
+    await open(tester);
+    await openCenter(tester);
+
+    expect(find.text('Ver detalle'), findsNothing);
   });
 
   testWidgets('lista vacía: mensaje', (tester) async {

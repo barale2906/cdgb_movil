@@ -557,6 +557,76 @@
   "severityInfo": "Información",
   "severitySuccess": "Listo",
   "notificationUnread": "Sin leer",
+  "notificationViewDetail": "Ver detalle",
+  "notificationDetailMore": "… y {count} más. La lista completa llega en el correo.",
+  "@notificationDetailMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationDetailFullList": "La lista completa llega en el correo.",
+  "notificationExpiringLine": "{product} — lote {lot}, vence el {date} ({days, plural, =0{hoy} =1{en 1 día} other{en {days} días}}). Quedan {quantity} unidades en {warehouses}.",
+  "@notificationExpiringLine": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "lot": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "warehouses": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLowStockLine": "{product}: stock {stock}, reorden {reorder} — {warehouse}.",
+  "@notificationLowStockLine": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "int"
+      },
+      "reorder": {
+        "type": "int"
+      },
+      "warehouse": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationTrendLine": "Sensor {sensor}: tendencia {direction} (confianza: {confidence}).",
+  "@notificationTrendLine": {
+    "placeholders": {
+      "sensor": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationSectionOverdue": "Vencidos",
+  "notificationSectionUpcoming": "Próximos",
+  "notificationSectionWarranties": "Garantías",
+  "notificationSectionCertificates": "Certificados de calibración",
+  "notificationSectionExpired": "Vencidos",
+  "notificationSectionExpiring": "Por vencer",
   "dashInventory": "Inventario",
   "dashProducts": "Productos",
   "dashUnits": "Unidades en stock",
