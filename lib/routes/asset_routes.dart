@@ -3,8 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/navigation/app_section.dart';
 import 'package:sga_bojanini/core/widgets/pdf_preview_page.dart';
+import 'package:sga_bojanini/features/assets/application/asset_catalog_admin.dart';
 import 'package:sga_bojanini/features/assets/application/assets_providers.dart';
 import 'package:sga_bojanini/features/assets/application/transfers_providers.dart';
+import 'package:sga_bojanini/features/assets/data/assets_repository.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_detail_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_form_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/document_upload_page.dart';
@@ -38,7 +41,19 @@ List<GoRoute> assetRoutes(Ref ref) => [
       ),
     ],
   ),
-  // Antes de `/assets/:id`: "new" no es un identificador.
+  // Antes de `/assets/:id`: "labels" y "new" no son identificadores.
+  GoRoute(
+    path: AssetCatalogPaths.labels,
+    redirect: requires(ref, 'activos.ver'),
+    builder: (_, state) => PdfPreviewPage(
+      provider: assetLabelsProvider(
+        state.extra is AssetQuery
+            ? state.extra! as AssetQuery
+            : const AssetQuery(),
+      ),
+      fileName: 'etiquetas-activos.pdf',
+    ),
+  ),
   GoRoute(
     path: AssetFormPage.newPath,
     redirect: requires(ref, 'activos.crear'),
@@ -94,6 +109,13 @@ List<GoRoute> assetRoutes(Ref ref) => [
                 file: state.extra! as PickedFile,
               )
             : const SectionPlaceholderPage(section: AppSection.assets),
+      ),
+      GoRoute(
+        path: 'label',
+        builder: (_, state) => PdfPreviewPage(
+          provider: assetLabelProvider(routeId(state)),
+          fileName: 'etiqueta-activo-${routeId(state)}.pdf',
+        ),
       ),
       GoRoute(
         path: 'life-sheet',

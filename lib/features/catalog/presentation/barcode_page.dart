@@ -5,10 +5,10 @@ import 'package:sga_bojanini/core/catalog/product_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
+import 'package:sga_bojanini/core/widgets/share_download_button.dart';
 import 'package:sga_bojanini/features/catalog/application/barcode_providers.dart';
 import 'package:sga_bojanini/features/catalog/data/barcode_image.dart';
 import 'package:sga_bojanini/features/catalog/data/barcode_repository.dart';
-import 'package:sga_bojanini/features/catalog/presentation/barcode_share_button.dart';
 import 'package:sga_bojanini/features/catalog/presentation/barcode_view.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -55,7 +55,7 @@ class _Label extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         Text(l10n.barcodeHelp),
         const SizedBox(height: AppSpacing.md),
-        BarcodeShareButton(
+        ShareDownloadButton(
           fetch: () => ref.read(barcodeRepositoryProvider).label(product.id),
           fileName: 'etiqueta-${product.id}.html',
           builder: (onPressed) => BojaniButton(

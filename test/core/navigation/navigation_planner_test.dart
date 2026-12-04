@@ -81,7 +81,6 @@ void main() {
     final plan = _plan(
       [
         'integrations.index',
-        'asset-catalogs.index',
         'price-lists.index',
       ],
       ['integraciones.ver', 'activos.ver'],
@@ -97,6 +96,12 @@ void main() {
 
     expect(plan.more, [AppSection.admin]);
     expect(onlyRoles.all, isNot(contains(AppSection.admin)));
+  });
+
+  test('los catálogos de activos abren la sección de activos', () {
+    final plan = _plan(['asset-catalogs.index'], ['activos.ver']);
+
+    expect(plan.all, contains(AppSection.assets));
   });
 
   test('una clave desconocida se ignora y se reporta', () {

@@ -9052,11 +9052,11 @@ abstract class AppLocalizations {
   /// **'Centro de costo eliminado.'**
   String get costCenterDeleted;
 
-  /// No description provided for @costCenterDeleteConfirm.
+  /// No description provided for @recordDeleteConfirm.
   ///
   /// In es, this message translates to:
   /// **'Se eliminará «{name}». Si está en uso, el servidor no lo permitirá.'**
-  String costCenterDeleteConfirm(String name);
+  String recordDeleteConfirm(String name);
 
   /// No description provided for @serviceNew.
   ///
@@ -9729,6 +9729,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{action, select, ver{Ver} crear{Crear} editar{Editar} eliminar{Eliminar} asignar{Asignar} importar{Importar} barcode{Códigos de barras} entrada{Entradas} salida{Salidas} transferir{Transferir} ajuste{Ajustes} devolucion{Devoluciones} baja{Bajas} confirmar{Confirmar} cancelar{Cancelar} enviar_correo{Enviar por correo} aprobar{Aprobar} enviar{Enviar} recibir{Recibir} consolidar{Consolidar} pagos{Pagos} factura{Facturas} exportar{Exportar} configurar{Configurar} dar_baja{Dar de baja} comentar{Comentar} solicitar{Solicitar} programar{Programar} ejecutar{Ejecutar} cargar{Cargar} other{{action}}}'**
   String permissionAction(String action);
+
+  /// No description provided for @assetsTabCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías'**
+  String get assetsTabCategories;
+
+  /// No description provided for @assetsTabSites.
+  ///
+  /// In es, this message translates to:
+  /// **'Sedes'**
+  String get assetsTabSites;
+
+  /// No description provided for @assetCategoriesSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar categoría'**
+  String get assetCategoriesSearchHint;
+
+  /// No description provided for @assetCategoriesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay categorías de activos.'**
+  String get assetCategoriesEmpty;
+
+  /// No description provided for @assetCategoryNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva categoría'**
+  String get assetCategoryNew;
+
+  /// No description provided for @assetCategoryEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar categoría'**
+  String get assetCategoryEdit;
+
+  /// No description provided for @assetCategoryCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear categoría'**
+  String get assetCategoryCreate;
+
+  /// No description provided for @assetCategoryCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría creada.'**
+  String get assetCategoryCreated;
+
+  /// No description provided for @assetCategoryUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría actualizada.'**
+  String get assetCategoryUpdated;
+
+  /// No description provided for @assetCategoryDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar categoría'**
+  String get assetCategoryDelete;
+
+  /// No description provided for @assetCategoryDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría eliminada.'**
+  String get assetCategoryDeleted;
+
+  /// No description provided for @assetCategoryActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría activa'**
+  String get assetCategoryActive;
+
+  /// No description provided for @assetSitesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay sedes registradas.'**
+  String get assetSitesEmpty;
+
+  /// No description provided for @assetSiteNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva sede'**
+  String get assetSiteNew;
+
+  /// No description provided for @assetSiteEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar sede'**
+  String get assetSiteEdit;
+
+  /// No description provided for @assetSiteCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sede'**
+  String get assetSiteCreate;
+
+  /// No description provided for @assetSiteCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede creada.'**
+  String get assetSiteCreated;
+
+  /// No description provided for @assetSiteUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede actualizada.'**
+  String get assetSiteUpdated;
+
+  /// No description provided for @assetSiteDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar sede'**
+  String get assetSiteDelete;
+
+  /// No description provided for @assetSiteDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede eliminada.'**
+  String get assetSiteDeleted;
+
+  /// No description provided for @assetSiteActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede activa'**
+  String get assetSiteActive;
+
+  /// No description provided for @assetSiteAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get assetSiteAddress;
+
+  /// No description provided for @assetSiteNoPlaces.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta sede aún no tiene sitios.'**
+  String get assetSiteNoPlaces;
+
+  /// No description provided for @assetSitePlaces.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin sitios} =1{1 sitio} other{{count} sitios}}'**
+  String assetSitePlaces(int count);
+
+  /// No description provided for @assetPlaceAssets.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin activos} =1{1 activo} other{{count} activos}}'**
+  String assetPlaceAssets(int count);
+
+  /// No description provided for @assetPlaceAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar sitio'**
+  String get assetPlaceAdd;
+
+  /// No description provided for @assetPlaceEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar sitio'**
+  String get assetPlaceEdit;
+
+  /// No description provided for @assetPlaceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sitio'**
+  String get assetPlaceCreate;
+
+  /// No description provided for @assetPlaceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio creado.'**
+  String get assetPlaceCreated;
+
+  /// No description provided for @assetPlaceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio actualizado.'**
+  String get assetPlaceUpdated;
+
+  /// No description provided for @assetPlaceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar sitio'**
+  String get assetPlaceDelete;
+
+  /// No description provided for @assetPlaceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio eliminado.'**
+  String get assetPlaceDeleted;
+
+  /// No description provided for @assetPlaceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio activo'**
+  String get assetPlaceActive;
+
+  /// No description provided for @assetPlaceSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede'**
+  String get assetPlaceSite;
+
+  /// No description provided for @assetPrintExport.
+  ///
+  /// In es, this message translates to:
+  /// **'Imprimir y exportar'**
+  String get assetPrintExport;
+
+  /// No description provided for @assetListLabels.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiquetas de esta lista (PDF)'**
+  String get assetListLabels;
+
+  /// No description provided for @assetExportInventory.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar inventario (Excel)'**
+  String get assetExportInventory;
+
+  /// No description provided for @assetLabelAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta QR (PDF)'**
+  String get assetLabelAction;
+
+  /// No description provided for @maintenanceExport.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar cronograma (Excel)'**
+  String get maintenanceExport;
 }
 
 class _AppLocalizationsDelegate

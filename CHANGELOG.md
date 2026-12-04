@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.12.0+23] - 2026-12-03
+### Añadido
+- Activos: **categorías, sedes y sitios** (crear, editar, desactivar y eliminar), **etiquetas QR en PDF** (de un activo o de la lista filtrada) y exportación a **Excel** del inventario y del cronograma de mantenimiento.
+
+**Requiere el backend actualizado:** uno anterior responde con error al volver a crear una categoría, sede o sitio que se había eliminado.
+
 ## [1.11.0+22] - 2026-12-03
 ### Añadido
 - Nueva sección **Administración**: **usuarios** (crear, editar, activar o desactivar, eliminar, filtrar), asignación de **almacenes** y de **equipos de monitoreo** a cada usuario, **roles y permisos**, y consulta de los **aprobadores de descuentos**.

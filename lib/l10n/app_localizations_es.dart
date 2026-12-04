@@ -4910,7 +4910,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get costCenterDeleted => 'Centro de costo eliminado.';
 
   @override
-  String costCenterDeleteConfirm(String name) {
+  String recordDeleteConfirm(String name) {
     return 'Se eliminará «$name». Si está en uso, el servidor no lo permitirá.';
   }
 
@@ -5355,4 +5355,139 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get assetsTabCategories => 'Categorías';
+
+  @override
+  String get assetsTabSites => 'Sedes';
+
+  @override
+  String get assetCategoriesSearchHint => 'Buscar categoría';
+
+  @override
+  String get assetCategoriesEmpty => 'No hay categorías de activos.';
+
+  @override
+  String get assetCategoryNew => 'Nueva categoría';
+
+  @override
+  String get assetCategoryEdit => 'Editar categoría';
+
+  @override
+  String get assetCategoryCreate => 'Crear categoría';
+
+  @override
+  String get assetCategoryCreated => 'Categoría creada.';
+
+  @override
+  String get assetCategoryUpdated => 'Categoría actualizada.';
+
+  @override
+  String get assetCategoryDelete => 'Eliminar categoría';
+
+  @override
+  String get assetCategoryDeleted => 'Categoría eliminada.';
+
+  @override
+  String get assetCategoryActive => 'Categoría activa';
+
+  @override
+  String get assetSitesEmpty => 'No hay sedes registradas.';
+
+  @override
+  String get assetSiteNew => 'Nueva sede';
+
+  @override
+  String get assetSiteEdit => 'Editar sede';
+
+  @override
+  String get assetSiteCreate => 'Crear sede';
+
+  @override
+  String get assetSiteCreated => 'Sede creada.';
+
+  @override
+  String get assetSiteUpdated => 'Sede actualizada.';
+
+  @override
+  String get assetSiteDelete => 'Eliminar sede';
+
+  @override
+  String get assetSiteDeleted => 'Sede eliminada.';
+
+  @override
+  String get assetSiteActive => 'Sede activa';
+
+  @override
+  String get assetSiteAddress => 'Dirección';
+
+  @override
+  String get assetSiteNoPlaces => 'Esta sede aún no tiene sitios.';
+
+  @override
+  String assetSitePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sitios',
+      one: '1 sitio',
+      zero: 'Sin sitios',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String assetPlaceAssets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activos',
+      one: '1 activo',
+      zero: 'Sin activos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assetPlaceAdd => 'Agregar sitio';
+
+  @override
+  String get assetPlaceEdit => 'Editar sitio';
+
+  @override
+  String get assetPlaceCreate => 'Crear sitio';
+
+  @override
+  String get assetPlaceCreated => 'Sitio creado.';
+
+  @override
+  String get assetPlaceUpdated => 'Sitio actualizado.';
+
+  @override
+  String get assetPlaceDelete => 'Eliminar sitio';
+
+  @override
+  String get assetPlaceDeleted => 'Sitio eliminado.';
+
+  @override
+  String get assetPlaceActive => 'Sitio activo';
+
+  @override
+  String get assetPlaceSite => 'Sede';
+
+  @override
+  String get assetPrintExport => 'Imprimir y exportar';
+
+  @override
+  String get assetListLabels => 'Etiquetas de esta lista (PDF)';
+
+  @override
+  String get assetExportInventory => 'Exportar inventario (Excel)';
+
+  @override
+  String get assetLabelAction => 'Etiqueta QR (PDF)';
+
+  @override
+  String get maintenanceExport => 'Exportar cronograma (Excel)';
 }

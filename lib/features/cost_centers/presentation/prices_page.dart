@@ -157,7 +157,7 @@ class _PriceCard extends ConsumerWidget {
                   context,
                   ref,
                   title: l10n.priceDelete,
-                  message: l10n.costCenterDeleteConfirm(amount),
+                  message: l10n.recordDeleteConfirm(amount),
                   done: l10n.priceDeleted,
                   delete: (repository) =>
                       repository.deletePrice(procedureId, price.id),

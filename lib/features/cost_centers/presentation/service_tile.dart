@@ -112,7 +112,7 @@ class _ServiceMenu extends ConsumerWidget {
               context,
               ref,
               title: isProcedure ? l10n.procedureDelete : l10n.serviceDelete,
-              message: l10n.costCenterDeleteConfirm(service.name),
+              message: l10n.recordDeleteConfirm(service.name),
               done: isProcedure ? l10n.procedureDeleted : l10n.serviceDeleted,
               delete: (repository) => repository.deleteService(service.id),
             ),

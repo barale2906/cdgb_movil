@@ -26,7 +26,11 @@ enum AppSection {
     path: '/assets',
     icon: Icons.devices_other_outlined,
     permission: 'activos.ver',
-    menuRoutes: {'assets.index', 'asset-transfers.index'},
+    menuRoutes: {
+      'assets.index',
+      'asset-transfers.index',
+      'asset-catalogs.index',
+    },
   ),
   maintenance(
     path: '/maintenance',

@@ -10,9 +10,9 @@ import 'package:sga_bojanini/core/widgets/api_error_message.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Descarga una página para imprimir y la comparte; se bloquea mientras tanto.
-class BarcodeShareButton extends ConsumerStatefulWidget {
-  const BarcodeShareButton({
+/// Descarga un archivo y lo comparte; se bloquea mientras tanto.
+class ShareDownloadButton extends ConsumerStatefulWidget {
+  const ShareDownloadButton({
     required this.fetch,
     required this.fileName,
     required this.builder,
@@ -26,10 +26,11 @@ class BarcodeShareButton extends ConsumerStatefulWidget {
   final Widget Function(VoidCallback? onPressed) builder;
 
   @override
-  ConsumerState<BarcodeShareButton> createState() => _BarcodeShareButtonState();
+  ConsumerState<ShareDownloadButton> createState() =>
+      _ShareDownloadButtonState();
 }
 
-class _BarcodeShareButtonState extends ConsumerState<BarcodeShareButton> {
+class _ShareDownloadButtonState extends ConsumerState<ShareDownloadButton> {
   bool _busy = false;
 
   Future<void> _share() async {

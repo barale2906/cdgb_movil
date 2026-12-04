@@ -63,7 +63,7 @@ class CentersTab extends ConsumerWidget {
                       context,
                       ref,
                       title: l10n.costCenterDelete,
-                      message: l10n.costCenterDeleteConfirm(center.name),
+                      message: l10n.recordDeleteConfirm(center.name),
                       done: l10n.costCenterDeleted,
                       delete: (repository) =>
                           repository.deleteCenter(center.id),

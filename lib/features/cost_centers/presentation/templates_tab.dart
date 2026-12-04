@@ -120,7 +120,7 @@ class _TemplateCard extends ConsumerWidget {
                   context,
                   ref,
                   title: l10n.templateDelete,
-                  message: l10n.costCenterDeleteConfirm(title),
+                  message: l10n.recordDeleteConfirm(title),
                   done: l10n.templateDeleted,
                   delete: (repository) =>
                       repository.deleteTemplate(template.id),

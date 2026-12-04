@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/choice_filter_bar.dart';
 import 'package:sga_bojanini/core/widgets/paged_list_view.dart';
 import 'package:sga_bojanini/core/widgets/search_field.dart';
+import 'package:sga_bojanini/core/widgets/share_download_button.dart';
 import 'package:sga_bojanini/features/assets/application/maintenance_providers.dart';
+import 'package:sga_bojanini/features/assets/data/asset_export_repository.dart';
 import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
 import 'package:sga_bojanini/features/assets/data/maintenance_repository.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -47,9 +51,19 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage> {
       children: [
         Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
-          child: SearchField(
-            hint: l10n.assetSearchHint,
-            onChanged: (value) => setState(() => _search = value),
+          child: Row(
+            children: [
+              Expanded(
+                child: SearchField(
+                  hint: l10n.assetSearchHint,
+                  onChanged: (value) => setState(() => _search = value),
+                ),
+              ),
+              if (ref
+                  .watch(permissionServiceProvider)
+                  .can(assetExportPermission))
+                _ScheduleExport(query: _query),
+            ],
           ),
         ),
         ChoiceFilterBar<_Filter>(
@@ -75,6 +89,26 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ScheduleExport extends ConsumerWidget {
+  const _ScheduleExport({required this.query});
+
+  final MaintenanceQuery query;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ShareDownloadButton(
+      fetch: () =>
+          ref.read(assetExportRepositoryProvider).maintenanceSchedule(query),
+      fileName: 'cronograma-mantenimiento.xlsx',
+      builder: (onShare) => IconButton(
+        tooltip: AppLocalizations.of(context).maintenanceExport,
+        icon: const Icon(Icons.download_outlined),
+        onPressed: onShare,
+      ),
     );
   }
 }
