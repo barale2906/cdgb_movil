@@ -4760,4 +4760,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String supplierCategoryAssigned(int assigned, int skipped) {
     return 'Variantes asignadas: $assigned. Ya estaban: $skipped.';
   }
+
+  @override
+  String get barcodeTitle => 'Etiqueta de código de barras';
+
+  @override
+  String get barcodeShare => 'Compartir para imprimir';
+
+  @override
+  String get barcodeHelp => 'Se comparte como una página lista para imprimir.';
+
+  @override
+  String get barcodeUnavailable => 'No se pudieron dibujar las barras.';
+
+  @override
+  String get barcodeShareList => 'Compartir lista de códigos de barras';
+
+  @override
+  String barcodeSemantics(String code) {
+    return 'Código de barras $code';
+  }
 }

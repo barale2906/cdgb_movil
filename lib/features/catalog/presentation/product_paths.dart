@@ -8,6 +8,7 @@ abstract final class ProductPaths {
 
   static String detail(int id) => '$products/$id';
   static String edit(int id) => '$products/$id/edit';
+  static String barcode(int productId) => '$products/$productId/barcode';
   static String kitRecipe(int productId) => '$products/$productId/recipe';
   static String pickPresentation(int productId) =>
       '$products/$productId/pick-presentation';
@@ -24,6 +25,7 @@ abstract final class ProductPaths {
 const productCreatePermission = 'generic-products.crear';
 const productEditPermission = 'generic-products.editar';
 const productDeletePermission = 'generic-products.eliminar';
+const productBarcodePermission = 'generic-products.barcode';
 const List<String> productEditPermissions = [
   productEditPermission,
   'generic-products.ver',

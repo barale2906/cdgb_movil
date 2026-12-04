@@ -9,7 +9,7 @@ import 'package:sga_bojanini/features/catalog/application/product_admin.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Editar o eliminar el producto, según permisos.
+/// Editar, ver la etiqueta o eliminar el producto, según permisos.
 class ProductMenu extends ConsumerWidget {
   const ProductMenu({required this.product, super.key});
 
@@ -46,6 +46,12 @@ class ProductMenu extends ConsumerWidget {
           (
             label: l10n.recordEdit,
             run: () => context.push(ProductPaths.edit(product.id)),
+          ),
+        if (permissions.can(productBarcodePermission) &&
+            product.barcode != null)
+          (
+            label: l10n.barcodeTitle,
+            run: () => context.push(ProductPaths.barcode(product.id)),
           ),
         if (permissions.can(productDeletePermission))
           (label: l10n.recordDelete, run: () => _delete(context, ref)),

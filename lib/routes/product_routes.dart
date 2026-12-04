@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/widgets/clinical_pickers.dart';
 import 'package:sga_bojanini/features/catalog/application/product_admin.dart';
+import 'package:sga_bojanini/features/catalog/presentation/barcode_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/kit_recipe_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/presentation_picker_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/product_form_page.dart';
@@ -35,6 +36,11 @@ List<GoRoute> productRoutes(Ref ref) {
       path: '${ProductPaths.products}/:id/edit',
       redirect: requiresAll(ref, productEditPermissions),
       builder: (_, state) => ProductFormPage(productId: routeId(state)),
+    ),
+    GoRoute(
+      path: '${ProductPaths.products}/:id/barcode',
+      redirect: requires(ref, productBarcodePermission),
+      builder: (_, state) => BarcodePage(productId: routeId(state)),
     ),
     GoRoute(
       path: '${ProductPaths.products}/:id/recipe',

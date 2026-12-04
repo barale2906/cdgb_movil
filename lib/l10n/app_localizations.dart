@@ -8781,6 +8781,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Variantes asignadas: {assigned}. Ya estaban: {skipped}.'**
   String supplierCategoryAssigned(int assigned, int skipped);
+
+  /// No description provided for @barcodeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta de código de barras'**
+  String get barcodeTitle;
+
+  /// No description provided for @barcodeShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir para imprimir'**
+  String get barcodeShare;
+
+  /// No description provided for @barcodeHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se comparte como una página lista para imprimir.'**
+  String get barcodeHelp;
+
+  /// No description provided for @barcodeUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron dibujar las barras.'**
+  String get barcodeUnavailable;
+
+  /// No description provided for @barcodeShareList.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir lista de códigos de barras'**
+  String get barcodeShareList;
+
+  /// No description provided for @barcodeSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de barras {code}'**
+  String barcodeSemantics(String code);
 }
 
 class _AppLocalizationsDelegate
