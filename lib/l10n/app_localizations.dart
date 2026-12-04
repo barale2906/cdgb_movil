@@ -6607,7 +6607,7 @@ abstract class AppLocalizations {
   /// No description provided for @assetDeleteBody.
   ///
   /// In es, this message translates to:
-  /// **'Se eliminará el activo {name}. Use esta opción solo si lo registró por error; si ya tiene mantenimientos o traslados, el sistema no lo permitirá y deberá darlo de baja.'**
+  /// **'Se eliminará el activo {name}. Use esta opción solo si lo registró por error; si ya tiene mantenimientos, traslados, documentos, planes o comentarios, el sistema no lo permitirá y deberá darlo de baja.'**
   String assetDeleteBody(String name);
 
   /// No description provided for @assetDeleted.
@@ -7471,7 +7471,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteNotChecked.
   ///
   /// In es, this message translates to:
-  /// **'Antes de eliminar, verifique que no tenga existencias ni equipos.'**
+  /// **'Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.'**
   String get deleteNotChecked;
 
   /// No description provided for @warehouseSearch.
@@ -7651,7 +7651,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryDeleteConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Eliminar la categoría «{name}»? Sus subcategorías quedarán sin categoría superior.'**
+  /// **'¿Eliminar la categoría «{name}»? Si tiene productos o subcategorías, el sistema no lo permitirá.'**
   String categoryDeleteConfirm(String name);
 
   /// No description provided for @categoryDeleted.
@@ -7807,7 +7807,7 @@ abstract class AppLocalizations {
   /// No description provided for @classificationDeleteConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Eliminar la clasificación «{name}»? Verifique antes que ningún producto la use.'**
+  /// **'¿Eliminar la clasificación «{name}»? Si algún producto la usa, el sistema no lo permitirá.'**
   String classificationDeleteConfirm(String name);
 
   /// No description provided for @classificationDeleted.

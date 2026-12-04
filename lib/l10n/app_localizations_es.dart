@@ -3551,7 +3551,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String assetDeleteBody(String name) {
-    return 'Se eliminará el activo $name. Use esta opción solo si lo registró por error; si ya tiene mantenimientos o traslados, el sistema no lo permitirá y deberá darlo de baja.';
+    return 'Se eliminará el activo $name. Use esta opción solo si lo registró por error; si ya tiene mantenimientos, traslados, documentos, planes o comentarios, el sistema no lo permitirá y deberá darlo de baja.';
   }
 
   @override
@@ -4036,7 +4036,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteNotChecked =>
-      'Antes de eliminar, verifique que no tenga existencias ni equipos.';
+      'Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.';
 
   @override
   String get warehouseSearch => 'Buscar por nombre o código';
@@ -4133,7 +4133,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String categoryDeleteConfirm(String name) {
-    return '¿Eliminar la categoría «$name»? Sus subcategorías quedarán sin categoría superior.';
+    return '¿Eliminar la categoría «$name»? Si tiene productos o subcategorías, el sistema no lo permitirá.';
   }
 
   @override
@@ -4215,7 +4215,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String classificationDeleteConfirm(String name) {
-    return '¿Eliminar la clasificación «$name»? Verifique antes que ningún producto la use.';
+    return '¿Eliminar la clasificación «$name»? Si algún producto la usa, el sistema no lo permitirá.';
   }
 
   @override

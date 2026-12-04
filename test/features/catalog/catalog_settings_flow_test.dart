@@ -299,7 +299,7 @@ void main() {
       await openSettings(tester);
       await openTab(tester, 'Clasificaciones');
       await choose(tester, 'Medicamento', 'Eliminar');
-      expect(find.textContaining('ningún producto la use'), findsOneWidget);
+      expect(find.textContaining('algún producto la usa'), findsOneWidget);
 
       await tap(tester, find.text('Eliminar clasificación').last);
 
