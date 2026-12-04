@@ -26,7 +26,11 @@ enum AppSection {
     path: '/assets',
     icon: Icons.devices_other_outlined,
     permission: 'activos.ver',
-    menuRoutes: {'assets.index', 'asset-transfers.index'},
+    menuRoutes: {
+      'assets.index',
+      'asset-transfers.index',
+      'asset-catalogs.index',
+    },
   ),
   maintenance(
     path: '/maintenance',
@@ -99,6 +103,12 @@ enum AppSection {
     icon: Icons.verified_user_outlined,
     permission: 'auditoria.ver',
     menuRoutes: {'audit.index'},
+  ),
+  admin(
+    path: '/admin',
+    icon: Icons.manage_accounts_outlined,
+    permission: 'usuarios.ver',
+    menuRoutes: {'users.index', 'roles.index'},
   )
   ;
 
@@ -129,7 +139,7 @@ enum AppSection {
   }
 
   /// Sección de una clave `route` del menú; `null` si no tiene pantalla móvil
-  /// (integraciones, listas de precios, catálogos de activos, usuarios, roles).
+  /// (integraciones, listas de precios, catálogos de activos).
   static AppSection? fromMenuRoute(String route) {
     for (final section in values) {
       if (section.menuRoutes.contains(route)) return section;

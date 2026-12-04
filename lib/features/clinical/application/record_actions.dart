@@ -3,14 +3,29 @@ import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/clinical/application/clinical_providers.dart';
 import 'package:sga_bojanini/features/clinical/data/clinical_repository.dart';
+import 'package:sga_bojanini/features/clinical/data/record_changes.dart';
 
-/// Eliminar un registro de procedimiento. Es irreversible y es una escritura:
-/// el botón se bloquea en vuelo y no se repite sola; tras un timeout se
-/// vuelven a consultar las listas por si sí se eliminó.
+/// Corregir o eliminar un registro de procedimiento. Son escrituras: el botón
+/// se bloquea en vuelo y no se repiten solas; tras un timeout se vuelven a
+/// consultar las listas por si sí se aplicaron.
 class RecordActions extends SubmissionNotifier {
-  Future<bool> delete(int id) async {
+  Future<bool> delete(int id) => _write(
+    id,
+    (repository) => repository.deleteRecord(id),
+  );
+
+  Future<bool> save(int id, RecordChanges changes) => _write(
+    id,
+    (repository) => repository.updateRecord(id, changes),
+  );
+
+  Future<bool> _write(
+    int id,
+    Future<void> Function(ClinicalRepository repository) action,
+  ) async {
+    if (state.isSubmitting) return false;
     final done = await run(
-      () => ref.read(clinicalRepositoryProvider).deleteRecord(id),
+      () => action(ref.read(clinicalRepositoryProvider)),
     );
     final error = state.error;
     final timedOut =

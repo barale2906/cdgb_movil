@@ -50,6 +50,7 @@ abstract class MovementLine with _$MovementLine {
   const factory MovementLine({
     required int id,
     required String movementType,
+    int? movementDocumentId,
     @DoubleConverter() double? quantity,
     int? warehouseId,
     int? productVariantId,

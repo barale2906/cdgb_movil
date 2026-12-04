@@ -290,7 +290,7 @@ as String?,
 /// @nodoc
 mixin _$MovementLine {
 
- int get id; String get movementType;@DoubleConverter() double? get quantity; int? get warehouseId; int? get productVariantId; int? get batchId; int? get locationFromId; int? get locationToId; String? get reason; String? get notes; String? get movementDate; String? get status; String? get productName; String? get variantLabBrand; String? get batchLotNumber; String? get batchExpirationDate; String? get userName; String? get createdAt;
+ int get id; String get movementType; int? get movementDocumentId;@DoubleConverter() double? get quantity; int? get warehouseId; int? get productVariantId; int? get batchId; int? get locationFromId; int? get locationToId; String? get reason; String? get notes; String? get movementDate; String? get status; String? get productName; String? get variantLabBrand; String? get batchLotNumber; String? get batchExpirationDate; String? get userName; String? get createdAt;
 /// Create a copy of MovementLine
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,16 +303,16 @@ $MovementLineCopyWith<MovementLine> get copyWith => _$MovementLineCopyWithImpl<M
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovementLine&&(identical(other.id, id) || other.id == id)&&(identical(other.movementType, movementType) || other.movementType == movementType)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.batchId, batchId) || other.batchId == batchId)&&(identical(other.locationFromId, locationFromId) || other.locationFromId == locationFromId)&&(identical(other.locationToId, locationToId) || other.locationToId == locationToId)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.variantLabBrand, variantLabBrand) || other.variantLabBrand == variantLabBrand)&&(identical(other.batchLotNumber, batchLotNumber) || other.batchLotNumber == batchLotNumber)&&(identical(other.batchExpirationDate, batchExpirationDate) || other.batchExpirationDate == batchExpirationDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovementLine&&(identical(other.id, id) || other.id == id)&&(identical(other.movementType, movementType) || other.movementType == movementType)&&(identical(other.movementDocumentId, movementDocumentId) || other.movementDocumentId == movementDocumentId)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.batchId, batchId) || other.batchId == batchId)&&(identical(other.locationFromId, locationFromId) || other.locationFromId == locationFromId)&&(identical(other.locationToId, locationToId) || other.locationToId == locationToId)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.variantLabBrand, variantLabBrand) || other.variantLabBrand == variantLabBrand)&&(identical(other.batchLotNumber, batchLotNumber) || other.batchLotNumber == batchLotNumber)&&(identical(other.batchExpirationDate, batchExpirationDate) || other.batchExpirationDate == batchExpirationDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,movementType,quantity,warehouseId,productVariantId,batchId,locationFromId,locationToId,reason,notes,movementDate,status,productName,variantLabBrand,batchLotNumber,batchExpirationDate,userName,createdAt);
+int get hashCode => Object.hashAll([runtimeType,id,movementType,movementDocumentId,quantity,warehouseId,productVariantId,batchId,locationFromId,locationToId,reason,notes,movementDate,status,productName,variantLabBrand,batchLotNumber,batchExpirationDate,userName,createdAt]);
 
 @override
 String toString() {
-  return 'MovementLine(id: $id, movementType: $movementType, quantity: $quantity, warehouseId: $warehouseId, productVariantId: $productVariantId, batchId: $batchId, locationFromId: $locationFromId, locationToId: $locationToId, reason: $reason, notes: $notes, movementDate: $movementDate, status: $status, productName: $productName, variantLabBrand: $variantLabBrand, batchLotNumber: $batchLotNumber, batchExpirationDate: $batchExpirationDate, userName: $userName, createdAt: $createdAt)';
+  return 'MovementLine(id: $id, movementType: $movementType, movementDocumentId: $movementDocumentId, quantity: $quantity, warehouseId: $warehouseId, productVariantId: $productVariantId, batchId: $batchId, locationFromId: $locationFromId, locationToId: $locationToId, reason: $reason, notes: $notes, movementDate: $movementDate, status: $status, productName: $productName, variantLabBrand: $variantLabBrand, batchLotNumber: $batchLotNumber, batchExpirationDate: $batchExpirationDate, userName: $userName, createdAt: $createdAt)';
 }
 
 
@@ -323,7 +323,7 @@ abstract mixin class $MovementLineCopyWith<$Res>  {
   factory $MovementLineCopyWith(MovementLine value, $Res Function(MovementLine) _then) = _$MovementLineCopyWithImpl;
 @useResult
 $Res call({
- int id, String movementType,@DoubleConverter() double? quantity, int? warehouseId, int? productVariantId, int? batchId, int? locationFromId, int? locationToId, String? reason, String? notes, String? movementDate, String? status, String? productName, String? variantLabBrand, String? batchLotNumber, String? batchExpirationDate, String? userName, String? createdAt
+ int id, String movementType, int? movementDocumentId,@DoubleConverter() double? quantity, int? warehouseId, int? productVariantId, int? batchId, int? locationFromId, int? locationToId, String? reason, String? notes, String? movementDate, String? status, String? productName, String? variantLabBrand, String? batchLotNumber, String? batchExpirationDate, String? userName, String? createdAt
 });
 
 
@@ -340,11 +340,12 @@ class _$MovementLineCopyWithImpl<$Res>
 
 /// Create a copy of MovementLine
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? movementType = null,Object? quantity = freezed,Object? warehouseId = freezed,Object? productVariantId = freezed,Object? batchId = freezed,Object? locationFromId = freezed,Object? locationToId = freezed,Object? reason = freezed,Object? notes = freezed,Object? movementDate = freezed,Object? status = freezed,Object? productName = freezed,Object? variantLabBrand = freezed,Object? batchLotNumber = freezed,Object? batchExpirationDate = freezed,Object? userName = freezed,Object? createdAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? movementType = null,Object? movementDocumentId = freezed,Object? quantity = freezed,Object? warehouseId = freezed,Object? productVariantId = freezed,Object? batchId = freezed,Object? locationFromId = freezed,Object? locationToId = freezed,Object? reason = freezed,Object? notes = freezed,Object? movementDate = freezed,Object? status = freezed,Object? productName = freezed,Object? variantLabBrand = freezed,Object? batchLotNumber = freezed,Object? batchExpirationDate = freezed,Object? userName = freezed,Object? createdAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,movementType: null == movementType ? _self.movementType : movementType // ignore: cast_nullable_to_non_nullable
-as String,quantity: freezed == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as String,movementDocumentId: freezed == movementDocumentId ? _self.movementDocumentId : movementDocumentId // ignore: cast_nullable_to_non_nullable
+as int?,quantity: freezed == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as double?,warehouseId: freezed == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
 as int?,productVariantId: freezed == productVariantId ? _self.productVariantId : productVariantId // ignore: cast_nullable_to_non_nullable
 as int?,batchId: freezed == batchId ? _self.batchId : batchId // ignore: cast_nullable_to_non_nullable
@@ -445,10 +446,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String movementType, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String movementType,  int? movementDocumentId, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MovementLine() when $default != null:
-return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
+return $default(_that.id,_that.movementType,_that.movementDocumentId,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
   return orElse();
 
 }
@@ -466,10 +467,10 @@ return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String movementType, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String movementType,  int? movementDocumentId, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _MovementLine():
-return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
+return $default(_that.id,_that.movementType,_that.movementDocumentId,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -486,10 +487,10 @@ return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String movementType, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String movementType,  int? movementDocumentId, @DoubleConverter()  double? quantity,  int? warehouseId,  int? productVariantId,  int? batchId,  int? locationFromId,  int? locationToId,  String? reason,  String? notes,  String? movementDate,  String? status,  String? productName,  String? variantLabBrand,  String? batchLotNumber,  String? batchExpirationDate,  String? userName,  String? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _MovementLine() when $default != null:
-return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
+return $default(_that.id,_that.movementType,_that.movementDocumentId,_that.quantity,_that.warehouseId,_that.productVariantId,_that.batchId,_that.locationFromId,_that.locationToId,_that.reason,_that.notes,_that.movementDate,_that.status,_that.productName,_that.variantLabBrand,_that.batchLotNumber,_that.batchExpirationDate,_that.userName,_that.createdAt);case _:
   return null;
 
 }
@@ -501,11 +502,12 @@ return $default(_that.id,_that.movementType,_that.quantity,_that.warehouseId,_th
 @JsonSerializable()
 
 class _MovementLine implements MovementLine {
-  const _MovementLine({required this.id, required this.movementType, @DoubleConverter() this.quantity, this.warehouseId, this.productVariantId, this.batchId, this.locationFromId, this.locationToId, this.reason, this.notes, this.movementDate, this.status, this.productName, this.variantLabBrand, this.batchLotNumber, this.batchExpirationDate, this.userName, this.createdAt});
+  const _MovementLine({required this.id, required this.movementType, this.movementDocumentId, @DoubleConverter() this.quantity, this.warehouseId, this.productVariantId, this.batchId, this.locationFromId, this.locationToId, this.reason, this.notes, this.movementDate, this.status, this.productName, this.variantLabBrand, this.batchLotNumber, this.batchExpirationDate, this.userName, this.createdAt});
   factory _MovementLine.fromJson(Map<String, dynamic> json) => _$MovementLineFromJson(json);
 
 @override final  int id;
 @override final  String movementType;
+@override final  int? movementDocumentId;
 @override@DoubleConverter() final  double? quantity;
 @override final  int? warehouseId;
 @override final  int? productVariantId;
@@ -536,16 +538,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovementLine&&(identical(other.id, id) || other.id == id)&&(identical(other.movementType, movementType) || other.movementType == movementType)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.batchId, batchId) || other.batchId == batchId)&&(identical(other.locationFromId, locationFromId) || other.locationFromId == locationFromId)&&(identical(other.locationToId, locationToId) || other.locationToId == locationToId)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.variantLabBrand, variantLabBrand) || other.variantLabBrand == variantLabBrand)&&(identical(other.batchLotNumber, batchLotNumber) || other.batchLotNumber == batchLotNumber)&&(identical(other.batchExpirationDate, batchExpirationDate) || other.batchExpirationDate == batchExpirationDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovementLine&&(identical(other.id, id) || other.id == id)&&(identical(other.movementType, movementType) || other.movementType == movementType)&&(identical(other.movementDocumentId, movementDocumentId) || other.movementDocumentId == movementDocumentId)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.batchId, batchId) || other.batchId == batchId)&&(identical(other.locationFromId, locationFromId) || other.locationFromId == locationFromId)&&(identical(other.locationToId, locationToId) || other.locationToId == locationToId)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.variantLabBrand, variantLabBrand) || other.variantLabBrand == variantLabBrand)&&(identical(other.batchLotNumber, batchLotNumber) || other.batchLotNumber == batchLotNumber)&&(identical(other.batchExpirationDate, batchExpirationDate) || other.batchExpirationDate == batchExpirationDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,movementType,quantity,warehouseId,productVariantId,batchId,locationFromId,locationToId,reason,notes,movementDate,status,productName,variantLabBrand,batchLotNumber,batchExpirationDate,userName,createdAt);
+int get hashCode => Object.hashAll([runtimeType,id,movementType,movementDocumentId,quantity,warehouseId,productVariantId,batchId,locationFromId,locationToId,reason,notes,movementDate,status,productName,variantLabBrand,batchLotNumber,batchExpirationDate,userName,createdAt]);
 
 @override
 String toString() {
-  return 'MovementLine(id: $id, movementType: $movementType, quantity: $quantity, warehouseId: $warehouseId, productVariantId: $productVariantId, batchId: $batchId, locationFromId: $locationFromId, locationToId: $locationToId, reason: $reason, notes: $notes, movementDate: $movementDate, status: $status, productName: $productName, variantLabBrand: $variantLabBrand, batchLotNumber: $batchLotNumber, batchExpirationDate: $batchExpirationDate, userName: $userName, createdAt: $createdAt)';
+  return 'MovementLine(id: $id, movementType: $movementType, movementDocumentId: $movementDocumentId, quantity: $quantity, warehouseId: $warehouseId, productVariantId: $productVariantId, batchId: $batchId, locationFromId: $locationFromId, locationToId: $locationToId, reason: $reason, notes: $notes, movementDate: $movementDate, status: $status, productName: $productName, variantLabBrand: $variantLabBrand, batchLotNumber: $batchLotNumber, batchExpirationDate: $batchExpirationDate, userName: $userName, createdAt: $createdAt)';
 }
 
 
@@ -556,7 +558,7 @@ abstract mixin class _$MovementLineCopyWith<$Res> implements $MovementLineCopyWi
   factory _$MovementLineCopyWith(_MovementLine value, $Res Function(_MovementLine) _then) = __$MovementLineCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String movementType,@DoubleConverter() double? quantity, int? warehouseId, int? productVariantId, int? batchId, int? locationFromId, int? locationToId, String? reason, String? notes, String? movementDate, String? status, String? productName, String? variantLabBrand, String? batchLotNumber, String? batchExpirationDate, String? userName, String? createdAt
+ int id, String movementType, int? movementDocumentId,@DoubleConverter() double? quantity, int? warehouseId, int? productVariantId, int? batchId, int? locationFromId, int? locationToId, String? reason, String? notes, String? movementDate, String? status, String? productName, String? variantLabBrand, String? batchLotNumber, String? batchExpirationDate, String? userName, String? createdAt
 });
 
 
@@ -573,11 +575,12 @@ class __$MovementLineCopyWithImpl<$Res>
 
 /// Create a copy of MovementLine
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? movementType = null,Object? quantity = freezed,Object? warehouseId = freezed,Object? productVariantId = freezed,Object? batchId = freezed,Object? locationFromId = freezed,Object? locationToId = freezed,Object? reason = freezed,Object? notes = freezed,Object? movementDate = freezed,Object? status = freezed,Object? productName = freezed,Object? variantLabBrand = freezed,Object? batchLotNumber = freezed,Object? batchExpirationDate = freezed,Object? userName = freezed,Object? createdAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? movementType = null,Object? movementDocumentId = freezed,Object? quantity = freezed,Object? warehouseId = freezed,Object? productVariantId = freezed,Object? batchId = freezed,Object? locationFromId = freezed,Object? locationToId = freezed,Object? reason = freezed,Object? notes = freezed,Object? movementDate = freezed,Object? status = freezed,Object? productName = freezed,Object? variantLabBrand = freezed,Object? batchLotNumber = freezed,Object? batchExpirationDate = freezed,Object? userName = freezed,Object? createdAt = freezed,}) {
   return _then(_MovementLine(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,movementType: null == movementType ? _self.movementType : movementType // ignore: cast_nullable_to_non_nullable
-as String,quantity: freezed == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as String,movementDocumentId: freezed == movementDocumentId ? _self.movementDocumentId : movementDocumentId // ignore: cast_nullable_to_non_nullable
+as int?,quantity: freezed == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as double?,warehouseId: freezed == warehouseId ? _self.warehouseId : warehouseId // ignore: cast_nullable_to_non_nullable
 as int?,productVariantId: freezed == productVariantId ? _self.productVariantId : productVariantId // ignore: cast_nullable_to_non_nullable
 as int?,batchId: freezed == batchId ? _self.batchId : batchId // ignore: cast_nullable_to_non_nullable

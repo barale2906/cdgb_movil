@@ -160,7 +160,7 @@ class AssetsRepository {
   });
 
   /// Elimina (borrado lógico) un activo registrado por error; el servidor
-  /// lo rechaza si ya tiene mantenimientos o traslados.
+  /// lo rechaza si ya tiene registros atados.
   Future<void> delete(int id) => apiCall(() async {
     await _dio.delete<dynamic>('/assets/$id');
   });

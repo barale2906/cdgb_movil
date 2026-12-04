@@ -15,6 +15,7 @@ import 'package:sga_bojanini/features/assets/data/asset_enums.dart';
 import 'package:sga_bojanini/features/assets/data/assets_repository.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_form_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_labels.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_list_exports.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_scan.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_stats_header.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -69,6 +70,7 @@ class _AssetsListTabState extends ConsumerState<AssetsListTab> {
                     onChanged: (value) => setState(() => _search = value),
                   ),
                 ),
+                AssetListExports(query: query),
                 if (ref.watch(permissionServiceProvider).can('activos.crear'))
                   IconButton.filledTonal(
                     tooltip: l10n.assetNewAction,

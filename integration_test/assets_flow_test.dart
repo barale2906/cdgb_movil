@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'support/app_driver.dart';
 
@@ -6,7 +8,7 @@ void main() {
   AppDriver.init();
 
   testWidgets(
-    'activos: registrar, editar, programar un mantenimiento y eliminar',
+    'activos: registrar, editar, programar, cancelar y eliminar',
     (tester) async {
       final app = AppDriver(tester);
       final name =
@@ -20,8 +22,9 @@ void main() {
       await app.tapTooltip('Nuevo activo');
       await app.enter('Nombre', name);
       await app.pick('Categoría', 'Equipo biomédico');
-      await app.pick('Sede', 'Sede Principal');
-      await app.pick('Lugar', 'Bodega');
+      // Las sedes y sitios dependen de los datos locales: sirve cualquiera.
+      await app.pickFirst('Sede');
+      await app.pickFirst('Lugar');
       await app.enter('Marca', 'MarcaPrueba');
       await app.tapButton('Guardar');
       await app.waitForText('Activo registrado.');
@@ -54,7 +57,33 @@ void main() {
       await app.tapButton('Programar mantenimiento');
       await app.waitForText('Mantenimiento programado.');
 
-      // Eliminar (borrado lógico): el servidor decide si lo permite.
+      // Con un mantenimiento programado el servidor no deja eliminarlo.
+      await app.tapText('Eliminar activo');
+      await app.tapText('Eliminar activo', last: true);
+      await app.waitFor(
+        find.textContaining('regístrelo como baja'),
+        reason: 'el motivo del rechazo',
+      );
+
+      // Cancelar el mantenimiento desde la bandeja.
+      final router = GoRouter.of(tester.element(find.byType(Scaffold).last))
+        ..go('/maintenance');
+      await app.settle(const Duration(seconds: 3));
+      await app.tapText(name, last: true);
+      await app.tapText('Cancelar mantenimiento');
+      await app.enter('Motivo de la cancelación', 'Prueba de integración');
+      await app.tapText('Cancelar mantenimiento', last: true);
+      await app.waitForText('Mantenimiento cancelado.');
+
+      // Volver a la ficha.
+      router.go('/assets');
+      await app.settle(const Duration(seconds: 3));
+      await app.enter('Buscar por nombre o código', name);
+      await app.settle(const Duration(seconds: 3));
+      await app.tapText(name, last: true);
+      await app.waitForText('MarcaPrueba');
+
+      // Sin registros atados, eliminar (borrado lógico).
       await app.tapText('Eliminar activo');
       await app.tapText('Eliminar activo', last: true);
       await app.waitForText('Activo eliminado.');

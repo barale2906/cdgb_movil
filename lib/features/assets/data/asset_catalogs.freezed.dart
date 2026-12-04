@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AssetSite {
 
- int get id; String get name; List<AssetPlace> get places;
+ int get id; String get name; String? get address; bool get isActive; List<AssetPlace> get places;
 /// Create a copy of AssetSite
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $AssetSiteCopyWith<AssetSite> get copyWith => _$AssetSiteCopyWithImpl<AssetSite>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.places, places));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.places, places));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(places));
+int get hashCode => Object.hash(runtimeType,id,name,address,isActive,const DeepCollectionEquality().hash(places));
 
 @override
 String toString() {
-  return 'AssetSite(id: $id, name: $name, places: $places)';
+  return 'AssetSite(id: $id, name: $name, address: $address, isActive: $isActive, places: $places)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $AssetSiteCopyWith<$Res>  {
   factory $AssetSiteCopyWith(AssetSite value, $Res Function(AssetSite) _then) = _$AssetSiteCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, List<AssetPlace> places
+ int id, String name, String? address, bool isActive, List<AssetPlace> places
 });
 
 
@@ -65,11 +65,13 @@ class _$AssetSiteCopyWithImpl<$Res>
 
 /// Create a copy of AssetSite
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? places = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? address = freezed,Object? isActive = null,Object? places = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
+as String,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
 as List<AssetPlace>,
   ));
 }
@@ -155,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  List<AssetPlace> places)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssetSite() when $default != null:
-return $default(_that.id,_that.name,_that.places);case _:
+return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
   return orElse();
 
 }
@@ -176,10 +178,10 @@ return $default(_that.id,_that.name,_that.places);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  List<AssetPlace> places)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)  $default,) {final _that = this;
 switch (_that) {
 case _AssetSite():
-return $default(_that.id,_that.name,_that.places);case _:
+return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +198,10 @@ return $default(_that.id,_that.name,_that.places);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  List<AssetPlace> places)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)?  $default,) {final _that = this;
 switch (_that) {
 case _AssetSite() when $default != null:
-return $default(_that.id,_that.name,_that.places);case _:
+return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
   return null;
 
 }
@@ -211,11 +213,13 @@ return $default(_that.id,_that.name,_that.places);case _:
 @JsonSerializable()
 
 class _AssetSite implements AssetSite {
-  const _AssetSite({required this.id, required this.name, final  List<AssetPlace> places = const []}): _places = places;
+  const _AssetSite({required this.id, required this.name, this.address, this.isActive = true, final  List<AssetPlace> places = const []}): _places = places;
   factory _AssetSite.fromJson(Map<String, dynamic> json) => _$AssetSiteFromJson(json);
 
 @override final  int id;
 @override final  String name;
+@override final  String? address;
+@override@JsonKey() final  bool isActive;
  final  List<AssetPlace> _places;
 @override@JsonKey() List<AssetPlace> get places {
   if (_places is EqualUnmodifiableListView) return _places;
@@ -237,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other._places, _places));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._places, _places));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_places));
+int get hashCode => Object.hash(runtimeType,id,name,address,isActive,const DeepCollectionEquality().hash(_places));
 
 @override
 String toString() {
-  return 'AssetSite(id: $id, name: $name, places: $places)';
+  return 'AssetSite(id: $id, name: $name, address: $address, isActive: $isActive, places: $places)';
 }
 
 
@@ -257,7 +261,7 @@ abstract mixin class _$AssetSiteCopyWith<$Res> implements $AssetSiteCopyWith<$Re
   factory _$AssetSiteCopyWith(_AssetSite value, $Res Function(_AssetSite) _then) = __$AssetSiteCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, List<AssetPlace> places
+ int id, String name, String? address, bool isActive, List<AssetPlace> places
 });
 
 
@@ -274,11 +278,13 @@ class __$AssetSiteCopyWithImpl<$Res>
 
 /// Create a copy of AssetSite
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? places = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? address = freezed,Object? isActive = null,Object? places = null,}) {
   return _then(_AssetSite(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
+as String,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
 as List<AssetPlace>,
   ));
 }
@@ -290,7 +296,7 @@ as List<AssetPlace>,
 /// @nodoc
 mixin _$AssetPlace {
 
- int get id; String get name;
+ int get id; String get name; bool get isActive; int get assetsCount;
 /// Create a copy of AssetPlace
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,16 +309,16 @@ $AssetPlaceCopyWith<AssetPlace> get copyWith => _$AssetPlaceCopyWithImpl<AssetPl
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.assetsCount, assetsCount) || other.assetsCount == assetsCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode => Object.hash(runtimeType,id,name,isActive,assetsCount);
 
 @override
 String toString() {
-  return 'AssetPlace(id: $id, name: $name)';
+  return 'AssetPlace(id: $id, name: $name, isActive: $isActive, assetsCount: $assetsCount)';
 }
 
 
@@ -323,7 +329,7 @@ abstract mixin class $AssetPlaceCopyWith<$Res>  {
   factory $AssetPlaceCopyWith(AssetPlace value, $Res Function(AssetPlace) _then) = _$AssetPlaceCopyWithImpl;
 @useResult
 $Res call({
- int id, String name
+ int id, String name, bool isActive, int assetsCount
 });
 
 
@@ -340,11 +346,13 @@ class _$AssetPlaceCopyWithImpl<$Res>
 
 /// Create a copy of AssetPlace
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? isActive = null,Object? assetsCount = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,assetsCount: null == assetsCount ? _self.assetsCount : assetsCount // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -429,10 +437,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  bool isActive,  int assetsCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssetPlace() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
   return orElse();
 
 }
@@ -450,10 +458,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  bool isActive,  int assetsCount)  $default,) {final _that = this;
 switch (_that) {
 case _AssetPlace():
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -470,10 +478,10 @@ return $default(_that.id,_that.name);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  bool isActive,  int assetsCount)?  $default,) {final _that = this;
 switch (_that) {
 case _AssetPlace() when $default != null:
-return $default(_that.id,_that.name);case _:
+return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
   return null;
 
 }
@@ -485,11 +493,13 @@ return $default(_that.id,_that.name);case _:
 @JsonSerializable()
 
 class _AssetPlace implements AssetPlace {
-  const _AssetPlace({required this.id, required this.name});
+  const _AssetPlace({required this.id, required this.name, this.isActive = true, this.assetsCount = 0});
   factory _AssetPlace.fromJson(Map<String, dynamic> json) => _$AssetPlaceFromJson(json);
 
 @override final  int id;
 @override final  String name;
+@override@JsonKey() final  bool isActive;
+@override@JsonKey() final  int assetsCount;
 
 /// Create a copy of AssetPlace
 /// with the given fields replaced by the non-null parameter values.
@@ -504,16 +514,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.assetsCount, assetsCount) || other.assetsCount == assetsCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode => Object.hash(runtimeType,id,name,isActive,assetsCount);
 
 @override
 String toString() {
-  return 'AssetPlace(id: $id, name: $name)';
+  return 'AssetPlace(id: $id, name: $name, isActive: $isActive, assetsCount: $assetsCount)';
 }
 
 
@@ -524,7 +534,7 @@ abstract mixin class _$AssetPlaceCopyWith<$Res> implements $AssetPlaceCopyWith<$
   factory _$AssetPlaceCopyWith(_AssetPlace value, $Res Function(_AssetPlace) _then) = __$AssetPlaceCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name
+ int id, String name, bool isActive, int assetsCount
 });
 
 
@@ -541,11 +551,13 @@ class __$AssetPlaceCopyWithImpl<$Res>
 
 /// Create a copy of AssetPlace
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? isActive = null,Object? assetsCount = null,}) {
   return _then(_AssetPlace(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
+as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,assetsCount: null == assetsCount ? _self.assetsCount : assetsCount // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

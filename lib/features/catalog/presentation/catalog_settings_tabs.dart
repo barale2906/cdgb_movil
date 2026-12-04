@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/catalog/product_presentation.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
+import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/searchable_list.dart';
 import 'package:sga_bojanini/features/catalog/application/catalog_settings_providers.dart';
 import 'package:sga_bojanini/features/catalog/data/catalog_drafts.dart';
@@ -133,6 +135,40 @@ class ClassificationsTab extends StatelessWidget {
           deleteTitle: l10n.classificationDelete,
           deleteMessage: l10n.classificationDeleteConfirm(classification.name),
           deletedMessage: l10n.classificationDeleted,
+        ),
+      ),
+    );
+  }
+}
+
+class PresentationsTab extends StatelessWidget {
+  const PresentationsTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return _SettingsTab(
+      kind: CatalogKind.presentations,
+      newLabel: l10n.presentationNew,
+      list: SearchableList<ProductPresentation>(
+        provider: presentationSearchProvider,
+        searchHint: l10n.presentationSearch,
+        emptyMessage: l10n.presentationEmpty,
+        bottomPadding: AppSpacing.fabClearance,
+        itemBuilder: (_, presentation) => CatalogRecordTile(
+          kind: CatalogKind.presentations,
+          id: presentation.id,
+          title: presentation.name,
+          subtitle: [
+            ?presentation.code,
+            l10n.presentationFactorValue(
+              AppFormat.decimal(presentation.factorToBase ?? 0),
+            ),
+          ].join(' · '),
+          isActive: presentation.isActive,
+          deleteTitle: l10n.presentationDelete,
+          deleteMessage: l10n.presentationDeleteConfirm(presentation.name),
+          deletedMessage: l10n.presentationDeleted,
         ),
       ),
     );

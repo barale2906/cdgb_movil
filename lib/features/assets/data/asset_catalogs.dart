@@ -11,6 +11,8 @@ abstract class AssetSite with _$AssetSite {
   const factory AssetSite({
     required int id,
     required String name,
+    String? address,
+    @Default(true) bool isActive,
     @Default([]) List<AssetPlace> places,
   }) = _AssetSite;
 
@@ -20,8 +22,12 @@ abstract class AssetSite with _$AssetSite {
 
 @freezed
 abstract class AssetPlace with _$AssetPlace {
-  const factory AssetPlace({required int id, required String name}) =
-      _AssetPlace;
+  const factory AssetPlace({
+    required int id,
+    required String name,
+    @Default(true) bool isActive,
+    @Default(0) int assetsCount,
+  }) = _AssetPlace;
 
   factory AssetPlace.fromJson(Map<String, dynamic> json) =>
       _$AssetPlaceFromJson(json);

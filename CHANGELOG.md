@@ -2,6 +2,55 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.13.0+24] - 2026-12-03
+### Añadido
+- Monitoreo: **usuarios con acceso** a cada equipo, y el **último registro** a la vista al anotar una lectura manual.
+- Inventario: desde el **historial** se abre el comprobante de cada movimiento o, si no tiene, sus datos.
+
+### Cambiado
+- Con el backend actualizado **no se elimina nada que tenga registros atados** (almacenes, productos, categorías, proveedores, centros de costo, usuarios, activos…): el sistema explica el motivo y, cuando se puede, hay que desactivarlo. Los avisos de confirmación lo dicen.
+
+## [1.12.0+23] - 2026-12-03
+### Añadido
+- Activos: **categorías, sedes y sitios** (crear, editar, desactivar y eliminar), **etiquetas QR en PDF** (de un activo o de la lista filtrada) y exportación a **Excel** del inventario y del cronograma de mantenimiento.
+
+**Requiere el backend actualizado:** uno anterior responde con error al volver a crear una categoría, sede o sitio que se había eliminado.
+
+## [1.11.0+22] - 2026-12-03
+### Añadido
+- Nueva sección **Administración**: **usuarios** (crear, editar, activar o desactivar, eliminar, filtrar), asignación de **almacenes** y de **equipos de monitoreo** a cada usuario, **roles y permisos**, y consulta de los **aprobadores de descuentos**.
+
+**Requiere el backend actualizado:** uno anterior permite eliminar la propia cuenta, renombrar el rol de super administrador y responde con error al eliminar un rol usado en un flujo de aprobación.
+
+## [1.10.0+21] - 2026-12-03
+### Añadido
+- Centros de costo: **crear, editar y eliminar centros**, con incluir inactivos.
+- **Servicios y procedimientos**: crear, editar, activar o desactivar y eliminar; **tarifas** de cada procedimiento.
+- Nueva pestaña **Plantillas** de evolución clínica: crear, editar y eliminar.
+- Registros clínicos: **corregir un registro** (procedimiento, paciente, cantidad, valor, fecha, notas y estado).
+
+Las tarifas se ven ahora en una pantalla propia. La carga de listas de precios desde Excel sigue siendo solo del web.
+
+## [1.9.0+20] - 2026-12-03
+### Añadido
+- Compras: **flujos de aprobación** — ver, crear, editar, activar o desactivar y eliminar (rol de cada paso, pasos opcionales y monto mínimo).
+- Compras: **crear un proveedor de gasto** desde la orden y **adjuntar archivos** (PDF, imagen, Excel o Word) al enviar a contabilidad.
+
+### Corregido
+- «Enviar a contabilidad» fallaba siempre con un error de validación.
+- La lista de órdenes y sus totales ya no se cortan con el texto del sistema muy ampliado.
+
+**Requiere el backend actualizado** para que el monto mínimo de un flujo se aplique y para que un flujo con aprobaciones no se pueda eliminar ni cambiar de pasos.
+
+## [1.8.0+19] - 2026-12-03
+### Añadido
+- Catálogo: **productos simples y kits** — crear, editar, activar o desactivar y eliminar, con incluir inactivos en la lista; **variantes** y **registros sanitarios**.
+- Catálogo: **presentaciones** (con jerarquía y contenido calculado), su asignación a cada producto con la de compras, y edición de la **receta de los kits**.
+- Catálogo: **proveedores** — crear, editar, activar o desactivar y eliminar; **productos que suministra** cada uno (precio, días de entrega, referencia, presentación y preferido), asignados uno a uno o por categoría.
+- Catálogo: **etiqueta de código de barras** en pantalla, para leerla o compartirla a imprimir, y listado de códigos.
+
+**Requiere el backend actualizado:** uno anterior permite eliminar presentaciones en uso (o responde con error), ignora quitarle la presentación superior, no indica cuál es la de compras y no deja vaciar la referencia o la presentación de un proveedor.
+
 ## [1.7.0+18] - 2026-12-03
 ### Añadido
 - Catálogo: **crear, editar y eliminar categorías, unidades de medida y clasificaciones** de producto, desde el botón de ajustes del catálogo, con búsqueda y según permisos. Las categorías y unidades se pueden activar y desactivar. **Requiere el backend actualizado:** uno anterior ignora la activación y, al eliminar una clasificación en uso, deja los productos sin ella.

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "message": "Sedes y sitios",
+  "data": [
+    {
+      "id": 1, "name": "Sede Principal", "address": "Calle de prueba 1", "is_active": true,
+      "places": [
+        { "id": 4, "site_id": 1, "name": "Bodega", "is_active": true, "assets_count": 2, "site_name": null, "full_name": null },
+        { "id": 5, "site_id": 1, "name": "Archivo", "is_active": false, "assets_count": 0, "site_name": null, "full_name": null }
+      ]
+    },
+    { "id": 2, "name": "Anexo", "address": null, "is_active": true, "places": [] }
+  ]
+}

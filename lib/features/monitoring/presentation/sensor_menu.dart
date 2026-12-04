@@ -10,9 +10,10 @@ import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/sensor_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-enum _SensorOption { edit, deactivate }
+enum _SensorOption { edit, users, deactivate }
 
-/// Acciones de gestión del equipo (editar y desactivar), según permisos.
+/// Acciones de gestión del equipo (editar, usuarios con acceso y desactivar),
+/// según permisos.
 class SensorMenu extends ConsumerWidget {
   const SensorMenu({required this.sensor, super.key});
 
@@ -24,14 +25,20 @@ class SensorMenu extends ConsumerWidget {
     final permissions = ref.watch(permissionServiceProvider);
     final busy = ref.watch(sensorActionsProvider).isSubmitting;
     final canEdit = permissions.canAll(editSensorPermissions);
+    final canAssign = permissions.canAll(sensorUsersPermissions);
     final canDeactivate =
         sensor.isActive && permissions.can('sensores.eliminar');
-    if (!canEdit && !canDeactivate) return const SizedBox.shrink();
+    if (!canEdit && !canAssign && !canDeactivate) {
+      return const SizedBox.shrink();
+    }
     return PopupMenuButton<_SensorOption>(
       enabled: !busy,
       onSelected: (option) => switch (option) {
         _SensorOption.edit => unawaited(
           context.push(SensorPaths.edit(sensor.id)),
+        ),
+        _SensorOption.users => unawaited(
+          context.push(SensorPaths.users(sensor.id)),
         ),
         _SensorOption.deactivate => unawaited(_deactivate(context, ref)),
       },
@@ -40,6 +47,11 @@ class SensorMenu extends ConsumerWidget {
           PopupMenuItem(
             value: _SensorOption.edit,
             child: Text(l10n.sensorEdit),
+          ),
+        if (canAssign)
+          PopupMenuItem(
+            value: _SensorOption.users,
+            child: Text(l10n.sensorUsers),
           ),
         if (canDeactivate)
           PopupMenuItem(

@@ -159,6 +159,21 @@ class MonitoringRepository {
     return Uint8List.fromList(response.data ?? const []);
   });
 
+  /// Registro más reciente del equipo; `null` si aún no tiene.
+  Future<LastReading?> latestReading(int sensorId) => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/sensors/$sensorId/readings/latest',
+    );
+    final json = ApiResponse.objectOrNull(response);
+    return json == null ? null : LastReading.fromJson(json);
+  });
+
+  /// Usuarios con acceso al equipo.
+  Future<Set<int>> sensorUserIds(int sensorId) => apiCall(() async {
+    final response = await _dio.get<dynamic>('/sensors/$sensorId/users');
+    return {...ApiResponse.list(response, (json) => json['id'] as int)};
+  });
+
   /// Excel con las lecturas del periodo y su resumen estadístico.
   Future<Uint8List> exportReadings(
     int sensorId, {

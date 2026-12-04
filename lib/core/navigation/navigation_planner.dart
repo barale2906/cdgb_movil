@@ -72,9 +72,6 @@ abstract final class NavigationPlanner {
   /// Claves del menú que existen pero la app móvil oculta a propósito.
   static const _hiddenRoutes = {
     'integrations.index',
-    'asset-catalogs.index',
-    'users.index',
-    'roles.index',
   };
 
   static bool _isHiddenPrefix(String route) => route.startsWith('price-lists.');

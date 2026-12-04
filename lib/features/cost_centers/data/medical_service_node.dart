@@ -12,6 +12,8 @@ abstract class MedicalServiceNode with _$MedicalServiceNode {
     required int id,
     required String name,
     String? code,
+    String? externalCode,
+    int? parentId,
     String? type,
     String? description,
     @Default(true) bool isActive,
@@ -25,6 +27,11 @@ abstract class MedicalServiceNode with _$MedicalServiceNode {
 
   bool get isProcedure => type == 'procedure';
 }
+
+/// Busca un servicio o procedimiento en un árbol de dos niveles.
+MedicalServiceNode? findService(List<MedicalServiceNode> tree, int id) => [
+  for (final service in tree) ...[service, ...service.children],
+].where((node) => node.id == id).firstOrNull;
 
 /// Tarifa de un procedimiento (`ProcedurePriceResource`).
 @freezed

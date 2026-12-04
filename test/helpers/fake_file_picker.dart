@@ -15,8 +15,14 @@ class FakeFilePicker implements FilePickerGateway {
   @override
   Future<PickedFile?> pickPhoto() async => gallery;
 
+  /// Extensiones pedidas en la última selección de archivo.
+  List<String>? requestedExtensions;
+
   @override
-  Future<PickedFile?> pickDocument() async => document;
+  Future<PickedFile?> pickDocument({List<String>? extensions}) async {
+    requestedExtensions = extensions;
+    return document;
+  }
 }
 
 /// PNG válido de 1×1 px (para pantallas que muestran la imagen).

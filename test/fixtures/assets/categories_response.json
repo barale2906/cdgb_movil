@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Categorías de activos",
+  "data": [
+    { "id": 2, "code": "BIO", "name": "Equipos biomédicos", "asset_type": "biomedical", "asset_type_label": "Equipo biomédico", "requires_maintenance": true, "description": "Equipos de prueba", "is_active": true },
+    { "id": 3, "code": "MOB", "name": "Mobiliario", "asset_type": "general", "asset_type_label": "General (mobiliario y otros)", "requires_maintenance": false, "description": null, "is_active": false }
+  ]
+}

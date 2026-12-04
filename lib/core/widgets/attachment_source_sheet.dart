@@ -6,7 +6,14 @@ import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Pregunta de dónde sale un adjunto (cámara, galería o archivo) y lo
 /// devuelve; `null` si se cancela o supera el tamaño que acepta el servidor.
-Future<PickedFile?> pickAttachment(BuildContext context, WidgetRef ref) async {
+/// Si el servidor admite más tipos que PDF e imagen, se indican en
+/// [extensions] junto con el texto de la opción en [fileLabel].
+Future<PickedFile?> pickAttachment(
+  BuildContext context,
+  WidgetRef ref, {
+  List<String>? extensions,
+  String? fileLabel,
+}) async {
   final l10n = AppLocalizations.of(context);
   final picker = ref.read(filePickerProvider);
   final choice = await showModalBottomSheet<Future<PickedFile?> Function()>(
@@ -27,8 +34,10 @@ Future<PickedFile?> pickAttachment(BuildContext context, WidgetRef ref) async {
           ),
           ListTile(
             leading: const Icon(Icons.attach_file),
-            title: Text(l10n.attachmentFile),
-            onTap: () => Navigator.of(context).pop(picker.pickDocument),
+            title: Text(fileLabel ?? l10n.attachmentFile),
+            onTap: () => Navigator.of(
+              context,
+            ).pop(() => picker.pickDocument(extensions: extensions)),
           ),
         ],
       ),

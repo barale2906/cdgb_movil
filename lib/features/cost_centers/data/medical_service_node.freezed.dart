@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MedicalServiceNode {
 
- int get id; String get name; String? get code; String? get type; String? get description; bool get isActive; List<MedicalServiceNode> get children;
+ int get id; String get name; String? get code; String? get externalCode; int? get parentId; String? get type; String? get description; bool get isActive; List<MedicalServiceNode> get children;
 /// Create a copy of MedicalServiceNode
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $MedicalServiceNodeCopyWith<MedicalServiceNode> get copyWith => _$MedicalService
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MedicalServiceNode&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.children, children));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MedicalServiceNode&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.externalCode, externalCode) || other.externalCode == externalCode)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.children, children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,type,description,isActive,const DeepCollectionEquality().hash(children));
+int get hashCode => Object.hash(runtimeType,id,name,code,externalCode,parentId,type,description,isActive,const DeepCollectionEquality().hash(children));
 
 @override
 String toString() {
-  return 'MedicalServiceNode(id: $id, name: $name, code: $code, type: $type, description: $description, isActive: $isActive, children: $children)';
+  return 'MedicalServiceNode(id: $id, name: $name, code: $code, externalCode: $externalCode, parentId: $parentId, type: $type, description: $description, isActive: $isActive, children: $children)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $MedicalServiceNodeCopyWith<$Res>  {
   factory $MedicalServiceNodeCopyWith(MedicalServiceNode value, $Res Function(MedicalServiceNode) _then) = _$MedicalServiceNodeCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? code, String? type, String? description, bool isActive, List<MedicalServiceNode> children
+ int id, String name, String? code, String? externalCode, int? parentId, String? type, String? description, bool isActive, List<MedicalServiceNode> children
 });
 
 
@@ -65,12 +65,14 @@ class _$MedicalServiceNodeCopyWithImpl<$Res>
 
 /// Create a copy of MedicalServiceNode
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? type = freezed,Object? description = freezed,Object? isActive = null,Object? children = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? externalCode = freezed,Object? parentId = freezed,Object? type = freezed,Object? description = freezed,Object? isActive = null,Object? children = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,externalCode: freezed == externalCode ? _self.externalCode : externalCode // ignore: cast_nullable_to_non_nullable
+as String?,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,children: null == children ? _self.children : children // ignore: cast_nullable_to_non_nullable
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  String? externalCode,  int? parentId,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MedicalServiceNode() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_that.isActive,_that.children);case _:
+return $default(_that.id,_that.name,_that.code,_that.externalCode,_that.parentId,_that.type,_that.description,_that.isActive,_that.children);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  String? externalCode,  int? parentId,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)  $default,) {final _that = this;
 switch (_that) {
 case _MedicalServiceNode():
-return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_that.isActive,_that.children);case _:
+return $default(_that.id,_that.name,_that.code,_that.externalCode,_that.parentId,_that.type,_that.description,_that.isActive,_that.children);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code,  String? externalCode,  int? parentId,  String? type,  String? description,  bool isActive,  List<MedicalServiceNode> children)?  $default,) {final _that = this;
 switch (_that) {
 case _MedicalServiceNode() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_that.isActive,_that.children);case _:
+return $default(_that.id,_that.name,_that.code,_that.externalCode,_that.parentId,_that.type,_that.description,_that.isActive,_that.children);case _:
   return null;
 
 }
@@ -215,12 +217,14 @@ return $default(_that.id,_that.name,_that.code,_that.type,_that.description,_tha
 @JsonSerializable()
 
 class _MedicalServiceNode extends MedicalServiceNode {
-  const _MedicalServiceNode({required this.id, required this.name, this.code, this.type, this.description, this.isActive = true, final  List<MedicalServiceNode> children = const []}): _children = children,super._();
+  const _MedicalServiceNode({required this.id, required this.name, this.code, this.externalCode, this.parentId, this.type, this.description, this.isActive = true, final  List<MedicalServiceNode> children = const []}): _children = children,super._();
   factory _MedicalServiceNode.fromJson(Map<String, dynamic> json) => _$MedicalServiceNodeFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override final  String? code;
+@override final  String? externalCode;
+@override final  int? parentId;
 @override final  String? type;
 @override final  String? description;
 @override@JsonKey() final  bool isActive;
@@ -245,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MedicalServiceNode&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._children, _children));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MedicalServiceNode&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.externalCode, externalCode) || other.externalCode == externalCode)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._children, _children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,type,description,isActive,const DeepCollectionEquality().hash(_children));
+int get hashCode => Object.hash(runtimeType,id,name,code,externalCode,parentId,type,description,isActive,const DeepCollectionEquality().hash(_children));
 
 @override
 String toString() {
-  return 'MedicalServiceNode(id: $id, name: $name, code: $code, type: $type, description: $description, isActive: $isActive, children: $children)';
+  return 'MedicalServiceNode(id: $id, name: $name, code: $code, externalCode: $externalCode, parentId: $parentId, type: $type, description: $description, isActive: $isActive, children: $children)';
 }
 
 
@@ -265,7 +269,7 @@ abstract mixin class _$MedicalServiceNodeCopyWith<$Res> implements $MedicalServi
   factory _$MedicalServiceNodeCopyWith(_MedicalServiceNode value, $Res Function(_MedicalServiceNode) _then) = __$MedicalServiceNodeCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? code, String? type, String? description, bool isActive, List<MedicalServiceNode> children
+ int id, String name, String? code, String? externalCode, int? parentId, String? type, String? description, bool isActive, List<MedicalServiceNode> children
 });
 
 
@@ -282,12 +286,14 @@ class __$MedicalServiceNodeCopyWithImpl<$Res>
 
 /// Create a copy of MedicalServiceNode
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? type = freezed,Object? description = freezed,Object? isActive = null,Object? children = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? externalCode = freezed,Object? parentId = freezed,Object? type = freezed,Object? description = freezed,Object? isActive = null,Object? children = null,}) {
   return _then(_MedicalServiceNode(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,externalCode: freezed == externalCode ? _self.externalCode : externalCode // ignore: cast_nullable_to_non_nullable
+as String?,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,children: null == children ? _self._children : children // ignore: cast_nullable_to_non_nullable

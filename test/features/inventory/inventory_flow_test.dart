@@ -196,6 +196,69 @@ void main() {
       expect(find.text('Lote L-2026-01'), findsOneWidget);
       expect(find.text('5'), findsOneWidget);
     });
+
+    testWidgets('un movimiento sin comprobante muestra sus datos', (
+      tester,
+    ) async {
+      harness.adapter.on(
+        'GET',
+        '/movements',
+        body: pagedBody([
+          {
+            'id': 7002,
+            'movement_document_id': null,
+            'movement_type': 'adjustment',
+            'quantity': 2,
+            'reason': 'Conteo físico',
+            'notes': 'Conteo físico',
+            'user_name': 'Usuario Prueba',
+            'product_name': 'Guante talla M',
+            'batch_lot_number': 'L-9',
+            'movement_date': '2026-11-20T10:00:00-05:00',
+          },
+        ]),
+      );
+      await openInventory(tester);
+      await tester.tap(find.text('Historial'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Guante talla M'));
+      await AppHarness.settle(tester);
+
+      expect(find.text('Conteo físico'), findsOneWidget);
+      expect(find.text('Usuario Prueba'), findsOneWidget);
+      expect(find.text('Notas'), findsNothing);
+    });
+
+    testWidgets('un movimiento con comprobante lo abre', (tester) async {
+      harness.adapter.on(
+        'GET',
+        '/movement-documents/900',
+        body: fixture('inventory/document_response.json'),
+      );
+      harness.adapter.on(
+        'GET',
+        '/movements',
+        body: pagedBody([
+          {
+            'id': 5001,
+            'movement_document_id': 900,
+            'movement_type': 'exit',
+            'quantity': 5,
+            'product_name': 'Guante talla M',
+          },
+        ]),
+      );
+      await openInventory(tester);
+      await tester.tap(find.text('Historial'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Guante talla M'));
+      await AppHarness.settle(tester);
+
+      expect(
+        harness.adapter.callsTo('GET', '/movement-documents/900'),
+        hasLength(1),
+      );
+    });
   });
 
   group('escáner', () {

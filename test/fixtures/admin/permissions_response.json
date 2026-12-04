@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "message": "Listado de permisos",
+  "data": {
+    "usuarios": [
+      { "id": 1, "name": "usuarios.ver", "guard_name": "web" },
+      { "id": 2, "name": "usuarios.crear", "guard_name": "web" }
+    ],
+    "generic-products": [
+      { "id": 21, "name": "generic-products.ver", "guard_name": "web" },
+      { "id": 25, "name": "generic-products.barcode", "guard_name": "web" }
+    ]
+  }
+}

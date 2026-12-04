@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Plantillas clínicas",
+  "data": [
+    { "id": 1, "medical_service_id": 3, "medical_service_name": "Curaciones simples", "title": "Evolución de curación", "content": "<p><strong>Herida</strong> limpia.</p>", "is_active": true },
+    { "id": 2, "medical_service_id": 5, "medical_service_name": "Sutura simple", "title": "Evolución de sutura", "content": "<p>Sin novedad.</p>", "is_active": false }
+  ]
+}

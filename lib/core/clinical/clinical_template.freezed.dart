@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ClinicalTemplate {
 
- int get id; String get content; int? get medicalServiceId; String? get title;
+ int get id; String get content; int? get medicalServiceId; String? get medicalServiceName; String? get title; bool get isActive;
 /// Create a copy of ClinicalTemplate
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ClinicalTemplateCopyWith<ClinicalTemplate> get copyWith => _$ClinicalTemplateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClinicalTemplate&&(identical(other.id, id) || other.id == id)&&(identical(other.content, content) || other.content == content)&&(identical(other.medicalServiceId, medicalServiceId) || other.medicalServiceId == medicalServiceId)&&(identical(other.title, title) || other.title == title));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClinicalTemplate&&(identical(other.id, id) || other.id == id)&&(identical(other.content, content) || other.content == content)&&(identical(other.medicalServiceId, medicalServiceId) || other.medicalServiceId == medicalServiceId)&&(identical(other.medicalServiceName, medicalServiceName) || other.medicalServiceName == medicalServiceName)&&(identical(other.title, title) || other.title == title)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,content,medicalServiceId,title);
+int get hashCode => Object.hash(runtimeType,id,content,medicalServiceId,medicalServiceName,title,isActive);
 
 @override
 String toString() {
-  return 'ClinicalTemplate(id: $id, content: $content, medicalServiceId: $medicalServiceId, title: $title)';
+  return 'ClinicalTemplate(id: $id, content: $content, medicalServiceId: $medicalServiceId, medicalServiceName: $medicalServiceName, title: $title, isActive: $isActive)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ClinicalTemplateCopyWith<$Res>  {
   factory $ClinicalTemplateCopyWith(ClinicalTemplate value, $Res Function(ClinicalTemplate) _then) = _$ClinicalTemplateCopyWithImpl;
 @useResult
 $Res call({
- int id, String content, int? medicalServiceId, String? title
+ int id, String content, int? medicalServiceId, String? medicalServiceName, String? title, bool isActive
 });
 
 
@@ -65,13 +65,15 @@ class _$ClinicalTemplateCopyWithImpl<$Res>
 
 /// Create a copy of ClinicalTemplate
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? content = null,Object? medicalServiceId = freezed,Object? title = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? content = null,Object? medicalServiceId = freezed,Object? medicalServiceName = freezed,Object? title = freezed,Object? isActive = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String,medicalServiceId: freezed == medicalServiceId ? _self.medicalServiceId : medicalServiceId // ignore: cast_nullable_to_non_nullable
-as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String?,
+as int?,medicalServiceName: freezed == medicalServiceName ? _self.medicalServiceName : medicalServiceName // ignore: cast_nullable_to_non_nullable
+as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -156,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String content,  int? medicalServiceId,  String? title)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String content,  int? medicalServiceId,  String? medicalServiceName,  String? title,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ClinicalTemplate() when $default != null:
-return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case _:
+return $default(_that.id,_that.content,_that.medicalServiceId,_that.medicalServiceName,_that.title,_that.isActive);case _:
   return orElse();
 
 }
@@ -177,10 +179,10 @@ return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String content,  int? medicalServiceId,  String? title)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String content,  int? medicalServiceId,  String? medicalServiceName,  String? title,  bool isActive)  $default,) {final _that = this;
 switch (_that) {
 case _ClinicalTemplate():
-return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case _:
+return $default(_that.id,_that.content,_that.medicalServiceId,_that.medicalServiceName,_that.title,_that.isActive);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +199,10 @@ return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String content,  int? medicalServiceId,  String? title)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String content,  int? medicalServiceId,  String? medicalServiceName,  String? title,  bool isActive)?  $default,) {final _that = this;
 switch (_that) {
 case _ClinicalTemplate() when $default != null:
-return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case _:
+return $default(_that.id,_that.content,_that.medicalServiceId,_that.medicalServiceName,_that.title,_that.isActive);case _:
   return null;
 
 }
@@ -212,13 +214,15 @@ return $default(_that.id,_that.content,_that.medicalServiceId,_that.title);case 
 @JsonSerializable()
 
 class _ClinicalTemplate implements ClinicalTemplate {
-  const _ClinicalTemplate({required this.id, required this.content, this.medicalServiceId, this.title});
+  const _ClinicalTemplate({required this.id, required this.content, this.medicalServiceId, this.medicalServiceName, this.title, this.isActive = true});
   factory _ClinicalTemplate.fromJson(Map<String, dynamic> json) => _$ClinicalTemplateFromJson(json);
 
 @override final  int id;
 @override final  String content;
 @override final  int? medicalServiceId;
+@override final  String? medicalServiceName;
 @override final  String? title;
+@override@JsonKey() final  bool isActive;
 
 /// Create a copy of ClinicalTemplate
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +237,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClinicalTemplate&&(identical(other.id, id) || other.id == id)&&(identical(other.content, content) || other.content == content)&&(identical(other.medicalServiceId, medicalServiceId) || other.medicalServiceId == medicalServiceId)&&(identical(other.title, title) || other.title == title));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClinicalTemplate&&(identical(other.id, id) || other.id == id)&&(identical(other.content, content) || other.content == content)&&(identical(other.medicalServiceId, medicalServiceId) || other.medicalServiceId == medicalServiceId)&&(identical(other.medicalServiceName, medicalServiceName) || other.medicalServiceName == medicalServiceName)&&(identical(other.title, title) || other.title == title)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,content,medicalServiceId,title);
+int get hashCode => Object.hash(runtimeType,id,content,medicalServiceId,medicalServiceName,title,isActive);
 
 @override
 String toString() {
-  return 'ClinicalTemplate(id: $id, content: $content, medicalServiceId: $medicalServiceId, title: $title)';
+  return 'ClinicalTemplate(id: $id, content: $content, medicalServiceId: $medicalServiceId, medicalServiceName: $medicalServiceName, title: $title, isActive: $isActive)';
 }
 
 
@@ -253,7 +257,7 @@ abstract mixin class _$ClinicalTemplateCopyWith<$Res> implements $ClinicalTempla
   factory _$ClinicalTemplateCopyWith(_ClinicalTemplate value, $Res Function(_ClinicalTemplate) _then) = __$ClinicalTemplateCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String content, int? medicalServiceId, String? title
+ int id, String content, int? medicalServiceId, String? medicalServiceName, String? title, bool isActive
 });
 
 
@@ -270,13 +274,15 @@ class __$ClinicalTemplateCopyWithImpl<$Res>
 
 /// Create a copy of ClinicalTemplate
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? content = null,Object? medicalServiceId = freezed,Object? title = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? content = null,Object? medicalServiceId = freezed,Object? medicalServiceName = freezed,Object? title = freezed,Object? isActive = null,}) {
   return _then(_ClinicalTemplate(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String,medicalServiceId: freezed == medicalServiceId ? _self.medicalServiceId : medicalServiceId // ignore: cast_nullable_to_non_nullable
-as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String?,
+as int?,medicalServiceName: freezed == medicalServiceName ? _self.medicalServiceName : medicalServiceName // ignore: cast_nullable_to_non_nullable
+as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

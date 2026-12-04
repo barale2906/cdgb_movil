@@ -7,6 +7,7 @@ import 'package:sga_bojanini/features/monitoring/presentation/control_chart_page
 import 'package:sga_bojanini/features/monitoring/presentation/sensor_detail_page.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/sensor_form_page.dart';
 import 'package:sga_bojanini/features/monitoring/presentation/sensor_paths.dart';
+import 'package:sga_bojanini/features/monitoring/presentation/sensor_users_page.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 
 /// Monitoreo: equipos (alta y edición), detalle, calibraciones, control
@@ -27,6 +28,11 @@ List<GoRoute> monitoringRoutes(Ref ref) {
           path: 'edit',
           redirect: requiresAll(ref, editSensorPermissions),
           builder: (_, state) => SensorFormPage(sensorId: routeId(state)),
+        ),
+        GoRoute(
+          path: 'users',
+          redirect: requiresAll(ref, sensorUsersPermissions),
+          builder: (_, state) => SensorUsersPage(sensorId: routeId(state)),
         ),
         GoRoute(
           path: 'calibrations',

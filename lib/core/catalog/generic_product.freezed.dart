@@ -553,7 +553,7 @@ as String?,
 /// @nodoc
 mixin _$ClassificationRef {
 
- int get id; String get name; String? get code;
+ int get id; String get name; String? get code; bool get hasSanitaryRegistration;
 /// Create a copy of ClassificationRef
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -566,16 +566,16 @@ $ClassificationRefCopyWith<ClassificationRef> get copyWith => _$ClassificationRe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClassificationRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClassificationRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.hasSanitaryRegistration, hasSanitaryRegistration) || other.hasSanitaryRegistration == hasSanitaryRegistration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code);
+int get hashCode => Object.hash(runtimeType,id,name,code,hasSanitaryRegistration);
 
 @override
 String toString() {
-  return 'ClassificationRef(id: $id, name: $name, code: $code)';
+  return 'ClassificationRef(id: $id, name: $name, code: $code, hasSanitaryRegistration: $hasSanitaryRegistration)';
 }
 
 
@@ -586,7 +586,7 @@ abstract mixin class $ClassificationRefCopyWith<$Res>  {
   factory $ClassificationRefCopyWith(ClassificationRef value, $Res Function(ClassificationRef) _then) = _$ClassificationRefCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? code
+ int id, String name, String? code, bool hasSanitaryRegistration
 });
 
 
@@ -603,12 +603,13 @@ class _$ClassificationRefCopyWithImpl<$Res>
 
 /// Create a copy of ClassificationRef
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? hasSanitaryRegistration = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,hasSanitaryRegistration: null == hasSanitaryRegistration ? _self.hasSanitaryRegistration : hasSanitaryRegistration // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -693,10 +694,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  bool hasSanitaryRegistration)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ClassificationRef() when $default != null:
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.hasSanitaryRegistration);case _:
   return orElse();
 
 }
@@ -714,10 +715,10 @@ return $default(_that.id,_that.name,_that.code);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  bool hasSanitaryRegistration)  $default,) {final _that = this;
 switch (_that) {
 case _ClassificationRef():
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.hasSanitaryRegistration);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -734,10 +735,10 @@ return $default(_that.id,_that.name,_that.code);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code,  bool hasSanitaryRegistration)?  $default,) {final _that = this;
 switch (_that) {
 case _ClassificationRef() when $default != null:
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.hasSanitaryRegistration);case _:
   return null;
 
 }
@@ -749,12 +750,13 @@ return $default(_that.id,_that.name,_that.code);case _:
 @JsonSerializable()
 
 class _ClassificationRef implements ClassificationRef {
-  const _ClassificationRef({required this.id, required this.name, this.code});
+  const _ClassificationRef({required this.id, required this.name, this.code, this.hasSanitaryRegistration = false});
   factory _ClassificationRef.fromJson(Map<String, dynamic> json) => _$ClassificationRefFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override final  String? code;
+@override@JsonKey() final  bool hasSanitaryRegistration;
 
 /// Create a copy of ClassificationRef
 /// with the given fields replaced by the non-null parameter values.
@@ -769,16 +771,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClassificationRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClassificationRef&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.hasSanitaryRegistration, hasSanitaryRegistration) || other.hasSanitaryRegistration == hasSanitaryRegistration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code);
+int get hashCode => Object.hash(runtimeType,id,name,code,hasSanitaryRegistration);
 
 @override
 String toString() {
-  return 'ClassificationRef(id: $id, name: $name, code: $code)';
+  return 'ClassificationRef(id: $id, name: $name, code: $code, hasSanitaryRegistration: $hasSanitaryRegistration)';
 }
 
 
@@ -789,7 +791,7 @@ abstract mixin class _$ClassificationRefCopyWith<$Res> implements $Classificatio
   factory _$ClassificationRefCopyWith(_ClassificationRef value, $Res Function(_ClassificationRef) _then) = __$ClassificationRefCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? code
+ int id, String name, String? code, bool hasSanitaryRegistration
 });
 
 
@@ -806,12 +808,13 @@ class __$ClassificationRefCopyWithImpl<$Res>
 
 /// Create a copy of ClassificationRef
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? hasSanitaryRegistration = null,}) {
   return _then(_ClassificationRef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,hasSanitaryRegistration: null == hasSanitaryRegistration ? _self.hasSanitaryRegistration : hasSanitaryRegistration // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -1097,7 +1100,7 @@ as bool,
 /// @nodoc
 mixin _$ProductVariant {
 
- int get id; String? get labBrand; String? get brandSku; String? get commercialPresentation; String? get serieReference; String? get riskLevel; bool get isActive; List<SanitaryRegistration> get sanitaryRegistrations;
+ int get id; String? get labBrand; String? get brandSku; String? get commercialPresentation; String? get serieReference; String? get usefulLife; String? get riskLevel; bool get isActive; List<SanitaryRegistration> get sanitaryRegistrations;
 /// Create a copy of ProductVariant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1110,16 +1113,16 @@ $ProductVariantCopyWith<ProductVariant> get copyWith => _$ProductVariantCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductVariant&&(identical(other.id, id) || other.id == id)&&(identical(other.labBrand, labBrand) || other.labBrand == labBrand)&&(identical(other.brandSku, brandSku) || other.brandSku == brandSku)&&(identical(other.commercialPresentation, commercialPresentation) || other.commercialPresentation == commercialPresentation)&&(identical(other.serieReference, serieReference) || other.serieReference == serieReference)&&(identical(other.riskLevel, riskLevel) || other.riskLevel == riskLevel)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.sanitaryRegistrations, sanitaryRegistrations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductVariant&&(identical(other.id, id) || other.id == id)&&(identical(other.labBrand, labBrand) || other.labBrand == labBrand)&&(identical(other.brandSku, brandSku) || other.brandSku == brandSku)&&(identical(other.commercialPresentation, commercialPresentation) || other.commercialPresentation == commercialPresentation)&&(identical(other.serieReference, serieReference) || other.serieReference == serieReference)&&(identical(other.usefulLife, usefulLife) || other.usefulLife == usefulLife)&&(identical(other.riskLevel, riskLevel) || other.riskLevel == riskLevel)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.sanitaryRegistrations, sanitaryRegistrations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,labBrand,brandSku,commercialPresentation,serieReference,riskLevel,isActive,const DeepCollectionEquality().hash(sanitaryRegistrations));
+int get hashCode => Object.hash(runtimeType,id,labBrand,brandSku,commercialPresentation,serieReference,usefulLife,riskLevel,isActive,const DeepCollectionEquality().hash(sanitaryRegistrations));
 
 @override
 String toString() {
-  return 'ProductVariant(id: $id, labBrand: $labBrand, brandSku: $brandSku, commercialPresentation: $commercialPresentation, serieReference: $serieReference, riskLevel: $riskLevel, isActive: $isActive, sanitaryRegistrations: $sanitaryRegistrations)';
+  return 'ProductVariant(id: $id, labBrand: $labBrand, brandSku: $brandSku, commercialPresentation: $commercialPresentation, serieReference: $serieReference, usefulLife: $usefulLife, riskLevel: $riskLevel, isActive: $isActive, sanitaryRegistrations: $sanitaryRegistrations)';
 }
 
 
@@ -1130,7 +1133,7 @@ abstract mixin class $ProductVariantCopyWith<$Res>  {
   factory $ProductVariantCopyWith(ProductVariant value, $Res Function(ProductVariant) _then) = _$ProductVariantCopyWithImpl;
 @useResult
 $Res call({
- int id, String? labBrand, String? brandSku, String? commercialPresentation, String? serieReference, String? riskLevel, bool isActive, List<SanitaryRegistration> sanitaryRegistrations
+ int id, String? labBrand, String? brandSku, String? commercialPresentation, String? serieReference, String? usefulLife, String? riskLevel, bool isActive, List<SanitaryRegistration> sanitaryRegistrations
 });
 
 
@@ -1147,13 +1150,14 @@ class _$ProductVariantCopyWithImpl<$Res>
 
 /// Create a copy of ProductVariant
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? labBrand = freezed,Object? brandSku = freezed,Object? commercialPresentation = freezed,Object? serieReference = freezed,Object? riskLevel = freezed,Object? isActive = null,Object? sanitaryRegistrations = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? labBrand = freezed,Object? brandSku = freezed,Object? commercialPresentation = freezed,Object? serieReference = freezed,Object? usefulLife = freezed,Object? riskLevel = freezed,Object? isActive = null,Object? sanitaryRegistrations = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,labBrand: freezed == labBrand ? _self.labBrand : labBrand // ignore: cast_nullable_to_non_nullable
 as String?,brandSku: freezed == brandSku ? _self.brandSku : brandSku // ignore: cast_nullable_to_non_nullable
 as String?,commercialPresentation: freezed == commercialPresentation ? _self.commercialPresentation : commercialPresentation // ignore: cast_nullable_to_non_nullable
 as String?,serieReference: freezed == serieReference ? _self.serieReference : serieReference // ignore: cast_nullable_to_non_nullable
+as String?,usefulLife: freezed == usefulLife ? _self.usefulLife : usefulLife // ignore: cast_nullable_to_non_nullable
 as String?,riskLevel: freezed == riskLevel ? _self.riskLevel : riskLevel // ignore: cast_nullable_to_non_nullable
 as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,sanitaryRegistrations: null == sanitaryRegistrations ? _self.sanitaryRegistrations : sanitaryRegistrations // ignore: cast_nullable_to_non_nullable
@@ -1242,10 +1246,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? usefulLife,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductVariant() when $default != null:
-return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
+return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.usefulLife,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
   return orElse();
 
 }
@@ -1263,10 +1267,10 @@ return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? usefulLife,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)  $default,) {final _that = this;
 switch (_that) {
 case _ProductVariant():
-return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
+return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.usefulLife,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1283,10 +1287,10 @@ return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? labBrand,  String? brandSku,  String? commercialPresentation,  String? serieReference,  String? usefulLife,  String? riskLevel,  bool isActive,  List<SanitaryRegistration> sanitaryRegistrations)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductVariant() when $default != null:
-return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
+return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentation,_that.serieReference,_that.usefulLife,_that.riskLevel,_that.isActive,_that.sanitaryRegistrations);case _:
   return null;
 
 }
@@ -1298,7 +1302,7 @@ return $default(_that.id,_that.labBrand,_that.brandSku,_that.commercialPresentat
 @JsonSerializable()
 
 class _ProductVariant implements ProductVariant {
-  const _ProductVariant({required this.id, this.labBrand, this.brandSku, this.commercialPresentation, this.serieReference, this.riskLevel, this.isActive = true, final  List<SanitaryRegistration> sanitaryRegistrations = const []}): _sanitaryRegistrations = sanitaryRegistrations;
+  const _ProductVariant({required this.id, this.labBrand, this.brandSku, this.commercialPresentation, this.serieReference, this.usefulLife, this.riskLevel, this.isActive = true, final  List<SanitaryRegistration> sanitaryRegistrations = const []}): _sanitaryRegistrations = sanitaryRegistrations;
   factory _ProductVariant.fromJson(Map<String, dynamic> json) => _$ProductVariantFromJson(json);
 
 @override final  int id;
@@ -1306,6 +1310,7 @@ class _ProductVariant implements ProductVariant {
 @override final  String? brandSku;
 @override final  String? commercialPresentation;
 @override final  String? serieReference;
+@override final  String? usefulLife;
 @override final  String? riskLevel;
 @override@JsonKey() final  bool isActive;
  final  List<SanitaryRegistration> _sanitaryRegistrations;
@@ -1329,16 +1334,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductVariant&&(identical(other.id, id) || other.id == id)&&(identical(other.labBrand, labBrand) || other.labBrand == labBrand)&&(identical(other.brandSku, brandSku) || other.brandSku == brandSku)&&(identical(other.commercialPresentation, commercialPresentation) || other.commercialPresentation == commercialPresentation)&&(identical(other.serieReference, serieReference) || other.serieReference == serieReference)&&(identical(other.riskLevel, riskLevel) || other.riskLevel == riskLevel)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._sanitaryRegistrations, _sanitaryRegistrations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductVariant&&(identical(other.id, id) || other.id == id)&&(identical(other.labBrand, labBrand) || other.labBrand == labBrand)&&(identical(other.brandSku, brandSku) || other.brandSku == brandSku)&&(identical(other.commercialPresentation, commercialPresentation) || other.commercialPresentation == commercialPresentation)&&(identical(other.serieReference, serieReference) || other.serieReference == serieReference)&&(identical(other.usefulLife, usefulLife) || other.usefulLife == usefulLife)&&(identical(other.riskLevel, riskLevel) || other.riskLevel == riskLevel)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._sanitaryRegistrations, _sanitaryRegistrations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,labBrand,brandSku,commercialPresentation,serieReference,riskLevel,isActive,const DeepCollectionEquality().hash(_sanitaryRegistrations));
+int get hashCode => Object.hash(runtimeType,id,labBrand,brandSku,commercialPresentation,serieReference,usefulLife,riskLevel,isActive,const DeepCollectionEquality().hash(_sanitaryRegistrations));
 
 @override
 String toString() {
-  return 'ProductVariant(id: $id, labBrand: $labBrand, brandSku: $brandSku, commercialPresentation: $commercialPresentation, serieReference: $serieReference, riskLevel: $riskLevel, isActive: $isActive, sanitaryRegistrations: $sanitaryRegistrations)';
+  return 'ProductVariant(id: $id, labBrand: $labBrand, brandSku: $brandSku, commercialPresentation: $commercialPresentation, serieReference: $serieReference, usefulLife: $usefulLife, riskLevel: $riskLevel, isActive: $isActive, sanitaryRegistrations: $sanitaryRegistrations)';
 }
 
 
@@ -1349,7 +1354,7 @@ abstract mixin class _$ProductVariantCopyWith<$Res> implements $ProductVariantCo
   factory _$ProductVariantCopyWith(_ProductVariant value, $Res Function(_ProductVariant) _then) = __$ProductVariantCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? labBrand, String? brandSku, String? commercialPresentation, String? serieReference, String? riskLevel, bool isActive, List<SanitaryRegistration> sanitaryRegistrations
+ int id, String? labBrand, String? brandSku, String? commercialPresentation, String? serieReference, String? usefulLife, String? riskLevel, bool isActive, List<SanitaryRegistration> sanitaryRegistrations
 });
 
 
@@ -1366,13 +1371,14 @@ class __$ProductVariantCopyWithImpl<$Res>
 
 /// Create a copy of ProductVariant
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? labBrand = freezed,Object? brandSku = freezed,Object? commercialPresentation = freezed,Object? serieReference = freezed,Object? riskLevel = freezed,Object? isActive = null,Object? sanitaryRegistrations = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? labBrand = freezed,Object? brandSku = freezed,Object? commercialPresentation = freezed,Object? serieReference = freezed,Object? usefulLife = freezed,Object? riskLevel = freezed,Object? isActive = null,Object? sanitaryRegistrations = null,}) {
   return _then(_ProductVariant(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,labBrand: freezed == labBrand ? _self.labBrand : labBrand // ignore: cast_nullable_to_non_nullable
 as String?,brandSku: freezed == brandSku ? _self.brandSku : brandSku // ignore: cast_nullable_to_non_nullable
 as String?,commercialPresentation: freezed == commercialPresentation ? _self.commercialPresentation : commercialPresentation // ignore: cast_nullable_to_non_nullable
 as String?,serieReference: freezed == serieReference ? _self.serieReference : serieReference // ignore: cast_nullable_to_non_nullable
+as String?,usefulLife: freezed == usefulLife ? _self.usefulLife : usefulLife // ignore: cast_nullable_to_non_nullable
 as String?,riskLevel: freezed == riskLevel ? _self.riskLevel : riskLevel // ignore: cast_nullable_to_non_nullable
 as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,sanitaryRegistrations: null == sanitaryRegistrations ? _self._sanitaryRegistrations : sanitaryRegistrations // ignore: cast_nullable_to_non_nullable
@@ -1656,7 +1662,7 @@ as String?,
 /// @nodoc
 mixin _$KitComponent {
 
- int get id;@DoubleConverter() double? get quantityPerKit; KitComponentProduct? get component;
+ int get id; int? get componentGenericId;@DoubleConverter() double? get quantityPerKit; int? get sortOrder; String? get notes; KitComponentProduct? get component;
 /// Create a copy of KitComponent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1669,16 +1675,16 @@ $KitComponentCopyWith<KitComponent> get copyWith => _$KitComponentCopyWithImpl<K
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitComponent&&(identical(other.id, id) || other.id == id)&&(identical(other.quantityPerKit, quantityPerKit) || other.quantityPerKit == quantityPerKit)&&(identical(other.component, component) || other.component == component));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitComponent&&(identical(other.id, id) || other.id == id)&&(identical(other.componentGenericId, componentGenericId) || other.componentGenericId == componentGenericId)&&(identical(other.quantityPerKit, quantityPerKit) || other.quantityPerKit == quantityPerKit)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.component, component) || other.component == component));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,quantityPerKit,component);
+int get hashCode => Object.hash(runtimeType,id,componentGenericId,quantityPerKit,sortOrder,notes,component);
 
 @override
 String toString() {
-  return 'KitComponent(id: $id, quantityPerKit: $quantityPerKit, component: $component)';
+  return 'KitComponent(id: $id, componentGenericId: $componentGenericId, quantityPerKit: $quantityPerKit, sortOrder: $sortOrder, notes: $notes, component: $component)';
 }
 
 
@@ -1689,7 +1695,7 @@ abstract mixin class $KitComponentCopyWith<$Res>  {
   factory $KitComponentCopyWith(KitComponent value, $Res Function(KitComponent) _then) = _$KitComponentCopyWithImpl;
 @useResult
 $Res call({
- int id,@DoubleConverter() double? quantityPerKit, KitComponentProduct? component
+ int id, int? componentGenericId,@DoubleConverter() double? quantityPerKit, int? sortOrder, String? notes, KitComponentProduct? component
 });
 
 
@@ -1706,11 +1712,14 @@ class _$KitComponentCopyWithImpl<$Res>
 
 /// Create a copy of KitComponent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? quantityPerKit = freezed,Object? component = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? componentGenericId = freezed,Object? quantityPerKit = freezed,Object? sortOrder = freezed,Object? notes = freezed,Object? component = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,quantityPerKit: freezed == quantityPerKit ? _self.quantityPerKit : quantityPerKit // ignore: cast_nullable_to_non_nullable
-as double?,component: freezed == component ? _self.component : component // ignore: cast_nullable_to_non_nullable
+as int,componentGenericId: freezed == componentGenericId ? _self.componentGenericId : componentGenericId // ignore: cast_nullable_to_non_nullable
+as int?,quantityPerKit: freezed == quantityPerKit ? _self.quantityPerKit : quantityPerKit // ignore: cast_nullable_to_non_nullable
+as double?,sortOrder: freezed == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,component: freezed == component ? _self.component : component // ignore: cast_nullable_to_non_nullable
 as KitComponentProduct?,
   ));
 }
@@ -1808,10 +1817,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @DoubleConverter()  double? quantityPerKit,  KitComponentProduct? component)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? componentGenericId, @DoubleConverter()  double? quantityPerKit,  int? sortOrder,  String? notes,  KitComponentProduct? component)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _KitComponent() when $default != null:
-return $default(_that.id,_that.quantityPerKit,_that.component);case _:
+return $default(_that.id,_that.componentGenericId,_that.quantityPerKit,_that.sortOrder,_that.notes,_that.component);case _:
   return orElse();
 
 }
@@ -1829,10 +1838,10 @@ return $default(_that.id,_that.quantityPerKit,_that.component);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @DoubleConverter()  double? quantityPerKit,  KitComponentProduct? component)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? componentGenericId, @DoubleConverter()  double? quantityPerKit,  int? sortOrder,  String? notes,  KitComponentProduct? component)  $default,) {final _that = this;
 switch (_that) {
 case _KitComponent():
-return $default(_that.id,_that.quantityPerKit,_that.component);case _:
+return $default(_that.id,_that.componentGenericId,_that.quantityPerKit,_that.sortOrder,_that.notes,_that.component);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1849,10 +1858,10 @@ return $default(_that.id,_that.quantityPerKit,_that.component);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @DoubleConverter()  double? quantityPerKit,  KitComponentProduct? component)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? componentGenericId, @DoubleConverter()  double? quantityPerKit,  int? sortOrder,  String? notes,  KitComponentProduct? component)?  $default,) {final _that = this;
 switch (_that) {
 case _KitComponent() when $default != null:
-return $default(_that.id,_that.quantityPerKit,_that.component);case _:
+return $default(_that.id,_that.componentGenericId,_that.quantityPerKit,_that.sortOrder,_that.notes,_that.component);case _:
   return null;
 
 }
@@ -1864,11 +1873,14 @@ return $default(_that.id,_that.quantityPerKit,_that.component);case _:
 @JsonSerializable()
 
 class _KitComponent implements KitComponent {
-  const _KitComponent({required this.id, @DoubleConverter() this.quantityPerKit, this.component});
+  const _KitComponent({required this.id, this.componentGenericId, @DoubleConverter() this.quantityPerKit, this.sortOrder, this.notes, this.component});
   factory _KitComponent.fromJson(Map<String, dynamic> json) => _$KitComponentFromJson(json);
 
 @override final  int id;
+@override final  int? componentGenericId;
 @override@DoubleConverter() final  double? quantityPerKit;
+@override final  int? sortOrder;
+@override final  String? notes;
 @override final  KitComponentProduct? component;
 
 /// Create a copy of KitComponent
@@ -1884,16 +1896,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _KitComponent&&(identical(other.id, id) || other.id == id)&&(identical(other.quantityPerKit, quantityPerKit) || other.quantityPerKit == quantityPerKit)&&(identical(other.component, component) || other.component == component));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _KitComponent&&(identical(other.id, id) || other.id == id)&&(identical(other.componentGenericId, componentGenericId) || other.componentGenericId == componentGenericId)&&(identical(other.quantityPerKit, quantityPerKit) || other.quantityPerKit == quantityPerKit)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.component, component) || other.component == component));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,quantityPerKit,component);
+int get hashCode => Object.hash(runtimeType,id,componentGenericId,quantityPerKit,sortOrder,notes,component);
 
 @override
 String toString() {
-  return 'KitComponent(id: $id, quantityPerKit: $quantityPerKit, component: $component)';
+  return 'KitComponent(id: $id, componentGenericId: $componentGenericId, quantityPerKit: $quantityPerKit, sortOrder: $sortOrder, notes: $notes, component: $component)';
 }
 
 
@@ -1904,7 +1916,7 @@ abstract mixin class _$KitComponentCopyWith<$Res> implements $KitComponentCopyWi
   factory _$KitComponentCopyWith(_KitComponent value, $Res Function(_KitComponent) _then) = __$KitComponentCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@DoubleConverter() double? quantityPerKit, KitComponentProduct? component
+ int id, int? componentGenericId,@DoubleConverter() double? quantityPerKit, int? sortOrder, String? notes, KitComponentProduct? component
 });
 
 
@@ -1921,11 +1933,14 @@ class __$KitComponentCopyWithImpl<$Res>
 
 /// Create a copy of KitComponent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? quantityPerKit = freezed,Object? component = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? componentGenericId = freezed,Object? quantityPerKit = freezed,Object? sortOrder = freezed,Object? notes = freezed,Object? component = freezed,}) {
   return _then(_KitComponent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,quantityPerKit: freezed == quantityPerKit ? _self.quantityPerKit : quantityPerKit // ignore: cast_nullable_to_non_nullable
-as double?,component: freezed == component ? _self.component : component // ignore: cast_nullable_to_non_nullable
+as int,componentGenericId: freezed == componentGenericId ? _self.componentGenericId : componentGenericId // ignore: cast_nullable_to_non_nullable
+as int?,quantityPerKit: freezed == quantityPerKit ? _self.quantityPerKit : quantityPerKit // ignore: cast_nullable_to_non_nullable
+as double?,sortOrder: freezed == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,component: freezed == component ? _self.component : component // ignore: cast_nullable_to_non_nullable
 as KitComponentProduct?,
   ));
 }
@@ -1949,7 +1964,7 @@ $KitComponentProductCopyWith<$Res>? get component {
 /// @nodoc
 mixin _$GenericProduct {
 
- int get id; String get name;@ProductTypeConverter() ProductType get productType; String? get barcode; String? get description; String? get concentration; String? get pharmaceuticalForm; bool get requiresColdChain;@DoubleConverter() double? get minStock;@DoubleConverter() double? get maxStock;@DoubleConverter() double? get reorderPoint;@DoubleConverter() double? get reorderQuantity; bool get isActive; CategoryRef? get category; UnitRef? get baseUnit; ClassificationRef? get classification; List<ProductVariant> get variants; List<KitComponent> get components;
+ int get id; String get name;@ProductTypeConverter() ProductType get productType; String? get barcode; String? get description; String? get concentration; String? get pharmaceuticalForm; bool get requiresColdChain;@DoubleConverter() double? get volumeCm3;@DoubleConverter() double? get weightKg;@DoubleConverter() double? get minStock;@DoubleConverter() double? get maxStock;@DoubleConverter() double? get reorderPoint;@DoubleConverter() double? get reorderQuantity; bool get isActive; CategoryRef? get category; UnitRef? get baseUnit; ClassificationRef? get classification; List<ProductVariant> get variants; List<KitComponent> get components;
 /// Create a copy of GenericProduct
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1962,16 +1977,16 @@ $GenericProductCopyWith<GenericProduct> get copyWith => _$GenericProductCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GenericProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.productType, productType) || other.productType == productType)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.description, description) || other.description == description)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.pharmaceuticalForm, pharmaceuticalForm) || other.pharmaceuticalForm == pharmaceuticalForm)&&(identical(other.requiresColdChain, requiresColdChain) || other.requiresColdChain == requiresColdChain)&&(identical(other.minStock, minStock) || other.minStock == minStock)&&(identical(other.maxStock, maxStock) || other.maxStock == maxStock)&&(identical(other.reorderPoint, reorderPoint) || other.reorderPoint == reorderPoint)&&(identical(other.reorderQuantity, reorderQuantity) || other.reorderQuantity == reorderQuantity)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.category, category) || other.category == category)&&(identical(other.baseUnit, baseUnit) || other.baseUnit == baseUnit)&&(identical(other.classification, classification) || other.classification == classification)&&const DeepCollectionEquality().equals(other.variants, variants)&&const DeepCollectionEquality().equals(other.components, components));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GenericProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.productType, productType) || other.productType == productType)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.description, description) || other.description == description)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.pharmaceuticalForm, pharmaceuticalForm) || other.pharmaceuticalForm == pharmaceuticalForm)&&(identical(other.requiresColdChain, requiresColdChain) || other.requiresColdChain == requiresColdChain)&&(identical(other.volumeCm3, volumeCm3) || other.volumeCm3 == volumeCm3)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&(identical(other.minStock, minStock) || other.minStock == minStock)&&(identical(other.maxStock, maxStock) || other.maxStock == maxStock)&&(identical(other.reorderPoint, reorderPoint) || other.reorderPoint == reorderPoint)&&(identical(other.reorderQuantity, reorderQuantity) || other.reorderQuantity == reorderQuantity)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.category, category) || other.category == category)&&(identical(other.baseUnit, baseUnit) || other.baseUnit == baseUnit)&&(identical(other.classification, classification) || other.classification == classification)&&const DeepCollectionEquality().equals(other.variants, variants)&&const DeepCollectionEquality().equals(other.components, components));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,productType,barcode,description,concentration,pharmaceuticalForm,requiresColdChain,minStock,maxStock,reorderPoint,reorderQuantity,isActive,category,baseUnit,classification,const DeepCollectionEquality().hash(variants),const DeepCollectionEquality().hash(components));
+int get hashCode => Object.hashAll([runtimeType,id,name,productType,barcode,description,concentration,pharmaceuticalForm,requiresColdChain,volumeCm3,weightKg,minStock,maxStock,reorderPoint,reorderQuantity,isActive,category,baseUnit,classification,const DeepCollectionEquality().hash(variants),const DeepCollectionEquality().hash(components)]);
 
 @override
 String toString() {
-  return 'GenericProduct(id: $id, name: $name, productType: $productType, barcode: $barcode, description: $description, concentration: $concentration, pharmaceuticalForm: $pharmaceuticalForm, requiresColdChain: $requiresColdChain, minStock: $minStock, maxStock: $maxStock, reorderPoint: $reorderPoint, reorderQuantity: $reorderQuantity, isActive: $isActive, category: $category, baseUnit: $baseUnit, classification: $classification, variants: $variants, components: $components)';
+  return 'GenericProduct(id: $id, name: $name, productType: $productType, barcode: $barcode, description: $description, concentration: $concentration, pharmaceuticalForm: $pharmaceuticalForm, requiresColdChain: $requiresColdChain, volumeCm3: $volumeCm3, weightKg: $weightKg, minStock: $minStock, maxStock: $maxStock, reorderPoint: $reorderPoint, reorderQuantity: $reorderQuantity, isActive: $isActive, category: $category, baseUnit: $baseUnit, classification: $classification, variants: $variants, components: $components)';
 }
 
 
@@ -1982,7 +1997,7 @@ abstract mixin class $GenericProductCopyWith<$Res>  {
   factory $GenericProductCopyWith(GenericProduct value, $Res Function(GenericProduct) _then) = _$GenericProductCopyWithImpl;
 @useResult
 $Res call({
- int id, String name,@ProductTypeConverter() ProductType productType, String? barcode, String? description, String? concentration, String? pharmaceuticalForm, bool requiresColdChain,@DoubleConverter() double? minStock,@DoubleConverter() double? maxStock,@DoubleConverter() double? reorderPoint,@DoubleConverter() double? reorderQuantity, bool isActive, CategoryRef? category, UnitRef? baseUnit, ClassificationRef? classification, List<ProductVariant> variants, List<KitComponent> components
+ int id, String name,@ProductTypeConverter() ProductType productType, String? barcode, String? description, String? concentration, String? pharmaceuticalForm, bool requiresColdChain,@DoubleConverter() double? volumeCm3,@DoubleConverter() double? weightKg,@DoubleConverter() double? minStock,@DoubleConverter() double? maxStock,@DoubleConverter() double? reorderPoint,@DoubleConverter() double? reorderQuantity, bool isActive, CategoryRef? category, UnitRef? baseUnit, ClassificationRef? classification, List<ProductVariant> variants, List<KitComponent> components
 });
 
 
@@ -1999,7 +2014,7 @@ class _$GenericProductCopyWithImpl<$Res>
 
 /// Create a copy of GenericProduct
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? productType = null,Object? barcode = freezed,Object? description = freezed,Object? concentration = freezed,Object? pharmaceuticalForm = freezed,Object? requiresColdChain = null,Object? minStock = freezed,Object? maxStock = freezed,Object? reorderPoint = freezed,Object? reorderQuantity = freezed,Object? isActive = null,Object? category = freezed,Object? baseUnit = freezed,Object? classification = freezed,Object? variants = null,Object? components = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? productType = null,Object? barcode = freezed,Object? description = freezed,Object? concentration = freezed,Object? pharmaceuticalForm = freezed,Object? requiresColdChain = null,Object? volumeCm3 = freezed,Object? weightKg = freezed,Object? minStock = freezed,Object? maxStock = freezed,Object? reorderPoint = freezed,Object? reorderQuantity = freezed,Object? isActive = null,Object? category = freezed,Object? baseUnit = freezed,Object? classification = freezed,Object? variants = null,Object? components = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2009,7 +2024,9 @@ as String?,description: freezed == description ? _self.description : description
 as String?,concentration: freezed == concentration ? _self.concentration : concentration // ignore: cast_nullable_to_non_nullable
 as String?,pharmaceuticalForm: freezed == pharmaceuticalForm ? _self.pharmaceuticalForm : pharmaceuticalForm // ignore: cast_nullable_to_non_nullable
 as String?,requiresColdChain: null == requiresColdChain ? _self.requiresColdChain : requiresColdChain // ignore: cast_nullable_to_non_nullable
-as bool,minStock: freezed == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
+as bool,volumeCm3: freezed == volumeCm3 ? _self.volumeCm3 : volumeCm3 // ignore: cast_nullable_to_non_nullable
+as double?,weightKg: freezed == weightKg ? _self.weightKg : weightKg // ignore: cast_nullable_to_non_nullable
+as double?,minStock: freezed == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
 as double?,maxStock: freezed == maxStock ? _self.maxStock : maxStock // ignore: cast_nullable_to_non_nullable
 as double?,reorderPoint: freezed == reorderPoint ? _self.reorderPoint : reorderPoint // ignore: cast_nullable_to_non_nullable
 as double?,reorderQuantity: freezed == reorderQuantity ? _self.reorderQuantity : reorderQuantity // ignore: cast_nullable_to_non_nullable
@@ -2140,10 +2157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? volumeCm3, @DoubleConverter()  double? weightKg, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GenericProduct() when $default != null:
-return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
+return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.volumeCm3,_that.weightKg,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
   return orElse();
 
 }
@@ -2161,10 +2178,10 @@ return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? volumeCm3, @DoubleConverter()  double? weightKg, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)  $default,) {final _that = this;
 switch (_that) {
 case _GenericProduct():
-return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
+return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.volumeCm3,_that.weightKg,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2181,10 +2198,10 @@ return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name, @ProductTypeConverter()  ProductType productType,  String? barcode,  String? description,  String? concentration,  String? pharmaceuticalForm,  bool requiresColdChain, @DoubleConverter()  double? volumeCm3, @DoubleConverter()  double? weightKg, @DoubleConverter()  double? minStock, @DoubleConverter()  double? maxStock, @DoubleConverter()  double? reorderPoint, @DoubleConverter()  double? reorderQuantity,  bool isActive,  CategoryRef? category,  UnitRef? baseUnit,  ClassificationRef? classification,  List<ProductVariant> variants,  List<KitComponent> components)?  $default,) {final _that = this;
 switch (_that) {
 case _GenericProduct() when $default != null:
-return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
+return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.description,_that.concentration,_that.pharmaceuticalForm,_that.requiresColdChain,_that.volumeCm3,_that.weightKg,_that.minStock,_that.maxStock,_that.reorderPoint,_that.reorderQuantity,_that.isActive,_that.category,_that.baseUnit,_that.classification,_that.variants,_that.components);case _:
   return null;
 
 }
@@ -2196,7 +2213,7 @@ return $default(_that.id,_that.name,_that.productType,_that.barcode,_that.descri
 @JsonSerializable()
 
 class _GenericProduct implements GenericProduct {
-  const _GenericProduct({required this.id, required this.name, @ProductTypeConverter() this.productType = ProductType.simple, this.barcode, this.description, this.concentration, this.pharmaceuticalForm, this.requiresColdChain = false, @DoubleConverter() this.minStock, @DoubleConverter() this.maxStock, @DoubleConverter() this.reorderPoint, @DoubleConverter() this.reorderQuantity, this.isActive = true, this.category, this.baseUnit, this.classification, final  List<ProductVariant> variants = const [], final  List<KitComponent> components = const []}): _variants = variants,_components = components;
+  const _GenericProduct({required this.id, required this.name, @ProductTypeConverter() this.productType = ProductType.simple, this.barcode, this.description, this.concentration, this.pharmaceuticalForm, this.requiresColdChain = false, @DoubleConverter() this.volumeCm3, @DoubleConverter() this.weightKg, @DoubleConverter() this.minStock, @DoubleConverter() this.maxStock, @DoubleConverter() this.reorderPoint, @DoubleConverter() this.reorderQuantity, this.isActive = true, this.category, this.baseUnit, this.classification, final  List<ProductVariant> variants = const [], final  List<KitComponent> components = const []}): _variants = variants,_components = components;
   factory _GenericProduct.fromJson(Map<String, dynamic> json) => _$GenericProductFromJson(json);
 
 @override final  int id;
@@ -2207,6 +2224,8 @@ class _GenericProduct implements GenericProduct {
 @override final  String? concentration;
 @override final  String? pharmaceuticalForm;
 @override@JsonKey() final  bool requiresColdChain;
+@override@DoubleConverter() final  double? volumeCm3;
+@override@DoubleConverter() final  double? weightKg;
 @override@DoubleConverter() final  double? minStock;
 @override@DoubleConverter() final  double? maxStock;
 @override@DoubleConverter() final  double? reorderPoint;
@@ -2243,16 +2262,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GenericProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.productType, productType) || other.productType == productType)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.description, description) || other.description == description)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.pharmaceuticalForm, pharmaceuticalForm) || other.pharmaceuticalForm == pharmaceuticalForm)&&(identical(other.requiresColdChain, requiresColdChain) || other.requiresColdChain == requiresColdChain)&&(identical(other.minStock, minStock) || other.minStock == minStock)&&(identical(other.maxStock, maxStock) || other.maxStock == maxStock)&&(identical(other.reorderPoint, reorderPoint) || other.reorderPoint == reorderPoint)&&(identical(other.reorderQuantity, reorderQuantity) || other.reorderQuantity == reorderQuantity)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.category, category) || other.category == category)&&(identical(other.baseUnit, baseUnit) || other.baseUnit == baseUnit)&&(identical(other.classification, classification) || other.classification == classification)&&const DeepCollectionEquality().equals(other._variants, _variants)&&const DeepCollectionEquality().equals(other._components, _components));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GenericProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.productType, productType) || other.productType == productType)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.description, description) || other.description == description)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.pharmaceuticalForm, pharmaceuticalForm) || other.pharmaceuticalForm == pharmaceuticalForm)&&(identical(other.requiresColdChain, requiresColdChain) || other.requiresColdChain == requiresColdChain)&&(identical(other.volumeCm3, volumeCm3) || other.volumeCm3 == volumeCm3)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&(identical(other.minStock, minStock) || other.minStock == minStock)&&(identical(other.maxStock, maxStock) || other.maxStock == maxStock)&&(identical(other.reorderPoint, reorderPoint) || other.reorderPoint == reorderPoint)&&(identical(other.reorderQuantity, reorderQuantity) || other.reorderQuantity == reorderQuantity)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.category, category) || other.category == category)&&(identical(other.baseUnit, baseUnit) || other.baseUnit == baseUnit)&&(identical(other.classification, classification) || other.classification == classification)&&const DeepCollectionEquality().equals(other._variants, _variants)&&const DeepCollectionEquality().equals(other._components, _components));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,productType,barcode,description,concentration,pharmaceuticalForm,requiresColdChain,minStock,maxStock,reorderPoint,reorderQuantity,isActive,category,baseUnit,classification,const DeepCollectionEquality().hash(_variants),const DeepCollectionEquality().hash(_components));
+int get hashCode => Object.hashAll([runtimeType,id,name,productType,barcode,description,concentration,pharmaceuticalForm,requiresColdChain,volumeCm3,weightKg,minStock,maxStock,reorderPoint,reorderQuantity,isActive,category,baseUnit,classification,const DeepCollectionEquality().hash(_variants),const DeepCollectionEquality().hash(_components)]);
 
 @override
 String toString() {
-  return 'GenericProduct(id: $id, name: $name, productType: $productType, barcode: $barcode, description: $description, concentration: $concentration, pharmaceuticalForm: $pharmaceuticalForm, requiresColdChain: $requiresColdChain, minStock: $minStock, maxStock: $maxStock, reorderPoint: $reorderPoint, reorderQuantity: $reorderQuantity, isActive: $isActive, category: $category, baseUnit: $baseUnit, classification: $classification, variants: $variants, components: $components)';
+  return 'GenericProduct(id: $id, name: $name, productType: $productType, barcode: $barcode, description: $description, concentration: $concentration, pharmaceuticalForm: $pharmaceuticalForm, requiresColdChain: $requiresColdChain, volumeCm3: $volumeCm3, weightKg: $weightKg, minStock: $minStock, maxStock: $maxStock, reorderPoint: $reorderPoint, reorderQuantity: $reorderQuantity, isActive: $isActive, category: $category, baseUnit: $baseUnit, classification: $classification, variants: $variants, components: $components)';
 }
 
 
@@ -2263,7 +2282,7 @@ abstract mixin class _$GenericProductCopyWith<$Res> implements $GenericProductCo
   factory _$GenericProductCopyWith(_GenericProduct value, $Res Function(_GenericProduct) _then) = __$GenericProductCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name,@ProductTypeConverter() ProductType productType, String? barcode, String? description, String? concentration, String? pharmaceuticalForm, bool requiresColdChain,@DoubleConverter() double? minStock,@DoubleConverter() double? maxStock,@DoubleConverter() double? reorderPoint,@DoubleConverter() double? reorderQuantity, bool isActive, CategoryRef? category, UnitRef? baseUnit, ClassificationRef? classification, List<ProductVariant> variants, List<KitComponent> components
+ int id, String name,@ProductTypeConverter() ProductType productType, String? barcode, String? description, String? concentration, String? pharmaceuticalForm, bool requiresColdChain,@DoubleConverter() double? volumeCm3,@DoubleConverter() double? weightKg,@DoubleConverter() double? minStock,@DoubleConverter() double? maxStock,@DoubleConverter() double? reorderPoint,@DoubleConverter() double? reorderQuantity, bool isActive, CategoryRef? category, UnitRef? baseUnit, ClassificationRef? classification, List<ProductVariant> variants, List<KitComponent> components
 });
 
 
@@ -2280,7 +2299,7 @@ class __$GenericProductCopyWithImpl<$Res>
 
 /// Create a copy of GenericProduct
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? productType = null,Object? barcode = freezed,Object? description = freezed,Object? concentration = freezed,Object? pharmaceuticalForm = freezed,Object? requiresColdChain = null,Object? minStock = freezed,Object? maxStock = freezed,Object? reorderPoint = freezed,Object? reorderQuantity = freezed,Object? isActive = null,Object? category = freezed,Object? baseUnit = freezed,Object? classification = freezed,Object? variants = null,Object? components = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? productType = null,Object? barcode = freezed,Object? description = freezed,Object? concentration = freezed,Object? pharmaceuticalForm = freezed,Object? requiresColdChain = null,Object? volumeCm3 = freezed,Object? weightKg = freezed,Object? minStock = freezed,Object? maxStock = freezed,Object? reorderPoint = freezed,Object? reorderQuantity = freezed,Object? isActive = null,Object? category = freezed,Object? baseUnit = freezed,Object? classification = freezed,Object? variants = null,Object? components = null,}) {
   return _then(_GenericProduct(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2290,7 +2309,9 @@ as String?,description: freezed == description ? _self.description : description
 as String?,concentration: freezed == concentration ? _self.concentration : concentration // ignore: cast_nullable_to_non_nullable
 as String?,pharmaceuticalForm: freezed == pharmaceuticalForm ? _self.pharmaceuticalForm : pharmaceuticalForm // ignore: cast_nullable_to_non_nullable
 as String?,requiresColdChain: null == requiresColdChain ? _self.requiresColdChain : requiresColdChain // ignore: cast_nullable_to_non_nullable
-as bool,minStock: freezed == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
+as bool,volumeCm3: freezed == volumeCm3 ? _self.volumeCm3 : volumeCm3 // ignore: cast_nullable_to_non_nullable
+as double?,weightKg: freezed == weightKg ? _self.weightKg : weightKg // ignore: cast_nullable_to_non_nullable
+as double?,minStock: freezed == minStock ? _self.minStock : minStock // ignore: cast_nullable_to_non_nullable
 as double?,maxStock: freezed == maxStock ? _self.maxStock : maxStock // ignore: cast_nullable_to_non_nullable
 as double?,reorderPoint: freezed == reorderPoint ? _self.reorderPoint : reorderPoint // ignore: cast_nullable_to_non_nullable
 as double?,reorderQuantity: freezed == reorderQuantity ? _self.reorderQuantity : reorderQuantity // ignore: cast_nullable_to_non_nullable

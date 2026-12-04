@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AssetCategory {
 
- int get id; String get name; String? get code;
+ int get id; String get name; String? get code;@AssetTypeConverter() AssetType get assetType; String? get description; bool get isActive;
 /// Create a copy of AssetCategory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $AssetCategoryCopyWith<AssetCategory> get copyWith => _$AssetCategoryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code);
+int get hashCode => Object.hash(runtimeType,id,name,code,assetType,description,isActive);
 
 @override
 String toString() {
-  return 'AssetCategory(id: $id, name: $name, code: $code)';
+  return 'AssetCategory(id: $id, name: $name, code: $code, assetType: $assetType, description: $description, isActive: $isActive)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $AssetCategoryCopyWith<$Res>  {
   factory $AssetCategoryCopyWith(AssetCategory value, $Res Function(AssetCategory) _then) = _$AssetCategoryCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? code
+ int id, String name, String? code,@AssetTypeConverter() AssetType assetType, String? description, bool isActive
 });
 
 
@@ -65,12 +65,15 @@ class _$AssetCategoryCopyWithImpl<$Res>
 
 /// Create a copy of AssetCategory
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? assetType = null,Object? description = freezed,Object? isActive = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,assetType: null == assetType ? _self.assetType : assetType // ignore: cast_nullable_to_non_nullable
+as AssetType,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -155,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code, @AssetTypeConverter()  AssetType assetType,  String? description,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssetCategory() when $default != null:
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.assetType,_that.description,_that.isActive);case _:
   return orElse();
 
 }
@@ -176,10 +179,10 @@ return $default(_that.id,_that.name,_that.code);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code, @AssetTypeConverter()  AssetType assetType,  String? description,  bool isActive)  $default,) {final _that = this;
 switch (_that) {
 case _AssetCategory():
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.assetType,_that.description,_that.isActive);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +199,10 @@ return $default(_that.id,_that.name,_that.code);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code, @AssetTypeConverter()  AssetType assetType,  String? description,  bool isActive)?  $default,) {final _that = this;
 switch (_that) {
 case _AssetCategory() when $default != null:
-return $default(_that.id,_that.name,_that.code);case _:
+return $default(_that.id,_that.name,_that.code,_that.assetType,_that.description,_that.isActive);case _:
   return null;
 
 }
@@ -211,12 +214,15 @@ return $default(_that.id,_that.name,_that.code);case _:
 @JsonSerializable()
 
 class _AssetCategory implements AssetCategory {
-  const _AssetCategory({required this.id, required this.name, this.code});
+  const _AssetCategory({required this.id, required this.name, this.code, @AssetTypeConverter() this.assetType = AssetType.unknown, this.description, this.isActive = true});
   factory _AssetCategory.fromJson(Map<String, dynamic> json) => _$AssetCategoryFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override final  String? code;
+@override@JsonKey()@AssetTypeConverter() final  AssetType assetType;
+@override final  String? description;
+@override@JsonKey() final  bool isActive;
 
 /// Create a copy of AssetCategory
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +237,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code);
+int get hashCode => Object.hash(runtimeType,id,name,code,assetType,description,isActive);
 
 @override
 String toString() {
-  return 'AssetCategory(id: $id, name: $name, code: $code)';
+  return 'AssetCategory(id: $id, name: $name, code: $code, assetType: $assetType, description: $description, isActive: $isActive)';
 }
 
 
@@ -251,7 +257,7 @@ abstract mixin class _$AssetCategoryCopyWith<$Res> implements $AssetCategoryCopy
   factory _$AssetCategoryCopyWith(_AssetCategory value, $Res Function(_AssetCategory) _then) = __$AssetCategoryCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? code
+ int id, String name, String? code,@AssetTypeConverter() AssetType assetType, String? description, bool isActive
 });
 
 
@@ -268,12 +274,15 @@ class __$AssetCategoryCopyWithImpl<$Res>
 
 /// Create a copy of AssetCategory
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? assetType = null,Object? description = freezed,Object? isActive = null,}) {
   return _then(_AssetCategory(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,assetType: null == assetType ? _self.assetType : assetType // ignore: cast_nullable_to_non_nullable
+as AssetType,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

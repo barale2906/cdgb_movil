@@ -6,18 +6,24 @@ import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_page
 import 'package:sga_bojanini/features/catalog/presentation/catalog_settings_paths.dart';
 import 'package:sga_bojanini/features/catalog/presentation/category_form_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/classification_form_page.dart';
+import 'package:sga_bojanini/features/catalog/presentation/presentation_form_page.dart';
 import 'package:sga_bojanini/features/catalog/presentation/unit_form_page.dart';
+import 'package:sga_bojanini/routes/product_routes.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
+import 'package:sga_bojanini/routes/supplier_routes.dart';
 
-/// Listas de referencia del catálogo: categorías, unidades y clasificaciones.
+/// Rutas del catálogo: productos y listas de referencia.
 List<GoRoute> catalogRoutes(Ref ref) {
   Widget form(CatalogKind kind, int? id) => switch (kind) {
     CatalogKind.categories => CategoryFormPage(categoryId: id),
     CatalogKind.units => UnitFormPage(unitId: id),
     CatalogKind.classifications => ClassificationFormPage(classificationId: id),
+    CatalogKind.presentations => PresentationFormPage(presentationId: id),
   };
 
   return [
+    ...productRoutes(ref),
+    ...supplierRoutes(ref),
     GoRoute(
       path: CatalogSettingsPaths.settings,
       redirect: requires(ref, catalogViewPermission),

@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "message": "Presentaciones",
+  "data": [
+    { "id": 20, "parent_id": null, "name": "Caja x 100", "code": "CAJA-100", "units_of_measure_id": 8, "quantity_per_parent": null, "factor_to_base": 100, "level": 1, "is_active": true, "sort_order": 0 },
+    { "id": 21, "parent_id": 20, "name": "Blíster x 10", "code": "BLI-10", "units_of_measure_id": 7, "quantity_per_parent": 10, "factor_to_base": 10, "level": 2, "is_active": true, "sort_order": 1 },
+    { "id": 22, "parent_id": null, "name": "Bolsa antigua", "code": "BOL", "units_of_measure_id": 7, "quantity_per_parent": null, "factor_to_base": 50, "level": 1, "is_active": false, "sort_order": 0 }
+  ]
+}

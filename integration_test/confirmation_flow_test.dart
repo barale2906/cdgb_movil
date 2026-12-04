@@ -25,8 +25,7 @@ void main() {
 
       // Almacén activo (si hay varios hay que elegir) e inventario.
       if (find.text('Seleccionar almacén').evaluate().isNotEmpty) {
-        await app.tapText('Seleccionar almacén');
-        await app.tapText('Antienvejecimiento');
+        await app.selectWarehouse();
       }
       await app.openTab('Inventario');
       await app.waitForText('Existencias');
@@ -35,8 +34,6 @@ void main() {
       await app.tapText('Nuevo movimiento');
       await app.tapText('Salida');
       await app.pickFirst('Centro de costo');
-      await app.tapText('Agregar producto');
-      await app.tapText('Seleccionar');
       await app.enter('Buscar por nombre o código de barras', 'Androcell');
       // Se toca por el código: el nombre también está en el buscador.
       await app.tapText('000001');

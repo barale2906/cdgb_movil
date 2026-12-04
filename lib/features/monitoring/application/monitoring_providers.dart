@@ -56,6 +56,13 @@ final FutureProviderFamily<Sensor, int> sensorProvider = FutureProvider
       return ref.watch(monitoringRepositoryProvider).sensor(id);
     });
 
+/// Se consulta al registrar: otro usuario pudo registrar después de cargar la
+/// lista.
+final FutureProviderFamily<LastReading?, int> latestReadingProvider =
+    FutureProvider.autoDispose.family<LastReading?, int>(
+      (ref, id) => ref.watch(monitoringRepositoryProvider).latestReading(id),
+    );
+
 final FutureProviderFamily<List<Reading>, SensorRange> readingsProvider =
     FutureProvider.autoDispose.family<List<Reading>, SensorRange>((ref, key) {
       final now = ColombiaTime.now(ref.watch(clockProvider));

@@ -9,6 +9,7 @@ import 'package:sga_bojanini/features/clinical/data/evolution.dart';
 import 'package:sga_bojanini/features/clinical/presentation/evolution_form_page.dart';
 import 'package:sga_bojanini/features/clinical/presentation/patient_detail_page.dart';
 import 'package:sga_bojanini/features/clinical/presentation/record_detail_page.dart';
+import 'package:sga_bojanini/features/clinical/presentation/record_edit_page.dart';
 import 'package:sga_bojanini/features/clinical/presentation/sale_page.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 
@@ -32,6 +33,17 @@ List<GoRoute> clinicalRoutes(Ref ref) {
       redirect: requires(ref, permission),
       builder: (_, state) => RecordDetailPage(recordId: routeId(state)),
       routes: [
+        GoRoute(
+          path: 'edit',
+          redirect: requires(ref, recordEditPermission),
+          builder: (_, state) => RecordEditPage(recordId: routeId(state)),
+          routes: [
+            GoRoute(
+              path: 'service',
+              builder: (_, _) => const ServicePickerPage(),
+            ),
+          ],
+        ),
         GoRoute(
           path: 'evolution',
           redirect: (context, state) =>

@@ -15,18 +15,15 @@ void main() {
     await app.login();
 
     // Almacén activo (barra superior) y sección de inventario.
-    await app.tapText('Seleccionar almacén');
-    await app.tapText('Antienvejecimiento');
+    await app.selectWarehouse();
     await app.openTab('Inventario');
     await app.waitForText('Existencias');
 
     // Nuevo movimiento → Entrada.
     await app.tapText('Nuevo movimiento');
     await app.tapText('Entrada');
-    await app.tapText('Agregar producto');
 
     // Producto, ubicación, lote, vencimiento y cantidad.
-    await app.tapText('Seleccionar');
     await app.enter('Buscar por nombre o código de barras', 'Androcell');
     // Se toca por el código: el nombre también está en el buscador.
     await app.tapText('000001');

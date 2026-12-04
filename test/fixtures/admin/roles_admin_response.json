@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Listado de roles",
+  "data": [
+    { "id": 1, "name": "super_administrador", "permissions": ["usuarios.ver", "usuarios.crear"], "users_count": 1 },
+    { "id": 2, "name": "jefe_almacen", "permissions": ["generic-products.ver"], "users_count": 3 }
+  ]
+}

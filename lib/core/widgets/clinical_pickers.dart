@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/catalog/generic_product.dart';
 import 'package:sga_bojanini/core/catalog/product_providers.dart';
@@ -94,20 +95,26 @@ class _ServiceTile extends StatelessWidget {
 /// Elegir un producto del catálogo (por ejemplo, un insumo): devuelve el
 /// producto tocado.
 class ProductPickerPage extends StatelessWidget {
-  const ProductPickerPage({super.key});
+  const ProductPickerPage({super.key, this.title, this.provider});
+
+  /// Título; por defecto, el de elegir un insumo.
+  final String? title;
+
+  /// Búsqueda a usar; por defecto, todos los productos activos.
+  final FutureProviderFamily<List<GenericProduct>, String>? provider;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.serviceOrderChooseSupply)),
+      appBar: AppBar(title: Text(title ?? l10n.serviceOrderChooseSupply)),
       body: SafeArea(
         child: Column(
           children: [
             const OfflineBanner(),
             Expanded(
               child: SearchableList<GenericProduct>(
-                provider: productSearchProvider,
+                provider: provider ?? productSearchProvider,
                 searchHint: l10n.catalogSearchProducts,
                 emptyMessage: l10n.noProductsFound,
                 itemBuilder: (context, product) => Card(

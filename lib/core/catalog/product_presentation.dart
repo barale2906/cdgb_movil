@@ -11,8 +11,16 @@ abstract class ProductPresentation with _$ProductPresentation {
     required int id,
     required String name,
     String? code,
+    int? parentId,
+    int? unitsOfMeasureId,
+    int? quantityPerParent,
     @DoubleConverter() double? factorToBase,
+    @Default(1) int level,
+    @Default(0) int sortOrder,
     @Default(true) bool isActive,
+
+    /// Solo llega en las presentaciones de un producto.
+    @Default(false) bool isPurchaseDefault,
   }) = _ProductPresentation;
 
   factory ProductPresentation.fromJson(Map<String, dynamic> json) =>

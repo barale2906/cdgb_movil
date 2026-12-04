@@ -3,56 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
-import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
-import 'package:sga_bojanini/features/auth/application/validators.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_orders_repository.dart';
 import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/form_dialog.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchasing_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
-
-/// Marco común de los diálogos de captura: campos, validación y botones
-/// apilados a todo el ancho.
-class _FormDialog extends StatelessWidget {
-  const _FormDialog({
-    required this.title,
-    required this.formKey,
-    required this.confirmLabel,
-    required this.onConfirm,
-    required this.children,
-  });
-
-  final String title;
-  final GlobalKey<FormState> formKey;
-  final String confirmLabel;
-  final VoidCallback onConfirm;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(title),
-      content: SingleChildScrollView(
-        child: Form(
-          key: formKey,
-          child: Column(mainAxisSize: MainAxisSize.min, children: children),
-        ),
-      ),
-      actionsPadding: const EdgeInsets.all(AppSpacing.md),
-      actionsOverflowDirection: VerticalDirection.down,
-      actions: [
-        BojaniButton(label: confirmLabel, onPressed: onConfirm),
-        const SizedBox(height: AppSpacing.sm),
-        BojaniButton(
-          label: l10n.actionCancel,
-          kind: BojaniButtonKind.tertiary,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
-    );
-  }
-}
 
 /// Número y fecha de la factura. Devuelve `null` si se cancela.
 Future<({String number, String date})?> askInvoice(BuildContext context) =>
@@ -82,7 +38,7 @@ class _InvoiceDialogState extends State<_InvoiceDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _FormDialog(
+    return FormDialog(
       title: l10n.expenseInvoiceTitle,
       formKey: _formKey,
       confirmLabel: l10n.actionSave,
@@ -150,7 +106,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _FormDialog(
+    return FormDialog(
       title: l10n.expensePaymentTitle,
       formKey: _formKey,
       confirmLabel: l10n.actionSave,
@@ -208,65 +164,6 @@ class _PaymentDialogState extends State<_PaymentDialog> {
         TextFormField(
           controller: _notes,
           decoration: InputDecoration(labelText: l10n.fieldNotes),
-        ),
-      ],
-    );
-  }
-}
-
-/// Correos de contabilidad a los que se envía la orden. `null` si se cancela.
-Future<List<String>?> askAccountingRecipients(BuildContext context) =>
-    showDialog<List<String>>(
-      context: context,
-      builder: (_) => const _RecipientsDialog(),
-    );
-
-class _RecipientsDialog extends StatefulWidget {
-  const _RecipientsDialog();
-
-  @override
-  State<_RecipientsDialog> createState() => _RecipientsDialogState();
-}
-
-class _RecipientsDialogState extends State<_RecipientsDialog> {
-  final _formKey = GlobalKey<FormState>();
-  final _recipients = TextEditingController();
-
-  @override
-  void dispose() {
-    _recipients.dispose();
-    super.dispose();
-  }
-
-  List<String> get _parsed => _recipients.text
-      .split(RegExp(r'[,;\s]+'))
-      .where((email) => email.isNotEmpty)
-      .toList();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return _FormDialog(
-      title: l10n.expenseAccountingTitle,
-      formKey: _formKey,
-      confirmLabel: l10n.sendEmailAction,
-      onConfirm: () {
-        if (_formKey.currentState?.validate() ?? false) {
-          Navigator.of(context).pop(_parsed);
-        }
-      },
-      children: [
-        TextFormField(
-          controller: _recipients,
-          keyboardType: TextInputType.emailAddress,
-          decoration: InputDecoration(labelText: l10n.fieldRecipients),
-          validator: (_) {
-            final emails = _parsed;
-            final valid =
-                emails.isNotEmpty &&
-                emails.every((e) => Validators.email(l10n, e) == null);
-            return valid ? null : l10n.validationEmails;
-          },
         ),
       ],
     );

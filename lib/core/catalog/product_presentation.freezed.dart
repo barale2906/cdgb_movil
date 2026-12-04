@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductPresentation {
 
- int get id; String get name; String? get code;@DoubleConverter() double? get factorToBase; bool get isActive;
+ int get id; String get name; String? get code; int? get parentId; int? get unitsOfMeasureId; int? get quantityPerParent;@DoubleConverter() double? get factorToBase; int get level; int get sortOrder; bool get isActive;/// Solo llega en las presentaciones de un producto.
+ bool get isPurchaseDefault;
 /// Create a copy of ProductPresentation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $ProductPresentationCopyWith<ProductPresentation> get copyWith => _$ProductPrese
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductPresentation&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.factorToBase, factorToBase) || other.factorToBase == factorToBase)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductPresentation&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.unitsOfMeasureId, unitsOfMeasureId) || other.unitsOfMeasureId == unitsOfMeasureId)&&(identical(other.quantityPerParent, quantityPerParent) || other.quantityPerParent == quantityPerParent)&&(identical(other.factorToBase, factorToBase) || other.factorToBase == factorToBase)&&(identical(other.level, level) || other.level == level)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isPurchaseDefault, isPurchaseDefault) || other.isPurchaseDefault == isPurchaseDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,factorToBase,isActive);
+int get hashCode => Object.hash(runtimeType,id,name,code,parentId,unitsOfMeasureId,quantityPerParent,factorToBase,level,sortOrder,isActive,isPurchaseDefault);
 
 @override
 String toString() {
-  return 'ProductPresentation(id: $id, name: $name, code: $code, factorToBase: $factorToBase, isActive: $isActive)';
+  return 'ProductPresentation(id: $id, name: $name, code: $code, parentId: $parentId, unitsOfMeasureId: $unitsOfMeasureId, quantityPerParent: $quantityPerParent, factorToBase: $factorToBase, level: $level, sortOrder: $sortOrder, isActive: $isActive, isPurchaseDefault: $isPurchaseDefault)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $ProductPresentationCopyWith<$Res>  {
   factory $ProductPresentationCopyWith(ProductPresentation value, $Res Function(ProductPresentation) _then) = _$ProductPresentationCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String? code,@DoubleConverter() double? factorToBase, bool isActive
+ int id, String name, String? code, int? parentId, int? unitsOfMeasureId, int? quantityPerParent,@DoubleConverter() double? factorToBase, int level, int sortOrder, bool isActive, bool isPurchaseDefault
 });
 
 
@@ -65,13 +66,19 @@ class _$ProductPresentationCopyWithImpl<$Res>
 
 /// Create a copy of ProductPresentation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? factorToBase = freezed,Object? isActive = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? parentId = freezed,Object? unitsOfMeasureId = freezed,Object? quantityPerParent = freezed,Object? factorToBase = freezed,Object? level = null,Object? sortOrder = null,Object? isActive = null,Object? isPurchaseDefault = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,factorToBase: freezed == factorToBase ? _self.factorToBase : factorToBase // ignore: cast_nullable_to_non_nullable
-as double?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as String?,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,unitsOfMeasureId: freezed == unitsOfMeasureId ? _self.unitsOfMeasureId : unitsOfMeasureId // ignore: cast_nullable_to_non_nullable
+as int?,quantityPerParent: freezed == quantityPerParent ? _self.quantityPerParent : quantityPerParent // ignore: cast_nullable_to_non_nullable
+as int?,factorToBase: freezed == factorToBase ? _self.factorToBase : factorToBase // ignore: cast_nullable_to_non_nullable
+as double?,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as int,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,isPurchaseDefault: null == isPurchaseDefault ? _self.isPurchaseDefault : isPurchaseDefault // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -157,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code, @DoubleConverter()  double? factorToBase,  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  int? parentId,  int? unitsOfMeasureId,  int? quantityPerParent, @DoubleConverter()  double? factorToBase,  int level,  int sortOrder,  bool isActive,  bool isPurchaseDefault)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductPresentation() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive);case _:
+return $default(_that.id,_that.name,_that.code,_that.parentId,_that.unitsOfMeasureId,_that.quantityPerParent,_that.factorToBase,_that.level,_that.sortOrder,_that.isActive,_that.isPurchaseDefault);case _:
   return orElse();
 
 }
@@ -178,10 +185,10 @@ return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code, @DoubleConverter()  double? factorToBase,  bool isActive)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? code,  int? parentId,  int? unitsOfMeasureId,  int? quantityPerParent, @DoubleConverter()  double? factorToBase,  int level,  int sortOrder,  bool isActive,  bool isPurchaseDefault)  $default,) {final _that = this;
 switch (_that) {
 case _ProductPresentation():
-return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive);case _:
+return $default(_that.id,_that.name,_that.code,_that.parentId,_that.unitsOfMeasureId,_that.quantityPerParent,_that.factorToBase,_that.level,_that.sortOrder,_that.isActive,_that.isPurchaseDefault);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +205,10 @@ return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code, @DoubleConverter()  double? factorToBase,  bool isActive)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? code,  int? parentId,  int? unitsOfMeasureId,  int? quantityPerParent, @DoubleConverter()  double? factorToBase,  int level,  int sortOrder,  bool isActive,  bool isPurchaseDefault)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductPresentation() when $default != null:
-return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive);case _:
+return $default(_that.id,_that.name,_that.code,_that.parentId,_that.unitsOfMeasureId,_that.quantityPerParent,_that.factorToBase,_that.level,_that.sortOrder,_that.isActive,_that.isPurchaseDefault);case _:
   return null;
 
 }
@@ -213,14 +220,21 @@ return $default(_that.id,_that.name,_that.code,_that.factorToBase,_that.isActive
 @JsonSerializable()
 
 class _ProductPresentation implements ProductPresentation {
-  const _ProductPresentation({required this.id, required this.name, this.code, @DoubleConverter() this.factorToBase, this.isActive = true});
+  const _ProductPresentation({required this.id, required this.name, this.code, this.parentId, this.unitsOfMeasureId, this.quantityPerParent, @DoubleConverter() this.factorToBase, this.level = 1, this.sortOrder = 0, this.isActive = true, this.isPurchaseDefault = false});
   factory _ProductPresentation.fromJson(Map<String, dynamic> json) => _$ProductPresentationFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override final  String? code;
+@override final  int? parentId;
+@override final  int? unitsOfMeasureId;
+@override final  int? quantityPerParent;
 @override@DoubleConverter() final  double? factorToBase;
+@override@JsonKey() final  int level;
+@override@JsonKey() final  int sortOrder;
 @override@JsonKey() final  bool isActive;
+/// Solo llega en las presentaciones de un producto.
+@override@JsonKey() final  bool isPurchaseDefault;
 
 /// Create a copy of ProductPresentation
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductPresentation&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.factorToBase, factorToBase) || other.factorToBase == factorToBase)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductPresentation&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.code, code) || other.code == code)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.unitsOfMeasureId, unitsOfMeasureId) || other.unitsOfMeasureId == unitsOfMeasureId)&&(identical(other.quantityPerParent, quantityPerParent) || other.quantityPerParent == quantityPerParent)&&(identical(other.factorToBase, factorToBase) || other.factorToBase == factorToBase)&&(identical(other.level, level) || other.level == level)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isPurchaseDefault, isPurchaseDefault) || other.isPurchaseDefault == isPurchaseDefault));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,code,factorToBase,isActive);
+int get hashCode => Object.hash(runtimeType,id,name,code,parentId,unitsOfMeasureId,quantityPerParent,factorToBase,level,sortOrder,isActive,isPurchaseDefault);
 
 @override
 String toString() {
-  return 'ProductPresentation(id: $id, name: $name, code: $code, factorToBase: $factorToBase, isActive: $isActive)';
+  return 'ProductPresentation(id: $id, name: $name, code: $code, parentId: $parentId, unitsOfMeasureId: $unitsOfMeasureId, quantityPerParent: $quantityPerParent, factorToBase: $factorToBase, level: $level, sortOrder: $sortOrder, isActive: $isActive, isPurchaseDefault: $isPurchaseDefault)';
 }
 
 
@@ -255,7 +269,7 @@ abstract mixin class _$ProductPresentationCopyWith<$Res> implements $ProductPres
   factory _$ProductPresentationCopyWith(_ProductPresentation value, $Res Function(_ProductPresentation) _then) = __$ProductPresentationCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String? code,@DoubleConverter() double? factorToBase, bool isActive
+ int id, String name, String? code, int? parentId, int? unitsOfMeasureId, int? quantityPerParent,@DoubleConverter() double? factorToBase, int level, int sortOrder, bool isActive, bool isPurchaseDefault
 });
 
 
@@ -272,13 +286,19 @@ class __$ProductPresentationCopyWithImpl<$Res>
 
 /// Create a copy of ProductPresentation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? factorToBase = freezed,Object? isActive = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? code = freezed,Object? parentId = freezed,Object? unitsOfMeasureId = freezed,Object? quantityPerParent = freezed,Object? factorToBase = freezed,Object? level = null,Object? sortOrder = null,Object? isActive = null,Object? isPurchaseDefault = null,}) {
   return _then(_ProductPresentation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,code: freezed == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String?,factorToBase: freezed == factorToBase ? _self.factorToBase : factorToBase // ignore: cast_nullable_to_non_nullable
-as double?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as String?,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int?,unitsOfMeasureId: freezed == unitsOfMeasureId ? _self.unitsOfMeasureId : unitsOfMeasureId // ignore: cast_nullable_to_non_nullable
+as int?,quantityPerParent: freezed == quantityPerParent ? _self.quantityPerParent : quantityPerParent // ignore: cast_nullable_to_non_nullable
+as int?,factorToBase: freezed == factorToBase ? _self.factorToBase : factorToBase // ignore: cast_nullable_to_non_nullable
+as double?,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as int,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,isPurchaseDefault: null == isPurchaseDefault ? _self.isPurchaseDefault : isPurchaseDefault // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

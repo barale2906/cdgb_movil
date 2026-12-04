@@ -36,6 +36,8 @@ _ClassificationRef _$ClassificationRefFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       code: json['code'] as String?,
+      hasSanitaryRegistration:
+          json['has_sanitary_registration'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ClassificationRefToJson(_ClassificationRef instance) =>
@@ -43,6 +45,7 @@ Map<String, dynamic> _$ClassificationRefToJson(_ClassificationRef instance) =>
       'id': instance.id,
       'name': instance.name,
       'code': instance.code,
+      'has_sanitary_registration': instance.hasSanitaryRegistration,
     };
 
 _SanitaryRegistration _$SanitaryRegistrationFromJson(
@@ -72,6 +75,7 @@ _ProductVariant _$ProductVariantFromJson(Map<String, dynamic> json) =>
       brandSku: json['brand_sku'] as String?,
       commercialPresentation: json['commercial_presentation'] as String?,
       serieReference: json['serie_reference'] as String?,
+      usefulLife: json['useful_life'] as String?,
       riskLevel: json['risk_level'] as String?,
       isActive: json['is_active'] as bool? ?? true,
       sanitaryRegistrations:
@@ -90,6 +94,7 @@ Map<String, dynamic> _$ProductVariantToJson(_ProductVariant instance) =>
       'brand_sku': instance.brandSku,
       'commercial_presentation': instance.commercialPresentation,
       'serie_reference': instance.serieReference,
+      'useful_life': instance.usefulLife,
       'risk_level': instance.riskLevel,
       'is_active': instance.isActive,
       'sanitary_registrations': instance.sanitaryRegistrations
@@ -116,7 +121,10 @@ _KitComponent _$KitComponentFromJson(
   Map<String, dynamic> json,
 ) => _KitComponent(
   id: (json['id'] as num).toInt(),
+  componentGenericId: (json['component_generic_id'] as num?)?.toInt(),
   quantityPerKit: const DoubleConverter().fromJson(json['quantity_per_kit']),
+  sortOrder: (json['sort_order'] as num?)?.toInt(),
+  notes: json['notes'] as String?,
   component: json['component'] == null
       ? null
       : KitComponentProduct.fromJson(json['component'] as Map<String, dynamic>),
@@ -126,7 +134,10 @@ Map<String, dynamic> _$KitComponentToJson(
   _KitComponent instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'component_generic_id': instance.componentGenericId,
   'quantity_per_kit': const DoubleConverter().toJson(instance.quantityPerKit),
+  'sort_order': instance.sortOrder,
+  'notes': instance.notes,
   'component': instance.component?.toJson(),
 };
 
@@ -142,6 +153,8 @@ _GenericProduct _$GenericProductFromJson(Map<String, dynamic> json) =>
       concentration: json['concentration'] as String?,
       pharmaceuticalForm: json['pharmaceutical_form'] as String?,
       requiresColdChain: json['requires_cold_chain'] as bool? ?? false,
+      volumeCm3: const DoubleConverter().fromJson(json['volume_cm3']),
+      weightKg: const DoubleConverter().fromJson(json['weight_kg']),
       minStock: const DoubleConverter().fromJson(json['min_stock']),
       maxStock: const DoubleConverter().fromJson(json['max_stock']),
       reorderPoint: const DoubleConverter().fromJson(json['reorder_point']),
@@ -183,6 +196,8 @@ Map<String, dynamic> _$GenericProductToJson(
   'concentration': instance.concentration,
   'pharmaceutical_form': instance.pharmaceuticalForm,
   'requires_cold_chain': instance.requiresColdChain,
+  'volume_cm3': const DoubleConverter().toJson(instance.volumeCm3),
+  'weight_kg': const DoubleConverter().toJson(instance.weightKg),
   'min_stock': const DoubleConverter().toJson(instance.minStock),
   'max_stock': const DoubleConverter().toJson(instance.maxStock),
   'reorder_point': const DoubleConverter().toJson(instance.reorderPoint),

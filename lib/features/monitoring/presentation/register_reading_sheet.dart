@@ -17,6 +17,7 @@ import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/monitoring/application/monitoring_providers.dart';
 import 'package:sga_bojanini/features/monitoring/data/monitoring_models.dart';
+import 'package:sga_bojanini/features/monitoring/presentation/last_reading_note.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Registro de una lectura manual de un sensor (fecha y hora de Colombia).
@@ -109,6 +110,7 @@ class _RegisterReadingSheetState extends ConsumerState<_RegisterReadingSheet> {
                 widget.sensor.name,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
+              LastReadingNote(sensor: widget.sensor),
               const SizedBox(height: AppSpacing.md),
               TextFormField(
                 controller: _value,

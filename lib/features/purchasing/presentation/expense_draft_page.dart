@@ -16,6 +16,7 @@ import 'package:sga_bojanini/features/purchasing/application/orders_providers.da
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/draft_widgets.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/expense_line_card.dart';
+import 'package:sga_bojanini/features/purchasing/presentation/expense_supplier_page.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Edita el borrador de gasto [orderId]: carga la orden y abre el formulario.
@@ -110,6 +111,21 @@ class _ExpenseDraftPageState extends ConsumerState<ExpenseDraftPage> {
             value: state.supplierId,
             enabled: !busy,
             onChanged: notifier.setSupplier,
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      final id = await context.push<int>(
+                        ExpenseSupplierPage.path,
+                      );
+                      if (id != null) notifier.setSupplier(id);
+                    },
+              icon: const Icon(Icons.add_business_outlined),
+              label: Text(l10n.expenseSupplierNew),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           DraftDateField(

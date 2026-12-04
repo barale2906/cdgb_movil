@@ -6607,7 +6607,7 @@ abstract class AppLocalizations {
   /// No description provided for @assetDeleteBody.
   ///
   /// In es, this message translates to:
-  /// **'Se eliminará el activo {name}. Use esta opción solo si lo registró por error; si ya tiene mantenimientos o traslados, el sistema no lo permitirá y deberá darlo de baja.'**
+  /// **'Se eliminará el activo {name}. Use esta opción solo si lo registró por error; si ya tiene mantenimientos, traslados, documentos, planes o comentarios, el sistema no lo permitirá y deberá darlo de baja.'**
   String assetDeleteBody(String name);
 
   /// No description provided for @assetDeleted.
@@ -7471,7 +7471,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteNotChecked.
   ///
   /// In es, this message translates to:
-  /// **'Antes de eliminar, verifique que no tenga existencias ni equipos.'**
+  /// **'Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.'**
   String get deleteNotChecked;
 
   /// No description provided for @warehouseSearch.
@@ -7651,7 +7651,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryDeleteConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Eliminar la categoría «{name}»? Sus subcategorías quedarán sin categoría superior.'**
+  /// **'¿Eliminar la categoría «{name}»? Si tiene productos o subcategorías, el sistema no lo permitirá.'**
   String categoryDeleteConfirm(String name);
 
   /// No description provided for @categoryDeleted.
@@ -7807,7 +7807,7 @@ abstract class AppLocalizations {
   /// No description provided for @classificationDeleteConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Eliminar la clasificación «{name}»? Verifique antes que ningún producto la use.'**
+  /// **'¿Eliminar la clasificación «{name}»? Si algún producto la usa, el sistema no lo permitirá.'**
   String classificationDeleteConfirm(String name);
 
   /// No description provided for @classificationDeleted.
@@ -8079,6 +8079,1968 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Peso máximo (kg)'**
   String get locationMaxWeight;
+
+  /// No description provided for @validationInteger.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un número entero.'**
+  String get validationInteger;
+
+  /// No description provided for @catalogShowInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Incluir inactivos'**
+  String get catalogShowInactive;
+
+  /// No description provided for @productNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo producto'**
+  String get productNew;
+
+  /// No description provided for @productEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar producto'**
+  String get productEditTitle;
+
+  /// No description provided for @productCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear producto'**
+  String get productCreate;
+
+  /// No description provided for @productCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto creado.'**
+  String get productCreated;
+
+  /// No description provided for @productUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto actualizado.'**
+  String get productUpdated;
+
+  /// No description provided for @productDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar producto'**
+  String get productDelete;
+
+  /// No description provided for @productDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el producto «{name}»?'**
+  String productDeleteConfirm(String name);
+
+  /// No description provided for @productDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto eliminado.'**
+  String get productDeleted;
+
+  /// No description provided for @productNoClassification.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin clasificación'**
+  String get productNoClassification;
+
+  /// No description provided for @productRequiresColdChain.
+  ///
+  /// In es, this message translates to:
+  /// **'Requiere cadena de frío'**
+  String get productRequiresColdChain;
+
+  /// No description provided for @productVolume.
+  ///
+  /// In es, this message translates to:
+  /// **'Volumen por unidad (cm³)'**
+  String get productVolume;
+
+  /// No description provided for @productWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso por unidad (kg)'**
+  String get productWeight;
+
+  /// No description provided for @productActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto activo'**
+  String get productActive;
+
+  /// No description provided for @productActiveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Un producto inactivo no aparece en las búsquedas para operar.'**
+  String get productActiveHelp;
+
+  /// No description provided for @kitNeedsComponents.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregue al menos un componente.'**
+  String get kitNeedsComponents;
+
+  /// No description provided for @kitAddComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar componente'**
+  String get kitAddComponent;
+
+  /// No description provided for @kitChooseComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir componente'**
+  String get kitChooseComponent;
+
+  /// No description provided for @kitRemoveComponent.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {name}'**
+  String kitRemoveComponent(String name);
+
+  /// No description provided for @kitQuantityPerKit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad por kit'**
+  String get kitQuantityPerKit;
+
+  /// No description provided for @variantNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar variante'**
+  String get variantNew;
+
+  /// No description provided for @variantEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar variante'**
+  String get variantEditTitle;
+
+  /// No description provided for @variantCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear variante'**
+  String get variantCreate;
+
+  /// No description provided for @variantCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante creada.'**
+  String get variantCreated;
+
+  /// No description provided for @variantUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante actualizada.'**
+  String get variantUpdated;
+
+  /// No description provided for @variantDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar variante'**
+  String get variantDelete;
+
+  /// No description provided for @variantDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la variante «{name}»?'**
+  String variantDeleteConfirm(String name);
+
+  /// No description provided for @variantDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante eliminada.'**
+  String get variantDeleted;
+
+  /// No description provided for @variantUnbranded.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin marca'**
+  String get variantUnbranded;
+
+  /// No description provided for @variantSerie.
+  ///
+  /// In es, this message translates to:
+  /// **'Serie o referencia'**
+  String get variantSerie;
+
+  /// No description provided for @variantUsefulLife.
+  ///
+  /// In es, this message translates to:
+  /// **'Vida útil'**
+  String get variantUsefulLife;
+
+  /// No description provided for @variantActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante activa'**
+  String get variantActive;
+
+  /// No description provided for @registrationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar registro sanitario'**
+  String get registrationNew;
+
+  /// No description provided for @registrationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar registro sanitario'**
+  String get registrationEditTitle;
+
+  /// No description provided for @registrationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar registro'**
+  String get registrationCreate;
+
+  /// No description provided for @registrationNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de registro'**
+  String get registrationNumber;
+
+  /// No description provided for @registrationExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de vencimiento'**
+  String get registrationExpiry;
+
+  /// No description provided for @registrationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro activo'**
+  String get registrationActive;
+
+  /// No description provided for @registrationSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro sanitario guardado.'**
+  String get registrationSaved;
+
+  /// No description provided for @registrationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar registro'**
+  String get registrationDelete;
+
+  /// No description provided for @registrationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el registro sanitario «{number}»?'**
+  String registrationDeleteConfirm(String number);
+
+  /// No description provided for @registrationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro sanitario eliminado.'**
+  String get registrationDeleted;
+
+  /// No description provided for @catalogTabPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentaciones'**
+  String get catalogTabPresentations;
+
+  /// No description provided for @presentationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva presentación'**
+  String get presentationNew;
+
+  /// No description provided for @presentationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar presentación'**
+  String get presentationEditTitle;
+
+  /// No description provided for @presentationCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear presentación'**
+  String get presentationCreate;
+
+  /// No description provided for @presentationCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación creada.'**
+  String get presentationCreated;
+
+  /// No description provided for @presentationUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación actualizada.'**
+  String get presentationUpdated;
+
+  /// No description provided for @presentationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar presentación'**
+  String get presentationDelete;
+
+  /// No description provided for @presentationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar la presentación «{name}»?'**
+  String presentationDeleteConfirm(String name);
+
+  /// No description provided for @presentationDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación eliminada.'**
+  String get presentationDeleted;
+
+  /// No description provided for @presentationSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar presentación'**
+  String get presentationSearch;
+
+  /// No description provided for @presentationEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay presentaciones registradas.'**
+  String get presentationEmpty;
+
+  /// No description provided for @presentationFactorValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{factor} unidades base'**
+  String presentationFactorValue(String factor);
+
+  /// No description provided for @presentationContainer.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de contenedor'**
+  String get presentationContainer;
+
+  /// No description provided for @presentationParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación superior'**
+  String get presentationParent;
+
+  /// No description provided for @presentationNoParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna (primer nivel)'**
+  String get presentationNoParent;
+
+  /// No description provided for @presentationPerParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántas caben en «{parent}»'**
+  String presentationPerParent(String parent);
+
+  /// No description provided for @presentationNotDivisible.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe dividir exactamente las {factor} unidades de la superior.'**
+  String presentationNotDivisible(String factor);
+
+  /// No description provided for @presentationFactor.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades base que contiene'**
+  String get presentationFactor;
+
+  /// No description provided for @presentationFactorPreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Contiene {factor} unidades base.'**
+  String presentationFactorPreview(String factor);
+
+  /// No description provided for @presentationLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay presentaciones que dependen de esta: no se pueden cambiar su superior ni su contenido.'**
+  String get presentationLocked;
+
+  /// No description provided for @presentationActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación activa'**
+  String get presentationActive;
+
+  /// No description provided for @productPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentaciones'**
+  String get productPresentations;
+
+  /// No description provided for @productNoPresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin presentaciones asignadas.'**
+  String get productNoPresentations;
+
+  /// No description provided for @productAssignPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar presentación'**
+  String get productAssignPresentation;
+
+  /// No description provided for @productChoosePresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir presentación'**
+  String get productChoosePresentation;
+
+  /// No description provided for @presentationForPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Para compras'**
+  String get presentationForPurchase;
+
+  /// No description provided for @presentationUseForPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar para compras'**
+  String get presentationUseForPurchase;
+
+  /// No description provided for @presentationRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del producto'**
+  String get presentationRemove;
+
+  /// No description provided for @presentationRemoveConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar la presentación «{name}» de este producto?'**
+  String presentationRemoveConfirm(String name);
+
+  /// No description provided for @presentationRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación quitada.'**
+  String get presentationRemoved;
+
+  /// No description provided for @presentationAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación asignada.'**
+  String get presentationAssigned;
+
+  /// No description provided for @presentationPurchaseSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación de compra actualizada.'**
+  String get presentationPurchaseSet;
+
+  /// No description provided for @kitEditRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar receta'**
+  String get kitEditRecipe;
+
+  /// No description provided for @kitRecipeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta del kit'**
+  String get kitRecipeTitle;
+
+  /// No description provided for @kitRecipeSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Receta guardada.'**
+  String get kitRecipeSaved;
+
+  /// No description provided for @kitNoComponents.
+  ///
+  /// In es, this message translates to:
+  /// **'Este kit no tiene componentes.'**
+  String get kitNoComponents;
+
+  /// No description provided for @presentationAlreadyAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya asignada'**
+  String get presentationAlreadyAssigned;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingrese un correo válido.'**
+  String get validationEmail;
+
+  /// No description provided for @supplierTypeBoth.
+  ///
+  /// In es, this message translates to:
+  /// **'Inventario y gasto'**
+  String get supplierTypeBoth;
+
+  /// No description provided for @supplierType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de proveedor'**
+  String get supplierType;
+
+  /// No description provided for @supplierNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo proveedor'**
+  String get supplierNew;
+
+  /// No description provided for @supplierEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar proveedor'**
+  String get supplierEditTitle;
+
+  /// No description provided for @supplierCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear proveedor'**
+  String get supplierCreate;
+
+  /// No description provided for @supplierCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor creado.'**
+  String get supplierCreated;
+
+  /// No description provided for @supplierUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor actualizado.'**
+  String get supplierUpdated;
+
+  /// No description provided for @supplierActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor activo'**
+  String get supplierActive;
+
+  /// No description provided for @supplierDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar proveedor'**
+  String get supplierDelete;
+
+  /// No description provided for @supplierDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el proveedor «{name}»?'**
+  String supplierDeleteConfirm(String name);
+
+  /// No description provided for @supplierDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor eliminado.'**
+  String get supplierDeleted;
+
+  /// No description provided for @supplierProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Productos que suministra'**
+  String get supplierProducts;
+
+  /// No description provided for @supplierNoProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin productos asignados.'**
+  String get supplierNoProducts;
+
+  /// No description provided for @supplierAssignProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar producto'**
+  String get supplierAssignProduct;
+
+  /// No description provided for @supplierAssignCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignar por categoría'**
+  String get supplierAssignCategory;
+
+  /// No description provided for @supplierRemoveCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar por categoría'**
+  String get supplierRemoveCategory;
+
+  /// No description provided for @supplierRemoveCategoryConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quitarán de este proveedor todos los productos de la categoría, con sus precios.'**
+  String get supplierRemoveCategoryConfirm;
+
+  /// No description provided for @supplierCategoryHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se asignan las variantes activas de la categoría que aún no tenga, con estas condiciones.'**
+  String get supplierCategoryHelp;
+
+  /// No description provided for @termsEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones de suministro'**
+  String get termsEditTitle;
+
+  /// No description provided for @termsChooseProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir producto'**
+  String get termsChooseProduct;
+
+  /// No description provided for @termsVariant.
+  ///
+  /// In es, this message translates to:
+  /// **'Variante'**
+  String get termsVariant;
+
+  /// No description provided for @termsNoVariants.
+  ///
+  /// In es, this message translates to:
+  /// **'El proveedor ya tiene todas las variantes de este producto.'**
+  String get termsNoVariants;
+
+  /// No description provided for @termsPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentación de compra'**
+  String get termsPresentation;
+
+  /// No description provided for @termsNoPresentation.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin presentación'**
+  String get termsNoPresentation;
+
+  /// No description provided for @termsSku.
+  ///
+  /// In es, this message translates to:
+  /// **'Referencia del proveedor'**
+  String get termsSku;
+
+  /// No description provided for @termsPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio unitario'**
+  String get termsPrice;
+
+  /// No description provided for @termsLeadTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Días de entrega'**
+  String get termsLeadTime;
+
+  /// No description provided for @termsPreferred.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor preferido'**
+  String get termsPreferred;
+
+  /// No description provided for @termsPreferredShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Preferido'**
+  String get termsPreferredShort;
+
+  /// No description provided for @termsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Condiciones guardadas.'**
+  String get termsSaved;
+
+  /// No description provided for @termsRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del proveedor'**
+  String get termsRemove;
+
+  /// No description provided for @termsRemoveConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar «{name}» de este proveedor?'**
+  String termsRemoveConfirm(String name);
+
+  /// No description provided for @termsRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto quitado.'**
+  String get termsRemoved;
+
+  /// No description provided for @termsLeadTimeValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Entrega inmediata} =1{1 día de entrega} other{{days} días de entrega}}'**
+  String termsLeadTimeValue(int days);
+
+  /// No description provided for @supplierCategoryRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{La categoría no tenía productos asignados.} =1{Se quitó 1 variante.} other{Se quitaron {count} variantes.}}'**
+  String supplierCategoryRemoved(int count);
+
+  /// No description provided for @supplierCategoryAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes asignadas: {assigned}. Ya estaban: {skipped}.'**
+  String supplierCategoryAssigned(int assigned, int skipped);
+
+  /// No description provided for @barcodeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta de código de barras'**
+  String get barcodeTitle;
+
+  /// No description provided for @barcodeShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir para imprimir'**
+  String get barcodeShare;
+
+  /// No description provided for @barcodeHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se comparte como una página lista para imprimir.'**
+  String get barcodeHelp;
+
+  /// No description provided for @barcodeUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron dibujar las barras.'**
+  String get barcodeUnavailable;
+
+  /// No description provided for @barcodeShareList.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir lista de códigos de barras'**
+  String get barcodeShareList;
+
+  /// No description provided for @barcodeSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Código de barras {code}'**
+  String barcodeSemantics(String code);
+
+  /// No description provided for @accountingFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir un archivo (PDF, imagen, Excel o Word)'**
+  String get accountingFile;
+
+  /// No description provided for @accountingAttach.
+  ///
+  /// In es, this message translates to:
+  /// **'Adjuntar archivo'**
+  String get accountingAttach;
+
+  /// No description provided for @expenseSupplierNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo proveedor de gasto'**
+  String get expenseSupplierNew;
+
+  /// No description provided for @accountingRemoveFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {name}'**
+  String accountingRemoveFile(String name);
+
+  /// No description provided for @purchasingTabApprovals.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobaciones'**
+  String get purchasingTabApprovals;
+
+  /// No description provided for @approvalNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo flujo'**
+  String get approvalNew;
+
+  /// No description provided for @approvalEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar flujo de aprobación'**
+  String get approvalEditTitle;
+
+  /// No description provided for @approvalCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear flujo'**
+  String get approvalCreate;
+
+  /// No description provided for @approvalCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo creado.'**
+  String get approvalCreated;
+
+  /// No description provided for @approvalUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo actualizado.'**
+  String get approvalUpdated;
+
+  /// No description provided for @approvalDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar flujo'**
+  String get approvalDelete;
+
+  /// No description provided for @approvalDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo eliminado.'**
+  String get approvalDeleted;
+
+  /// No description provided for @approvalEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay flujos de aprobación.'**
+  String get approvalEmpty;
+
+  /// No description provided for @approvalAllOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Para órdenes de cualquier monto'**
+  String get approvalAllOrders;
+
+  /// No description provided for @approvalOptionalStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get approvalOptionalStep;
+
+  /// No description provided for @approvalActivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar'**
+  String get approvalActivate;
+
+  /// No description provided for @approvalDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get approvalDeactivate;
+
+  /// No description provided for @approvalMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto mínimo (COP)'**
+  String get approvalMinimum;
+
+  /// No description provided for @approvalMinimumHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Déjelo vacío para que sirva para órdenes de cualquier monto.'**
+  String get approvalMinimumHelp;
+
+  /// No description provided for @approvalActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Flujo activo'**
+  String get approvalActive;
+
+  /// No description provided for @approvalSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos de aprobación'**
+  String get approvalSteps;
+
+  /// No description provided for @approvalRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol que aprueba'**
+  String get approvalRole;
+
+  /// No description provided for @approvalRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso obligatorio'**
+  String get approvalRequired;
+
+  /// No description provided for @approvalAddStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar paso'**
+  String get approvalAddStep;
+
+  /// No description provided for @approvalNeedsStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregue al menos un paso.'**
+  String get approvalNeedsStep;
+
+  /// No description provided for @approvalDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el flujo «{name}»?'**
+  String approvalDeleteConfirm(String name);
+
+  /// No description provided for @approvalFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Para órdenes desde {amount}'**
+  String approvalFrom(String amount);
+
+  /// No description provided for @approvalStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {number}'**
+  String approvalStep(int number);
+
+  /// No description provided for @approvalRemoveStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar paso {number}'**
+  String approvalRemoveStep(int number);
+
+  /// No description provided for @costCentersTabTemplates.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas'**
+  String get costCentersTabTemplates;
+
+  /// No description provided for @costCenterNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo centro'**
+  String get costCenterNew;
+
+  /// No description provided for @costCenterEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar centro de costo'**
+  String get costCenterEditTitle;
+
+  /// No description provided for @costCenterCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear centro'**
+  String get costCenterCreate;
+
+  /// No description provided for @costCenterCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo creado.'**
+  String get costCenterCreated;
+
+  /// No description provided for @costCenterUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo actualizado.'**
+  String get costCenterUpdated;
+
+  /// No description provided for @costCenterType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get costCenterType;
+
+  /// No description provided for @costCenterActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro activo'**
+  String get costCenterActive;
+
+  /// No description provided for @costCenterDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar centro'**
+  String get costCenterDelete;
+
+  /// No description provided for @costCenterDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro de costo eliminado.'**
+  String get costCenterDeleted;
+
+  /// No description provided for @recordDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará «{name}». Si está en uso, el servidor no lo permitirá.'**
+  String recordDeleteConfirm(String name);
+
+  /// No description provided for @serviceNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo servicio'**
+  String get serviceNew;
+
+  /// No description provided for @serviceEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar servicio'**
+  String get serviceEditTitle;
+
+  /// No description provided for @serviceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear servicio'**
+  String get serviceCreate;
+
+  /// No description provided for @serviceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio creado.'**
+  String get serviceCreated;
+
+  /// No description provided for @serviceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio actualizado.'**
+  String get serviceUpdated;
+
+  /// No description provided for @serviceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar servicio'**
+  String get serviceDelete;
+
+  /// No description provided for @serviceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio eliminado.'**
+  String get serviceDeleted;
+
+  /// No description provided for @serviceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio activo'**
+  String get serviceActive;
+
+  /// No description provided for @serviceExternalCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Código externo (opcional)'**
+  String get serviceExternalCode;
+
+  /// No description provided for @serviceNoProcedures.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin procedimientos.'**
+  String get serviceNoProcedures;
+
+  /// No description provided for @serviceAddProcedure.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar procedimiento'**
+  String get serviceAddProcedure;
+
+  /// No description provided for @servicePrices.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifas'**
+  String get servicePrices;
+
+  /// No description provided for @procedureNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo procedimiento'**
+  String get procedureNew;
+
+  /// No description provided for @procedureEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar procedimiento'**
+  String get procedureEditTitle;
+
+  /// No description provided for @procedureCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear procedimiento'**
+  String get procedureCreate;
+
+  /// No description provided for @procedureCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento creado.'**
+  String get procedureCreated;
+
+  /// No description provided for @procedureUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento actualizado.'**
+  String get procedureUpdated;
+
+  /// No description provided for @procedureDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar procedimiento'**
+  String get procedureDelete;
+
+  /// No description provided for @procedureDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento eliminado.'**
+  String get procedureDeleted;
+
+  /// No description provided for @procedureActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento activo'**
+  String get procedureActive;
+
+  /// No description provided for @procedureParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio al que pertenece'**
+  String get procedureParent;
+
+  /// No description provided for @priceNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva tarifa'**
+  String get priceNew;
+
+  /// No description provided for @priceEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar tarifa'**
+  String get priceEditTitle;
+
+  /// No description provided for @priceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear tarifa'**
+  String get priceCreate;
+
+  /// No description provided for @priceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa creada.'**
+  String get priceCreated;
+
+  /// No description provided for @priceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa actualizada.'**
+  String get priceUpdated;
+
+  /// No description provided for @priceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar tarifa'**
+  String get priceDelete;
+
+  /// No description provided for @priceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa eliminada.'**
+  String get priceDeleted;
+
+  /// No description provided for @priceAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor unitario'**
+  String get priceAmount;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente desde'**
+  String get priceFrom;
+
+  /// No description provided for @priceUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente hasta (opcional)'**
+  String get priceUntil;
+
+  /// No description provided for @priceRangeError.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha final no puede ser anterior a la inicial.'**
+  String get priceRangeError;
+
+  /// No description provided for @priceNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones (opcional)'**
+  String get priceNotes;
+
+  /// No description provided for @priceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarifa activa'**
+  String get priceActive;
+
+  /// No description provided for @templateNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva plantilla'**
+  String get templateNew;
+
+  /// No description provided for @templateEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar plantilla'**
+  String get templateEditTitle;
+
+  /// No description provided for @templateCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear plantilla'**
+  String get templateCreate;
+
+  /// No description provided for @templateCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla creada.'**
+  String get templateCreated;
+
+  /// No description provided for @templateUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla actualizada.'**
+  String get templateUpdated;
+
+  /// No description provided for @templateDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar plantilla'**
+  String get templateDelete;
+
+  /// No description provided for @templateDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla eliminada.'**
+  String get templateDeleted;
+
+  /// No description provided for @templateService.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio o procedimiento'**
+  String get templateService;
+
+  /// No description provided for @templateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get templateTitle;
+
+  /// No description provided for @templateContent.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto de la plantilla'**
+  String get templateContent;
+
+  /// No description provided for @templateFormatWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Si cambia el texto se pierde el formato (negritas, listas) aplicado en el web.'**
+  String get templateFormatWarning;
+
+  /// No description provided for @templateActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla activa'**
+  String get templateActive;
+
+  /// No description provided for @templateUntitled.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla sin título'**
+  String get templateUntitled;
+
+  /// No description provided for @templatesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay plantillas de evolución.'**
+  String get templatesEmpty;
+
+  /// No description provided for @clinicalRecordEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar registro'**
+  String get clinicalRecordEdit;
+
+  /// No description provided for @clinicalRecordEdited.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro actualizado.'**
+  String get clinicalRecordEdited;
+
+  /// No description provided for @clinicalRecordExternalId.
+  ///
+  /// In es, this message translates to:
+  /// **'ID en el sistema clínico (HIS)'**
+  String get clinicalRecordExternalId;
+
+  /// No description provided for @clinicalRecordFirstName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombres'**
+  String get clinicalRecordFirstName;
+
+  /// No description provided for @clinicalRecordLastName.
+  ///
+  /// In es, this message translates to:
+  /// **'Apellidos'**
+  String get clinicalRecordLastName;
+
+  /// No description provided for @clinicalRecordNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas (opcional)'**
+  String get clinicalRecordNotes;
+
+  /// No description provided for @clinicalRecordActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro activo'**
+  String get clinicalRecordActive;
+
+  /// No description provided for @clinicalRecordProcedure.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento'**
+  String get clinicalRecordProcedure;
+
+  /// No description provided for @clinicalRecordChangeService.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar procedimiento'**
+  String get clinicalRecordChangeService;
+
+  /// No description provided for @clinicalRecordQuantityPositive.
+  ///
+  /// In es, this message translates to:
+  /// **'La cantidad debe ser mayor a cero.'**
+  String get clinicalRecordQuantityPositive;
+
+  /// No description provided for @clinicalRecordNotesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.'**
+  String get clinicalRecordNotesHelp;
+
+  /// No description provided for @navAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administración'**
+  String get navAdmin;
+
+  /// No description provided for @adminTabUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get adminTabUsers;
+
+  /// No description provided for @adminTabRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Roles'**
+  String get adminTabRoles;
+
+  /// No description provided for @adminTabApprovers.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobadores'**
+  String get adminTabApprovers;
+
+  /// No description provided for @userNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo usuario'**
+  String get userNew;
+
+  /// No description provided for @userEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar usuario'**
+  String get userEditTitle;
+
+  /// No description provided for @userCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear usuario'**
+  String get userCreate;
+
+  /// No description provided for @userCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.'**
+  String get userCreated;
+
+  /// No description provided for @userUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario actualizado.'**
+  String get userUpdated;
+
+  /// No description provided for @userDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar usuario'**
+  String get userDelete;
+
+  /// No description provided for @userDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará a {name}. Esta acción no se puede deshacer.'**
+  String userDeleteConfirm(String name);
+
+  /// No description provided for @userDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario eliminado.'**
+  String get userDeleted;
+
+  /// No description provided for @userSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o correo'**
+  String get userSearchHint;
+
+  /// No description provided for @userFilterActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get userFilterActive;
+
+  /// No description provided for @userFilterInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactivos'**
+  String get userFilterInactive;
+
+  /// No description provided for @usersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay usuarios con esos filtros.'**
+  String get usersEmpty;
+
+  /// No description provided for @userNoRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin roles'**
+  String get userNoRoles;
+
+  /// No description provided for @userEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get userEmail;
+
+  /// No description provided for @userPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono (opcional)'**
+  String get userPhone;
+
+  /// No description provided for @userPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña'**
+  String get userPassword;
+
+  /// No description provided for @userPasswordKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Déjela vacía para conservar la actual.'**
+  String get userPasswordKeep;
+
+  /// No description provided for @userPasswordShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Use al menos {count} caracteres.'**
+  String userPasswordShort(String count);
+
+  /// No description provided for @userPasswordShow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar contraseña'**
+  String get userPasswordShow;
+
+  /// No description provided for @userPasswordHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar contraseña'**
+  String get userPasswordHide;
+
+  /// No description provided for @userActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario activo'**
+  String get userActive;
+
+  /// No description provided for @userSelfActiveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede desactivar su propia cuenta.'**
+  String get userSelfActiveHelp;
+
+  /// No description provided for @userRoles.
+  ///
+  /// In es, this message translates to:
+  /// **'Roles'**
+  String get userRoles;
+
+  /// No description provided for @userRoleRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Elija al menos un rol. Para quitar el acceso, desactive el usuario.'**
+  String get userRoleRequired;
+
+  /// No description provided for @userWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacenes asignados'**
+  String get userWarehouses;
+
+  /// No description provided for @userSensors.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos asignados'**
+  String get userSensors;
+
+  /// No description provided for @userWarehousesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar, los equipos de monitoreo del usuario se reemplazan por los de estos almacenes.'**
+  String get userWarehousesHelp;
+
+  /// No description provided for @userSensorsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos de monitoreo que el usuario puede ver y operar.'**
+  String get userSensorsHelp;
+
+  /// No description provided for @userAssignmentEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay elementos disponibles para asignar.'**
+  String get userAssignmentEmpty;
+
+  /// No description provided for @userAssignmentSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignación guardada.'**
+  String get userAssignmentSaved;
+
+  /// No description provided for @approversHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios que pueden aprobar descuentos en órdenes de servicio. Para cambiarlo, edite sus roles.'**
+  String get approversHelp;
+
+  /// No description provided for @approversEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún usuario puede aprobar descuentos.'**
+  String get approversEmpty;
+
+  /// No description provided for @roleNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo rol'**
+  String get roleNew;
+
+  /// No description provided for @roleEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar rol'**
+  String get roleEditTitle;
+
+  /// No description provided for @roleCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear rol'**
+  String get roleCreate;
+
+  /// No description provided for @roleCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol creado.'**
+  String get roleCreated;
+
+  /// No description provided for @roleUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol actualizado.'**
+  String get roleUpdated;
+
+  /// No description provided for @roleDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar rol'**
+  String get roleDelete;
+
+  /// No description provided for @roleDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará el rol {name}.'**
+  String roleDeleteConfirm(String name);
+
+  /// No description provided for @roleDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol eliminado.'**
+  String get roleDeleted;
+
+  /// No description provided for @rolesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay roles.'**
+  String get rolesEmpty;
+
+  /// No description provided for @roleName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del rol'**
+  String get roleName;
+
+  /// No description provided for @roleNameLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre de este rol no se puede cambiar.'**
+  String get roleNameLocked;
+
+  /// No description provided for @roleModuleAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los permisos de {module}'**
+  String roleModuleAll(String module);
+
+  /// No description provided for @roleSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Permisos: {permissions} · Usuarios: {users}'**
+  String roleSummary(int permissions, int users);
+
+  /// No description provided for @rolePermissions.
+  ///
+  /// In es, this message translates to:
+  /// **'Permisos marcados: {count}'**
+  String rolePermissions(int count);
+
+  /// No description provided for @roleModuleCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de {total}'**
+  String roleModuleCount(int count, int total);
+
+  /// No description provided for @permissionModule.
+  ///
+  /// In es, this message translates to:
+  /// **'{module, select, usuarios{Usuarios} roles{Roles} almacenes{Almacenes} zonas{Zonas} ubicaciones{Ubicaciones} generic_products{Productos} product_variants{Variantes de producto} proveedores{Proveedores} lotes{Lotes} stock{Existencias} movimientos{Movimientos} ordenes_compra{Órdenes de compra} ordenes_gasto{Órdenes de gasto} sensores{Equipos de monitoreo} lecturas{Lecturas} reglas_alerta{Reglas de alerta} auditoria{Auditoría} reportes{Reportes} integraciones{Integraciones} consumos{Consumos} tablero{Tablero} notificaciones{Notificaciones} centros_costo{Centros de costo} servicios_medicos{Servicios médicos} procedimientos{Procedimientos y tarifas} registros_procedimientos{Registros clínicos} plantillas_clinicas{Plantillas clínicas} evoluciones_clinicas{Evoluciones clínicas} medicamentos_procedimiento{Medicamentos del procedimiento} ordenes_servicio{Órdenes de servicio} listas_precios{Listas de precios} activos{Activos} activos_catalogos{Catálogos de activos} activos_traslados{Traslados de activos} activos_mantenimientos{Mantenimientos} activos_documentos{Documentos de activos} other{{module}}}'**
+  String permissionModule(String module);
+
+  /// No description provided for @permissionAction.
+  ///
+  /// In es, this message translates to:
+  /// **'{action, select, ver{Ver} crear{Crear} editar{Editar} eliminar{Eliminar} asignar{Asignar} importar{Importar} barcode{Códigos de barras} entrada{Entradas} salida{Salidas} transferir{Transferir} ajuste{Ajustes} devolucion{Devoluciones} baja{Bajas} confirmar{Confirmar} cancelar{Cancelar} enviar_correo{Enviar por correo} aprobar{Aprobar} enviar{Enviar} recibir{Recibir} consolidar{Consolidar} pagos{Pagos} factura{Facturas} exportar{Exportar} configurar{Configurar} dar_baja{Dar de baja} comentar{Comentar} solicitar{Solicitar} programar{Programar} ejecutar{Ejecutar} cargar{Cargar} other{{action}}}'**
+  String permissionAction(String action);
+
+  /// No description provided for @assetsTabCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías'**
+  String get assetsTabCategories;
+
+  /// No description provided for @assetsTabSites.
+  ///
+  /// In es, this message translates to:
+  /// **'Sedes'**
+  String get assetsTabSites;
+
+  /// No description provided for @assetCategoriesSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar categoría'**
+  String get assetCategoriesSearchHint;
+
+  /// No description provided for @assetCategoriesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay categorías de activos.'**
+  String get assetCategoriesEmpty;
+
+  /// No description provided for @assetCategoryNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva categoría'**
+  String get assetCategoryNew;
+
+  /// No description provided for @assetCategoryEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar categoría'**
+  String get assetCategoryEdit;
+
+  /// No description provided for @assetCategoryCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear categoría'**
+  String get assetCategoryCreate;
+
+  /// No description provided for @assetCategoryCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría creada.'**
+  String get assetCategoryCreated;
+
+  /// No description provided for @assetCategoryUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría actualizada.'**
+  String get assetCategoryUpdated;
+
+  /// No description provided for @assetCategoryDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar categoría'**
+  String get assetCategoryDelete;
+
+  /// No description provided for @assetCategoryDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría eliminada.'**
+  String get assetCategoryDeleted;
+
+  /// No description provided for @assetCategoryActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría activa'**
+  String get assetCategoryActive;
+
+  /// No description provided for @assetSitesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay sedes registradas.'**
+  String get assetSitesEmpty;
+
+  /// No description provided for @assetSiteNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva sede'**
+  String get assetSiteNew;
+
+  /// No description provided for @assetSiteEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar sede'**
+  String get assetSiteEdit;
+
+  /// No description provided for @assetSiteCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sede'**
+  String get assetSiteCreate;
+
+  /// No description provided for @assetSiteCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede creada.'**
+  String get assetSiteCreated;
+
+  /// No description provided for @assetSiteUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede actualizada.'**
+  String get assetSiteUpdated;
+
+  /// No description provided for @assetSiteDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar sede'**
+  String get assetSiteDelete;
+
+  /// No description provided for @assetSiteDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede eliminada.'**
+  String get assetSiteDeleted;
+
+  /// No description provided for @assetSiteActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede activa'**
+  String get assetSiteActive;
+
+  /// No description provided for @assetSiteAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get assetSiteAddress;
+
+  /// No description provided for @assetSiteNoPlaces.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta sede aún no tiene sitios.'**
+  String get assetSiteNoPlaces;
+
+  /// No description provided for @assetSitePlaces.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin sitios} =1{1 sitio} other{{count} sitios}}'**
+  String assetSitePlaces(int count);
+
+  /// No description provided for @assetPlaceAssets.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Sin activos} =1{1 activo} other{{count} activos}}'**
+  String assetPlaceAssets(int count);
+
+  /// No description provided for @assetPlaceAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar sitio'**
+  String get assetPlaceAdd;
+
+  /// No description provided for @assetPlaceEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar sitio'**
+  String get assetPlaceEdit;
+
+  /// No description provided for @assetPlaceCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sitio'**
+  String get assetPlaceCreate;
+
+  /// No description provided for @assetPlaceCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio creado.'**
+  String get assetPlaceCreated;
+
+  /// No description provided for @assetPlaceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio actualizado.'**
+  String get assetPlaceUpdated;
+
+  /// No description provided for @assetPlaceDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar sitio'**
+  String get assetPlaceDelete;
+
+  /// No description provided for @assetPlaceDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio eliminado.'**
+  String get assetPlaceDeleted;
+
+  /// No description provided for @assetPlaceActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio activo'**
+  String get assetPlaceActive;
+
+  /// No description provided for @assetPlaceSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede'**
+  String get assetPlaceSite;
+
+  /// No description provided for @assetPrintExport.
+  ///
+  /// In es, this message translates to:
+  /// **'Imprimir y exportar'**
+  String get assetPrintExport;
+
+  /// No description provided for @assetListLabels.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiquetas de esta lista (PDF)'**
+  String get assetListLabels;
+
+  /// No description provided for @assetExportInventory.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar inventario (Excel)'**
+  String get assetExportInventory;
+
+  /// No description provided for @assetLabelAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta QR (PDF)'**
+  String get assetLabelAction;
+
+  /// No description provided for @maintenanceExport.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar cronograma (Excel)'**
+  String get maintenanceExport;
+
+  /// No description provided for @sensorUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios con acceso'**
+  String get sensorUsers;
+
+  /// No description provided for @sensorUsersHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Quienes marque podrán ver este equipo y registrar sus lecturas.'**
+  String get sensorUsersHelp;
+
+  /// No description provided for @readingLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Consultando el último registro…'**
+  String get readingLoading;
+
+  /// No description provided for @readingLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Último registro: {detail}'**
+  String readingLast(String detail);
+
+  /// No description provided for @movementProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto'**
+  String get movementProduct;
+
+  /// No description provided for @movementBrand.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca o laboratorio'**
+  String get movementBrand;
+
+  /// No description provided for @movementLot.
+  ///
+  /// In es, this message translates to:
+  /// **'Lote'**
+  String get movementLot;
+
+  /// No description provided for @movementExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence'**
+  String get movementExpiry;
+
+  /// No description provided for @movementQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get movementQuantity;
+
+  /// No description provided for @movementDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get movementDate;
+
+  /// No description provided for @movementUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado por'**
+  String get movementUser;
+
+  /// No description provided for @movementReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo'**
+  String get movementReason;
+
+  /// No description provided for @movementNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get movementNotes;
 }
 
 class _AppLocalizationsDelegate

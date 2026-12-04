@@ -3551,7 +3551,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String assetDeleteBody(String name) {
-    return 'Se eliminará el activo $name. Use esta opción solo si lo registró por error; si ya tiene mantenimientos o traslados, el sistema no lo permitirá y deberá darlo de baja.';
+    return 'Se eliminará el activo $name. Use esta opción solo si lo registró por error; si ya tiene mantenimientos, traslados, documentos, planes o comentarios, el sistema no lo permitirá y deberá darlo de baja.';
   }
 
   @override
@@ -4036,7 +4036,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteNotChecked =>
-      'Antes de eliminar, verifique que no tenga existencias ni equipos.';
+      'Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.';
 
   @override
   String get warehouseSearch => 'Buscar por nombre o código';
@@ -4133,7 +4133,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String categoryDeleteConfirm(String name) {
-    return '¿Eliminar la categoría «$name»? Sus subcategorías quedarán sin categoría superior.';
+    return '¿Eliminar la categoría «$name»? Si tiene productos o subcategorías, el sistema no lo permitirá.';
   }
 
   @override
@@ -4215,7 +4215,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String classificationDeleteConfirm(String name) {
-    return '¿Eliminar la clasificación «$name»? Verifique antes que ningún producto la use.';
+    return '¿Eliminar la clasificación «$name»? Si algún producto la usa, el sistema no lo permitirá.';
   }
 
   @override
@@ -4360,4 +4360,1176 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationMaxWeight => 'Peso máximo (kg)';
+
+  @override
+  String get validationInteger => 'Ingrese un número entero.';
+
+  @override
+  String get catalogShowInactive => 'Incluir inactivos';
+
+  @override
+  String get productNew => 'Nuevo producto';
+
+  @override
+  String get productEditTitle => 'Editar producto';
+
+  @override
+  String get productCreate => 'Crear producto';
+
+  @override
+  String get productCreated => 'Producto creado.';
+
+  @override
+  String get productUpdated => 'Producto actualizado.';
+
+  @override
+  String get productDelete => 'Eliminar producto';
+
+  @override
+  String productDeleteConfirm(String name) {
+    return '¿Eliminar el producto «$name»?';
+  }
+
+  @override
+  String get productDeleted => 'Producto eliminado.';
+
+  @override
+  String get productNoClassification => 'Sin clasificación';
+
+  @override
+  String get productRequiresColdChain => 'Requiere cadena de frío';
+
+  @override
+  String get productVolume => 'Volumen por unidad (cm³)';
+
+  @override
+  String get productWeight => 'Peso por unidad (kg)';
+
+  @override
+  String get productActive => 'Producto activo';
+
+  @override
+  String get productActiveHelp =>
+      'Un producto inactivo no aparece en las búsquedas para operar.';
+
+  @override
+  String get kitNeedsComponents => 'Agregue al menos un componente.';
+
+  @override
+  String get kitAddComponent => 'Agregar componente';
+
+  @override
+  String get kitChooseComponent => 'Elegir componente';
+
+  @override
+  String kitRemoveComponent(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String get kitQuantityPerKit => 'Cantidad por kit';
+
+  @override
+  String get variantNew => 'Agregar variante';
+
+  @override
+  String get variantEditTitle => 'Editar variante';
+
+  @override
+  String get variantCreate => 'Crear variante';
+
+  @override
+  String get variantCreated => 'Variante creada.';
+
+  @override
+  String get variantUpdated => 'Variante actualizada.';
+
+  @override
+  String get variantDelete => 'Eliminar variante';
+
+  @override
+  String variantDeleteConfirm(String name) {
+    return '¿Eliminar la variante «$name»?';
+  }
+
+  @override
+  String get variantDeleted => 'Variante eliminada.';
+
+  @override
+  String get variantUnbranded => 'Sin marca';
+
+  @override
+  String get variantSerie => 'Serie o referencia';
+
+  @override
+  String get variantUsefulLife => 'Vida útil';
+
+  @override
+  String get variantActive => 'Variante activa';
+
+  @override
+  String get registrationNew => 'Agregar registro sanitario';
+
+  @override
+  String get registrationEditTitle => 'Editar registro sanitario';
+
+  @override
+  String get registrationCreate => 'Guardar registro';
+
+  @override
+  String get registrationNumber => 'Número de registro';
+
+  @override
+  String get registrationExpiry => 'Fecha de vencimiento';
+
+  @override
+  String get registrationActive => 'Registro activo';
+
+  @override
+  String get registrationSaved => 'Registro sanitario guardado.';
+
+  @override
+  String get registrationDelete => 'Eliminar registro';
+
+  @override
+  String registrationDeleteConfirm(String number) {
+    return '¿Eliminar el registro sanitario «$number»?';
+  }
+
+  @override
+  String get registrationDeleted => 'Registro sanitario eliminado.';
+
+  @override
+  String get catalogTabPresentations => 'Presentaciones';
+
+  @override
+  String get presentationNew => 'Nueva presentación';
+
+  @override
+  String get presentationEditTitle => 'Editar presentación';
+
+  @override
+  String get presentationCreate => 'Crear presentación';
+
+  @override
+  String get presentationCreated => 'Presentación creada.';
+
+  @override
+  String get presentationUpdated => 'Presentación actualizada.';
+
+  @override
+  String get presentationDelete => 'Eliminar presentación';
+
+  @override
+  String presentationDeleteConfirm(String name) {
+    return '¿Eliminar la presentación «$name»?';
+  }
+
+  @override
+  String get presentationDeleted => 'Presentación eliminada.';
+
+  @override
+  String get presentationSearch => 'Buscar presentación';
+
+  @override
+  String get presentationEmpty => 'No hay presentaciones registradas.';
+
+  @override
+  String presentationFactorValue(String factor) {
+    return '$factor unidades base';
+  }
+
+  @override
+  String get presentationContainer => 'Tipo de contenedor';
+
+  @override
+  String get presentationParent => 'Presentación superior';
+
+  @override
+  String get presentationNoParent => 'Ninguna (primer nivel)';
+
+  @override
+  String presentationPerParent(String parent) {
+    return 'Cuántas caben en «$parent»';
+  }
+
+  @override
+  String presentationNotDivisible(String factor) {
+    return 'Debe dividir exactamente las $factor unidades de la superior.';
+  }
+
+  @override
+  String get presentationFactor => 'Unidades base que contiene';
+
+  @override
+  String presentationFactorPreview(String factor) {
+    return 'Contiene $factor unidades base.';
+  }
+
+  @override
+  String get presentationLocked =>
+      'Hay presentaciones que dependen de esta: no se pueden cambiar su superior ni su contenido.';
+
+  @override
+  String get presentationActive => 'Presentación activa';
+
+  @override
+  String get productPresentations => 'Presentaciones';
+
+  @override
+  String get productNoPresentations => 'Sin presentaciones asignadas.';
+
+  @override
+  String get productAssignPresentation => 'Asignar presentación';
+
+  @override
+  String get productChoosePresentation => 'Elegir presentación';
+
+  @override
+  String get presentationForPurchase => 'Para compras';
+
+  @override
+  String get presentationUseForPurchase => 'Usar para compras';
+
+  @override
+  String get presentationRemove => 'Quitar del producto';
+
+  @override
+  String presentationRemoveConfirm(String name) {
+    return '¿Quitar la presentación «$name» de este producto?';
+  }
+
+  @override
+  String get presentationRemoved => 'Presentación quitada.';
+
+  @override
+  String get presentationAssigned => 'Presentación asignada.';
+
+  @override
+  String get presentationPurchaseSet => 'Presentación de compra actualizada.';
+
+  @override
+  String get kitEditRecipe => 'Editar receta';
+
+  @override
+  String get kitRecipeTitle => 'Receta del kit';
+
+  @override
+  String get kitRecipeSaved => 'Receta guardada.';
+
+  @override
+  String get kitNoComponents => 'Este kit no tiene componentes.';
+
+  @override
+  String get presentationAlreadyAssigned => 'Ya asignada';
+
+  @override
+  String get validationEmail => 'Ingrese un correo válido.';
+
+  @override
+  String get supplierTypeBoth => 'Inventario y gasto';
+
+  @override
+  String get supplierType => 'Tipo de proveedor';
+
+  @override
+  String get supplierNew => 'Nuevo proveedor';
+
+  @override
+  String get supplierEditTitle => 'Editar proveedor';
+
+  @override
+  String get supplierCreate => 'Crear proveedor';
+
+  @override
+  String get supplierCreated => 'Proveedor creado.';
+
+  @override
+  String get supplierUpdated => 'Proveedor actualizado.';
+
+  @override
+  String get supplierActive => 'Proveedor activo';
+
+  @override
+  String get supplierDelete => 'Eliminar proveedor';
+
+  @override
+  String supplierDeleteConfirm(String name) {
+    return '¿Eliminar el proveedor «$name»?';
+  }
+
+  @override
+  String get supplierDeleted => 'Proveedor eliminado.';
+
+  @override
+  String get supplierProducts => 'Productos que suministra';
+
+  @override
+  String get supplierNoProducts => 'Sin productos asignados.';
+
+  @override
+  String get supplierAssignProduct => 'Asignar producto';
+
+  @override
+  String get supplierAssignCategory => 'Asignar por categoría';
+
+  @override
+  String get supplierRemoveCategory => 'Quitar por categoría';
+
+  @override
+  String get supplierRemoveCategoryConfirm =>
+      'Se quitarán de este proveedor todos los productos de la categoría, con sus precios.';
+
+  @override
+  String get supplierCategoryHelp =>
+      'Se asignan las variantes activas de la categoría que aún no tenga, con estas condiciones.';
+
+  @override
+  String get termsEditTitle => 'Condiciones de suministro';
+
+  @override
+  String get termsChooseProduct => 'Elegir producto';
+
+  @override
+  String get termsVariant => 'Variante';
+
+  @override
+  String get termsNoVariants =>
+      'El proveedor ya tiene todas las variantes de este producto.';
+
+  @override
+  String get termsPresentation => 'Presentación de compra';
+
+  @override
+  String get termsNoPresentation => 'Sin presentación';
+
+  @override
+  String get termsSku => 'Referencia del proveedor';
+
+  @override
+  String get termsPrice => 'Precio unitario';
+
+  @override
+  String get termsLeadTime => 'Días de entrega';
+
+  @override
+  String get termsPreferred => 'Proveedor preferido';
+
+  @override
+  String get termsPreferredShort => 'Preferido';
+
+  @override
+  String get termsSaved => 'Condiciones guardadas.';
+
+  @override
+  String get termsRemove => 'Quitar del proveedor';
+
+  @override
+  String termsRemoveConfirm(String name) {
+    return '¿Quitar «$name» de este proveedor?';
+  }
+
+  @override
+  String get termsRemoved => 'Producto quitado.';
+
+  @override
+  String termsLeadTimeValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días de entrega',
+      one: '1 día de entrega',
+      zero: 'Entrega inmediata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierCategoryRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se quitaron $count variantes.',
+      one: 'Se quitó 1 variante.',
+      zero: 'La categoría no tenía productos asignados.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierCategoryAssigned(int assigned, int skipped) {
+    return 'Variantes asignadas: $assigned. Ya estaban: $skipped.';
+  }
+
+  @override
+  String get barcodeTitle => 'Etiqueta de código de barras';
+
+  @override
+  String get barcodeShare => 'Compartir para imprimir';
+
+  @override
+  String get barcodeHelp => 'Se comparte como una página lista para imprimir.';
+
+  @override
+  String get barcodeUnavailable => 'No se pudieron dibujar las barras.';
+
+  @override
+  String get barcodeShareList => 'Compartir lista de códigos de barras';
+
+  @override
+  String barcodeSemantics(String code) {
+    return 'Código de barras $code';
+  }
+
+  @override
+  String get accountingFile => 'Elegir un archivo (PDF, imagen, Excel o Word)';
+
+  @override
+  String get accountingAttach => 'Adjuntar archivo';
+
+  @override
+  String get expenseSupplierNew => 'Nuevo proveedor de gasto';
+
+  @override
+  String accountingRemoveFile(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String get purchasingTabApprovals => 'Aprobaciones';
+
+  @override
+  String get approvalNew => 'Nuevo flujo';
+
+  @override
+  String get approvalEditTitle => 'Editar flujo de aprobación';
+
+  @override
+  String get approvalCreate => 'Crear flujo';
+
+  @override
+  String get approvalCreated => 'Flujo creado.';
+
+  @override
+  String get approvalUpdated => 'Flujo actualizado.';
+
+  @override
+  String get approvalDelete => 'Eliminar flujo';
+
+  @override
+  String get approvalDeleted => 'Flujo eliminado.';
+
+  @override
+  String get approvalEmpty => 'No hay flujos de aprobación.';
+
+  @override
+  String get approvalAllOrders => 'Para órdenes de cualquier monto';
+
+  @override
+  String get approvalOptionalStep => 'Opcional';
+
+  @override
+  String get approvalActivate => 'Activar';
+
+  @override
+  String get approvalDeactivate => 'Desactivar';
+
+  @override
+  String get approvalMinimum => 'Monto mínimo (COP)';
+
+  @override
+  String get approvalMinimumHelp =>
+      'Déjelo vacío para que sirva para órdenes de cualquier monto.';
+
+  @override
+  String get approvalActive => 'Flujo activo';
+
+  @override
+  String get approvalSteps => 'Pasos de aprobación';
+
+  @override
+  String get approvalRole => 'Rol que aprueba';
+
+  @override
+  String get approvalRequired => 'Paso obligatorio';
+
+  @override
+  String get approvalAddStep => 'Agregar paso';
+
+  @override
+  String get approvalNeedsStep => 'Agregue al menos un paso.';
+
+  @override
+  String approvalDeleteConfirm(String name) {
+    return '¿Eliminar el flujo «$name»?';
+  }
+
+  @override
+  String approvalFrom(String amount) {
+    return 'Para órdenes desde $amount';
+  }
+
+  @override
+  String approvalStep(int number) {
+    return 'Paso $number';
+  }
+
+  @override
+  String approvalRemoveStep(int number) {
+    return 'Quitar paso $number';
+  }
+
+  @override
+  String get costCentersTabTemplates => 'Plantillas';
+
+  @override
+  String get costCenterNew => 'Nuevo centro';
+
+  @override
+  String get costCenterEditTitle => 'Editar centro de costo';
+
+  @override
+  String get costCenterCreate => 'Crear centro';
+
+  @override
+  String get costCenterCreated => 'Centro de costo creado.';
+
+  @override
+  String get costCenterUpdated => 'Centro de costo actualizado.';
+
+  @override
+  String get costCenterType => 'Tipo';
+
+  @override
+  String get costCenterActive => 'Centro activo';
+
+  @override
+  String get costCenterDelete => 'Eliminar centro';
+
+  @override
+  String get costCenterDeleted => 'Centro de costo eliminado.';
+
+  @override
+  String recordDeleteConfirm(String name) {
+    return 'Se eliminará «$name». Si está en uso, el servidor no lo permitirá.';
+  }
+
+  @override
+  String get serviceNew => 'Nuevo servicio';
+
+  @override
+  String get serviceEditTitle => 'Editar servicio';
+
+  @override
+  String get serviceCreate => 'Crear servicio';
+
+  @override
+  String get serviceCreated => 'Servicio creado.';
+
+  @override
+  String get serviceUpdated => 'Servicio actualizado.';
+
+  @override
+  String get serviceDelete => 'Eliminar servicio';
+
+  @override
+  String get serviceDeleted => 'Servicio eliminado.';
+
+  @override
+  String get serviceActive => 'Servicio activo';
+
+  @override
+  String get serviceExternalCode => 'Código externo (opcional)';
+
+  @override
+  String get serviceNoProcedures => 'Sin procedimientos.';
+
+  @override
+  String get serviceAddProcedure => 'Agregar procedimiento';
+
+  @override
+  String get servicePrices => 'Tarifas';
+
+  @override
+  String get procedureNew => 'Nuevo procedimiento';
+
+  @override
+  String get procedureEditTitle => 'Editar procedimiento';
+
+  @override
+  String get procedureCreate => 'Crear procedimiento';
+
+  @override
+  String get procedureCreated => 'Procedimiento creado.';
+
+  @override
+  String get procedureUpdated => 'Procedimiento actualizado.';
+
+  @override
+  String get procedureDelete => 'Eliminar procedimiento';
+
+  @override
+  String get procedureDeleted => 'Procedimiento eliminado.';
+
+  @override
+  String get procedureActive => 'Procedimiento activo';
+
+  @override
+  String get procedureParent => 'Servicio al que pertenece';
+
+  @override
+  String get priceNew => 'Nueva tarifa';
+
+  @override
+  String get priceEditTitle => 'Editar tarifa';
+
+  @override
+  String get priceCreate => 'Crear tarifa';
+
+  @override
+  String get priceCreated => 'Tarifa creada.';
+
+  @override
+  String get priceUpdated => 'Tarifa actualizada.';
+
+  @override
+  String get priceDelete => 'Eliminar tarifa';
+
+  @override
+  String get priceDeleted => 'Tarifa eliminada.';
+
+  @override
+  String get priceAmount => 'Valor unitario';
+
+  @override
+  String get priceFrom => 'Vigente desde';
+
+  @override
+  String get priceUntil => 'Vigente hasta (opcional)';
+
+  @override
+  String get priceRangeError =>
+      'La fecha final no puede ser anterior a la inicial.';
+
+  @override
+  String get priceNotes => 'Observaciones (opcional)';
+
+  @override
+  String get priceActive => 'Tarifa activa';
+
+  @override
+  String get templateNew => 'Nueva plantilla';
+
+  @override
+  String get templateEditTitle => 'Editar plantilla';
+
+  @override
+  String get templateCreate => 'Crear plantilla';
+
+  @override
+  String get templateCreated => 'Plantilla creada.';
+
+  @override
+  String get templateUpdated => 'Plantilla actualizada.';
+
+  @override
+  String get templateDelete => 'Eliminar plantilla';
+
+  @override
+  String get templateDeleted => 'Plantilla eliminada.';
+
+  @override
+  String get templateService => 'Servicio o procedimiento';
+
+  @override
+  String get templateTitle => 'Título';
+
+  @override
+  String get templateContent => 'Texto de la plantilla';
+
+  @override
+  String get templateFormatWarning =>
+      'Si cambia el texto se pierde el formato (negritas, listas) aplicado en el web.';
+
+  @override
+  String get templateActive => 'Plantilla activa';
+
+  @override
+  String get templateUntitled => 'Plantilla sin título';
+
+  @override
+  String get templatesEmpty => 'No hay plantillas de evolución.';
+
+  @override
+  String get clinicalRecordEdit => 'Editar registro';
+
+  @override
+  String get clinicalRecordEdited => 'Registro actualizado.';
+
+  @override
+  String get clinicalRecordExternalId => 'ID en el sistema clínico (HIS)';
+
+  @override
+  String get clinicalRecordFirstName => 'Nombres';
+
+  @override
+  String get clinicalRecordLastName => 'Apellidos';
+
+  @override
+  String get clinicalRecordNotes => 'Notas (opcional)';
+
+  @override
+  String get clinicalRecordActive => 'Registro activo';
+
+  @override
+  String get clinicalRecordProcedure => 'Procedimiento';
+
+  @override
+  String get clinicalRecordChangeService => 'Cambiar procedimiento';
+
+  @override
+  String get clinicalRecordQuantityPositive =>
+      'La cantidad debe ser mayor a cero.';
+
+  @override
+  String get clinicalRecordNotesHelp =>
+      'Las notas guardadas no se muestran. Escriba solo si quiere reemplazarlas.';
+
+  @override
+  String get navAdmin => 'Administración';
+
+  @override
+  String get adminTabUsers => 'Usuarios';
+
+  @override
+  String get adminTabRoles => 'Roles';
+
+  @override
+  String get adminTabApprovers => 'Aprobadores';
+
+  @override
+  String get userNew => 'Nuevo usuario';
+
+  @override
+  String get userEditTitle => 'Editar usuario';
+
+  @override
+  String get userCreate => 'Crear usuario';
+
+  @override
+  String get userCreated =>
+      'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.';
+
+  @override
+  String get userUpdated => 'Usuario actualizado.';
+
+  @override
+  String get userDelete => 'Eliminar usuario';
+
+  @override
+  String userDeleteConfirm(String name) {
+    return 'Se eliminará a $name. Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get userDeleted => 'Usuario eliminado.';
+
+  @override
+  String get userSearchHint => 'Buscar por nombre o correo';
+
+  @override
+  String get userFilterActive => 'Activos';
+
+  @override
+  String get userFilterInactive => 'Inactivos';
+
+  @override
+  String get usersEmpty => 'No hay usuarios con esos filtros.';
+
+  @override
+  String get userNoRoles => 'Sin roles';
+
+  @override
+  String get userEmail => 'Correo';
+
+  @override
+  String get userPhone => 'Teléfono (opcional)';
+
+  @override
+  String get userPassword => 'Contraseña';
+
+  @override
+  String get userPasswordKeep => 'Déjela vacía para conservar la actual.';
+
+  @override
+  String userPasswordShort(String count) {
+    return 'Use al menos $count caracteres.';
+  }
+
+  @override
+  String get userPasswordShow => 'Mostrar contraseña';
+
+  @override
+  String get userPasswordHide => 'Ocultar contraseña';
+
+  @override
+  String get userActive => 'Usuario activo';
+
+  @override
+  String get userSelfActiveHelp => 'No puede desactivar su propia cuenta.';
+
+  @override
+  String get userRoles => 'Roles';
+
+  @override
+  String get userRoleRequired =>
+      'Elija al menos un rol. Para quitar el acceso, desactive el usuario.';
+
+  @override
+  String get userWarehouses => 'Almacenes asignados';
+
+  @override
+  String get userSensors => 'Equipos asignados';
+
+  @override
+  String get userWarehousesHelp =>
+      'Al guardar, los equipos de monitoreo del usuario se reemplazan por los de estos almacenes.';
+
+  @override
+  String get userSensorsHelp =>
+      'Equipos de monitoreo que el usuario puede ver y operar.';
+
+  @override
+  String get userAssignmentEmpty =>
+      'No hay elementos disponibles para asignar.';
+
+  @override
+  String get userAssignmentSaved => 'Asignación guardada.';
+
+  @override
+  String get approversHelp =>
+      'Usuarios que pueden aprobar descuentos en órdenes de servicio. Para cambiarlo, edite sus roles.';
+
+  @override
+  String get approversEmpty => 'Ningún usuario puede aprobar descuentos.';
+
+  @override
+  String get roleNew => 'Nuevo rol';
+
+  @override
+  String get roleEditTitle => 'Editar rol';
+
+  @override
+  String get roleCreate => 'Crear rol';
+
+  @override
+  String get roleCreated => 'Rol creado.';
+
+  @override
+  String get roleUpdated => 'Rol actualizado.';
+
+  @override
+  String get roleDelete => 'Eliminar rol';
+
+  @override
+  String roleDeleteConfirm(String name) {
+    return 'Se eliminará el rol $name.';
+  }
+
+  @override
+  String get roleDeleted => 'Rol eliminado.';
+
+  @override
+  String get rolesEmpty => 'No hay roles.';
+
+  @override
+  String get roleName => 'Nombre del rol';
+
+  @override
+  String get roleNameLocked => 'El nombre de este rol no se puede cambiar.';
+
+  @override
+  String roleModuleAll(String module) {
+    return 'Todos los permisos de $module';
+  }
+
+  @override
+  String roleSummary(int permissions, int users) {
+    return 'Permisos: $permissions · Usuarios: $users';
+  }
+
+  @override
+  String rolePermissions(int count) {
+    return 'Permisos marcados: $count';
+  }
+
+  @override
+  String roleModuleCount(int count, int total) {
+    return '$count de $total';
+  }
+
+  @override
+  String permissionModule(String module) {
+    String _temp0 = intl.Intl.selectLogic(
+      module,
+      {
+        'usuarios': 'Usuarios',
+        'roles': 'Roles',
+        'almacenes': 'Almacenes',
+        'zonas': 'Zonas',
+        'ubicaciones': 'Ubicaciones',
+        'generic_products': 'Productos',
+        'product_variants': 'Variantes de producto',
+        'proveedores': 'Proveedores',
+        'lotes': 'Lotes',
+        'stock': 'Existencias',
+        'movimientos': 'Movimientos',
+        'ordenes_compra': 'Órdenes de compra',
+        'ordenes_gasto': 'Órdenes de gasto',
+        'sensores': 'Equipos de monitoreo',
+        'lecturas': 'Lecturas',
+        'reglas_alerta': 'Reglas de alerta',
+        'auditoria': 'Auditoría',
+        'reportes': 'Reportes',
+        'integraciones': 'Integraciones',
+        'consumos': 'Consumos',
+        'tablero': 'Tablero',
+        'notificaciones': 'Notificaciones',
+        'centros_costo': 'Centros de costo',
+        'servicios_medicos': 'Servicios médicos',
+        'procedimientos': 'Procedimientos y tarifas',
+        'registros_procedimientos': 'Registros clínicos',
+        'plantillas_clinicas': 'Plantillas clínicas',
+        'evoluciones_clinicas': 'Evoluciones clínicas',
+        'medicamentos_procedimiento': 'Medicamentos del procedimiento',
+        'ordenes_servicio': 'Órdenes de servicio',
+        'listas_precios': 'Listas de precios',
+        'activos': 'Activos',
+        'activos_catalogos': 'Catálogos de activos',
+        'activos_traslados': 'Traslados de activos',
+        'activos_mantenimientos': 'Mantenimientos',
+        'activos_documentos': 'Documentos de activos',
+        'other': '$module',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String permissionAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(
+      action,
+      {
+        'ver': 'Ver',
+        'crear': 'Crear',
+        'editar': 'Editar',
+        'eliminar': 'Eliminar',
+        'asignar': 'Asignar',
+        'importar': 'Importar',
+        'barcode': 'Códigos de barras',
+        'entrada': 'Entradas',
+        'salida': 'Salidas',
+        'transferir': 'Transferir',
+        'ajuste': 'Ajustes',
+        'devolucion': 'Devoluciones',
+        'baja': 'Bajas',
+        'confirmar': 'Confirmar',
+        'cancelar': 'Cancelar',
+        'enviar_correo': 'Enviar por correo',
+        'aprobar': 'Aprobar',
+        'enviar': 'Enviar',
+        'recibir': 'Recibir',
+        'consolidar': 'Consolidar',
+        'pagos': 'Pagos',
+        'factura': 'Facturas',
+        'exportar': 'Exportar',
+        'configurar': 'Configurar',
+        'dar_baja': 'Dar de baja',
+        'comentar': 'Comentar',
+        'solicitar': 'Solicitar',
+        'programar': 'Programar',
+        'ejecutar': 'Ejecutar',
+        'cargar': 'Cargar',
+        'other': '$action',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assetsTabCategories => 'Categorías';
+
+  @override
+  String get assetsTabSites => 'Sedes';
+
+  @override
+  String get assetCategoriesSearchHint => 'Buscar categoría';
+
+  @override
+  String get assetCategoriesEmpty => 'No hay categorías de activos.';
+
+  @override
+  String get assetCategoryNew => 'Nueva categoría';
+
+  @override
+  String get assetCategoryEdit => 'Editar categoría';
+
+  @override
+  String get assetCategoryCreate => 'Crear categoría';
+
+  @override
+  String get assetCategoryCreated => 'Categoría creada.';
+
+  @override
+  String get assetCategoryUpdated => 'Categoría actualizada.';
+
+  @override
+  String get assetCategoryDelete => 'Eliminar categoría';
+
+  @override
+  String get assetCategoryDeleted => 'Categoría eliminada.';
+
+  @override
+  String get assetCategoryActive => 'Categoría activa';
+
+  @override
+  String get assetSitesEmpty => 'No hay sedes registradas.';
+
+  @override
+  String get assetSiteNew => 'Nueva sede';
+
+  @override
+  String get assetSiteEdit => 'Editar sede';
+
+  @override
+  String get assetSiteCreate => 'Crear sede';
+
+  @override
+  String get assetSiteCreated => 'Sede creada.';
+
+  @override
+  String get assetSiteUpdated => 'Sede actualizada.';
+
+  @override
+  String get assetSiteDelete => 'Eliminar sede';
+
+  @override
+  String get assetSiteDeleted => 'Sede eliminada.';
+
+  @override
+  String get assetSiteActive => 'Sede activa';
+
+  @override
+  String get assetSiteAddress => 'Dirección';
+
+  @override
+  String get assetSiteNoPlaces => 'Esta sede aún no tiene sitios.';
+
+  @override
+  String assetSitePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sitios',
+      one: '1 sitio',
+      zero: 'Sin sitios',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String assetPlaceAssets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activos',
+      one: '1 activo',
+      zero: 'Sin activos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assetPlaceAdd => 'Agregar sitio';
+
+  @override
+  String get assetPlaceEdit => 'Editar sitio';
+
+  @override
+  String get assetPlaceCreate => 'Crear sitio';
+
+  @override
+  String get assetPlaceCreated => 'Sitio creado.';
+
+  @override
+  String get assetPlaceUpdated => 'Sitio actualizado.';
+
+  @override
+  String get assetPlaceDelete => 'Eliminar sitio';
+
+  @override
+  String get assetPlaceDeleted => 'Sitio eliminado.';
+
+  @override
+  String get assetPlaceActive => 'Sitio activo';
+
+  @override
+  String get assetPlaceSite => 'Sede';
+
+  @override
+  String get assetPrintExport => 'Imprimir y exportar';
+
+  @override
+  String get assetListLabels => 'Etiquetas de esta lista (PDF)';
+
+  @override
+  String get assetExportInventory => 'Exportar inventario (Excel)';
+
+  @override
+  String get assetLabelAction => 'Etiqueta QR (PDF)';
+
+  @override
+  String get maintenanceExport => 'Exportar cronograma (Excel)';
+
+  @override
+  String get sensorUsers => 'Usuarios con acceso';
+
+  @override
+  String get sensorUsersHelp =>
+      'Quienes marque podrán ver este equipo y registrar sus lecturas.';
+
+  @override
+  String get readingLoading => 'Consultando el último registro…';
+
+  @override
+  String readingLast(String detail) {
+    return 'Último registro: $detail';
+  }
+
+  @override
+  String get movementProduct => 'Producto';
+
+  @override
+  String get movementBrand => 'Marca o laboratorio';
+
+  @override
+  String get movementLot => 'Lote';
+
+  @override
+  String get movementExpiry => 'Vence';
+
+  @override
+  String get movementQuantity => 'Cantidad';
+
+  @override
+  String get movementDate => 'Fecha';
+
+  @override
+  String get movementUser => 'Registrado por';
+
+  @override
+  String get movementReason => 'Motivo';
+
+  @override
+  String get movementNotes => 'Notas';
 }

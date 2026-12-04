@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "message": "Listado de flujos de aprobación",
+  "data": [
+    { "id": 1, "name": "Aprobación estándar", "entity_type": "purchase_order", "conditions": null, "is_active": true,
+      "steps": [ { "id": 1, "step_order": 1, "role_id": 1, "is_required": true, "role": { "id": 1, "name": "super_administrador" } } ] },
+    { "id": 2, "name": "Montos altos", "entity_type": "purchase_order", "conditions": { "amount_gte": 1000000, "note": "gerencia" }, "is_active": false,
+      "steps": [ { "id": 2, "step_order": 1, "role_id": 2, "is_required": false, "role": { "id": 2, "name": "compras" } } ] }
+  ]
+}

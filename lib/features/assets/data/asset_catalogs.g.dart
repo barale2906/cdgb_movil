@@ -9,6 +9,8 @@ part of 'asset_catalogs.dart';
 _AssetSite _$AssetSiteFromJson(Map<String, dynamic> json) => _AssetSite(
   id: (json['id'] as num).toInt(),
   name: json['name'] as String,
+  address: json['address'] as String?,
+  isActive: json['is_active'] as bool? ?? true,
   places:
       (json['places'] as List<dynamic>?)
           ?.map((e) => AssetPlace.fromJson(e as Map<String, dynamic>))
@@ -20,14 +22,25 @@ Map<String, dynamic> _$AssetSiteToJson(_AssetSite instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
+      'address': instance.address,
+      'is_active': instance.isActive,
       'places': instance.places.map((e) => e.toJson()).toList(),
     };
 
-_AssetPlace _$AssetPlaceFromJson(Map<String, dynamic> json) =>
-    _AssetPlace(id: (json['id'] as num).toInt(), name: json['name'] as String);
+_AssetPlace _$AssetPlaceFromJson(Map<String, dynamic> json) => _AssetPlace(
+  id: (json['id'] as num).toInt(),
+  name: json['name'] as String,
+  isActive: json['is_active'] as bool? ?? true,
+  assetsCount: (json['assets_count'] as num?)?.toInt() ?? 0,
+);
 
 Map<String, dynamic> _$AssetPlaceToJson(_AssetPlace instance) =>
-    <String, dynamic>{'id': instance.id, 'name': instance.name};
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'is_active': instance.isActive,
+      'assets_count': instance.assetsCount,
+    };
 
 _CatalogOption _$CatalogOptionFromJson(Map<String, dynamic> json) =>
     _CatalogOption(

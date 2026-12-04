@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/purchasing/application/orders_providers.dart';
@@ -110,8 +111,19 @@ class ExpenseOrderActions extends OrderActions {
       ) !=
       null;
 
-  Future<bool> sendToAccounting(int id, List<String> recipients) async =>
-      await change(id, () => _expenses.sendToAccounting(id, recipients)) !=
+  Future<bool> sendToAccounting(
+    int id,
+    List<String> recipients, {
+    List<PickedFile> attachments = const [],
+  }) async =>
+      await change(
+        id,
+        () => _expenses.sendToAccounting(
+          id,
+          recipients,
+          attachments: attachments,
+        ),
+      ) !=
       null;
 
   Future<bool> addPayment(int id, PaymentRequest request) async =>

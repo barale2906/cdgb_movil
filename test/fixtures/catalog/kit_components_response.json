@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "message": "Componentes del kit",
+  "data": [
+    { "id": 1, "kit_generic_id": 5, "component_generic_id": 9, "quantity_per_kit": "2.0000", "sort_order": 1, "notes": "Estéril", "is_active": true, "component": { "id": 9, "name": "Esparadrapo", "barcode": "100009" } }
+  ]
+}

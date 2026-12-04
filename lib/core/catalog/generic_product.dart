@@ -50,6 +50,7 @@ abstract class ClassificationRef with _$ClassificationRef {
     required int id,
     required String name,
     String? code,
+    @Default(false) bool hasSanitaryRegistration,
   }) = _ClassificationRef;
 
   factory ClassificationRef.fromJson(Map<String, dynamic> json) =>
@@ -78,6 +79,7 @@ abstract class ProductVariant with _$ProductVariant {
     String? brandSku,
     String? commercialPresentation,
     String? serieReference,
+    String? usefulLife,
     String? riskLevel,
     @Default(true) bool isActive,
     @Default([]) List<SanitaryRegistration> sanitaryRegistrations,
@@ -103,7 +105,10 @@ abstract class KitComponentProduct with _$KitComponentProduct {
 abstract class KitComponent with _$KitComponent {
   const factory KitComponent({
     required int id,
+    int? componentGenericId,
     @DoubleConverter() double? quantityPerKit,
+    int? sortOrder,
+    String? notes,
     KitComponentProduct? component,
   }) = _KitComponent;
 
@@ -127,6 +132,8 @@ abstract class GenericProduct with _$GenericProduct {
     String? concentration,
     String? pharmaceuticalForm,
     @Default(false) bool requiresColdChain,
+    @DoubleConverter() double? volumeCm3,
+    @DoubleConverter() double? weightKg,
     @DoubleConverter() double? minStock,
     @DoubleConverter() double? maxStock,
     @DoubleConverter() double? reorderPoint,

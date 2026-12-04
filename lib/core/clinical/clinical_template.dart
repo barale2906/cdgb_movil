@@ -11,7 +11,9 @@ abstract class ClinicalTemplate with _$ClinicalTemplate {
     required int id,
     required String content,
     int? medicalServiceId,
+    String? medicalServiceName,
     String? title,
+    @Default(true) bool isActive,
   }) = _ClinicalTemplate;
 
   factory ClinicalTemplate.fromJson(Map<String, dynamic> json) =>

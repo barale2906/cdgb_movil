@@ -32,6 +32,9 @@ abstract class AssetCategory with _$AssetCategory {
     required int id,
     required String name,
     String? code,
+    @AssetTypeConverter() @Default(AssetType.unknown) AssetType assetType,
+    String? description,
+    @Default(true) bool isActive,
   }) = _AssetCategory;
 
   factory AssetCategory.fromJson(Map<String, dynamic> json) =>

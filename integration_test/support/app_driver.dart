@@ -10,6 +10,13 @@ import 'package:sga_bojanini/core/widgets/form_fields.dart';
 const _email = String.fromEnvironment('TEST_EMAIL');
 const _password = String.fromEnvironment('TEST_PASSWORD');
 
+/// Almacén del backend local donde se hacen los movimientos: debe tener
+/// ubicaciones. Se cambia con `--dart-define=TEST_WAREHOUSE=…`.
+const _warehouse = String.fromEnvironment(
+  'TEST_WAREHOUSE',
+  defaultValue: 'Principal2Piso',
+);
+
 /// Conduce la app real contra el backend del destino elegido (`env/*.json`).
 class AppDriver {
   AppDriver(this.tester);
@@ -52,12 +59,23 @@ class AppDriver {
     }
     fail(
       'No apareció $reason en ${timeout.inSeconds} s.\n'
-      'En pantalla: ${_visible()}',
+      'En pantalla: ${visibleTexts()}',
     );
   }
 
+  /// Espera a que desaparezca el indicador de carga [loading].
+  Future<void> waitUntilLoaded(
+    Finder loading, {
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final end = DateTime.now().add(timeout);
+    while (loading.evaluate().isNotEmpty && DateTime.now().isBefore(end)) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
   /// Textos y listas visibles (para diagnosticar un fallo).
-  String _visible() {
+  String visibleTexts() {
     final texts = [
       for (final w in find.byType(Text).evaluate().map((e) => e.widget))
         if (w is Text && (w.data ?? '').trim().isNotEmpty) w.data!.trim(),
@@ -86,6 +104,8 @@ class AppDriver {
     await waitNoSnackBar();
     final finder = last ? find.text(text).last : find.text(text).first;
     await tester.ensureVisible(finder);
+    // El desplazamiento solo se refleja al dibujar el siguiente cuadro.
+    await tester.pump();
     await tester.tap(finder);
     await settle();
   }
@@ -194,6 +214,19 @@ class AppDriver {
       find.textContaining('Hola,'),
       reason: 'la pantalla de inicio',
     );
+  }
+
+  /// Elige el almacén de pruebas como almacén activo (barra superior). La
+  /// lista es perezosa: hay que desplazarse hasta él.
+  Future<void> selectWarehouse() async {
+    await tapText('Seleccionar almacén');
+    await waitForText('Almacén activo');
+    await tester.scrollUntilVisible(
+      find.text(_warehouse),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText(_warehouse);
   }
 
   Future<void> openTab(String label) async {

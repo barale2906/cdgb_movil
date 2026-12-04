@@ -8,6 +8,7 @@ import 'package:sga_bojanini/core/auth/session_controller.dart';
 import 'package:sga_bojanini/core/navigation/app_section.dart';
 import 'package:sga_bojanini/core/router/redirect.dart';
 import 'package:sga_bojanini/features/about/presentation/about_page.dart';
+import 'package:sga_bojanini/features/admin/presentation/admin_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/assets_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_page.dart';
 import 'package:sga_bojanini/features/audit/presentation/audit_detail_page.dart';
@@ -36,10 +37,13 @@ import 'package:sga_bojanini/features/purchasing/presentation/purchasing_page.da
 import 'package:sga_bojanini/features/reports/presentation/reports_page.dart';
 import 'package:sga_bojanini/features/service_orders/presentation/service_orders_page.dart';
 import 'package:sga_bojanini/features/warehouse/presentation/warehouses_page.dart';
+import 'package:sga_bojanini/routes/admin_routes.dart';
+import 'package:sga_bojanini/routes/asset_catalog_routes.dart';
 import 'package:sga_bojanini/routes/asset_routes.dart';
 import 'package:sga_bojanini/routes/catalog_routes.dart';
 import 'package:sga_bojanini/routes/clinical_routes.dart';
 import 'package:sga_bojanini/routes/consumption_routes.dart';
+import 'package:sga_bojanini/routes/cost_center_routes.dart';
 import 'package:sga_bojanini/routes/inventory_routes.dart';
 import 'package:sga_bojanini/routes/maintenance_routes.dart';
 import 'package:sga_bojanini/routes/monitoring_routes.dart';
@@ -104,11 +108,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       ...inventoryRoutes(ref),
       ...purchasingRoutes(ref),
+      ...assetCatalogRoutes(ref),
       ...assetRoutes(ref),
       ...maintenanceRoutes(ref),
       ...reportRoutes(ref),
       ...monitoringRoutes(ref),
       ...clinicalRoutes(ref),
+      ...costCenterRoutes(ref),
+      ...adminRoutes(ref),
       ...serviceOrderRoutes(ref),
       ...consumptionRoutes(ref),
       GoRoute(
@@ -157,5 +164,6 @@ Widget _sectionPage(AppSection section) => switch (section) {
   AppSection.costCenters => const CostCentersPage(),
   AppSection.consumptions => const ConsumptionsPage(),
   AppSection.audit => const AuditPage(),
+  AppSection.admin => const AdminPage(),
   _ => SectionPlaceholderPage(section: section),
 };

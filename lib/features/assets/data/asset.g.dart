@@ -11,6 +11,11 @@ _AssetCategory _$AssetCategoryFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       code: json['code'] as String?,
+      assetType: json['asset_type'] == null
+          ? AssetType.unknown
+          : const AssetTypeConverter().fromJson(json['asset_type']),
+      description: json['description'] as String?,
+      isActive: json['is_active'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$AssetCategoryToJson(_AssetCategory instance) =>
@@ -18,6 +23,9 @@ Map<String, dynamic> _$AssetCategoryToJson(_AssetCategory instance) =>
       'id': instance.id,
       'name': instance.name,
       'code': instance.code,
+      'asset_type': const AssetTypeConverter().toJson(instance.assetType),
+      'description': instance.description,
+      'is_active': instance.isActive,
     };
 
 _AssetLocation _$AssetLocationFromJson(Map<String, dynamic> json) =>

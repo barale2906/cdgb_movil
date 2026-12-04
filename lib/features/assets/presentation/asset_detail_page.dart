@@ -237,6 +237,13 @@ class _DataTab extends ConsumerWidget {
             kind: BojaniButtonKind.secondary,
             onPressed: () => context.push('/assets/${asset.id}/life-sheet'),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          BojaniButton(
+            label: l10n.assetLabelAction,
+            icon: Icons.qr_code_2,
+            kind: BojaniButtonKind.secondary,
+            onPressed: () => context.push('/assets/${asset.id}/label'),
+          ),
         ],
       ),
     );
