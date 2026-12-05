@@ -2,11 +2,28 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
+import 'package:sga_bojanini/core/signing/pending_signatures.dart';
 import 'package:sga_bojanini/core/signing/signoff.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/inventory/application/inventory_providers.dart';
+import 'package:sga_bojanini/features/inventory/application/pending_providers.dart';
 import 'package:sga_bojanini/features/inventory/data/inventory_repository.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
+
+/// Tras cambiar un comprobante: recarga lo que depende de él (el stock
+/// apartado, los listados y los avisos de pendientes).
+void _refreshDocument(Ref ref, int id) {
+  ref
+    ..invalidate(documentDetailProvider(id))
+    ..invalidate(documentListProvider)
+    ..invalidate(pendingListProvider)
+    ..invalidate(assignedToMeProvider)
+    ..invalidate(pendingSummaryProvider)
+    ..invalidate(stockListProvider)
+    ..invalidate(lowStockProvider)
+    ..invalidate(batchListProvider)
+    ..invalidate(movementListProvider);
+}
 
 /// Confirma un comprobante con firma/PIN. Es una escritura: nunca se
 /// reintenta sola; tras un timeout hay que consultar el estado primero.
@@ -15,18 +32,23 @@ class ConfirmDocumentController extends SubmissionNotifier {
     final result = await runValue(
       () => ref.read(inventoryRepositoryProvider).confirm(id, request),
     );
-    if (result != null) _refresh(id);
+    if (result != null) _refreshDocument(ref, id);
     return result;
   }
 
-  void _refresh(int id) {
-    ref
-      ..invalidate(documentDetailProvider(id))
-      ..invalidate(documentListProvider)
-      ..invalidate(stockListProvider)
-      ..invalidate(lowStockProvider)
-      ..invalidate(batchListProvider)
-      ..invalidate(movementListProvider);
+  /// Firma la entrega y deja que [receiverId] firme la recepción después.
+  Future<bool> signDelivery(
+    int id, {
+    required int receiverId,
+    ExternalSigner? deliveredBy,
+  }) async {
+    final done = await run(
+      () => ref
+          .read(inventoryRepositoryProvider)
+          .signDelivery(id, receiverId: receiverId, deliveredBy: deliveredBy),
+    );
+    if (done) _refreshDocument(ref, id);
+    return done;
   }
 }
 
@@ -36,16 +58,31 @@ confirmDocumentControllerProvider =
       ConfirmDocumentController.new,
     );
 
-class CancelDocumentController extends SubmissionNotifier {
-  Future<bool> cancel(int id) async {
+/// Firma de recepción desde el usuario de quien recibe.
+class SignReceptionController extends SubmissionNotifier {
+  Future<bool> sign(int id, {ExternalSigner? receivedBy}) async {
     final done = await run(
-      () => ref.read(inventoryRepositoryProvider).cancelPending(id),
+      () => ref
+          .read(inventoryRepositoryProvider)
+          .signReception(id, receivedBy: receivedBy),
     );
-    if (done) {
-      ref
-        ..invalidate(documentDetailProvider(id))
-        ..invalidate(documentListProvider);
-    }
+    if (done) _refreshDocument(ref, id);
+    return done;
+  }
+}
+
+final NotifierProvider<SignReceptionController, SubmissionState>
+signReceptionControllerProvider =
+    NotifierProvider.autoDispose<SignReceptionController, SubmissionState>(
+      SignReceptionController.new,
+    );
+
+class CancelDocumentController extends SubmissionNotifier {
+  Future<bool> cancel(int id, String reason) async {
+    final done = await run(
+      () => ref.read(inventoryRepositoryProvider).cancel(id, reason),
+    );
+    if (done) _refreshDocument(ref, id);
     return done;
   }
 }

@@ -8,6 +8,9 @@ enum DocumentStatus {
   @JsonValue('pending_signature')
   pendingSignature,
   confirmed,
+
+  /// Anulado: el registro se conserva y no afecta el stock.
+  cancelled,
   unknown,
 }
 
@@ -19,6 +22,7 @@ class DocumentStatusConverter
   DocumentStatus fromJson(Object? json) => switch (json) {
     'pending_signature' => DocumentStatus.pendingSignature,
     'confirmed' => DocumentStatus.confirmed,
+    'cancelled' => DocumentStatus.cancelled,
     _ => DocumentStatus.unknown,
   };
 
@@ -26,6 +30,7 @@ class DocumentStatusConverter
   Object toJson(DocumentStatus object) => switch (object) {
     DocumentStatus.pendingSignature => 'pending_signature',
     DocumentStatus.confirmed => 'confirmed',
+    DocumentStatus.cancelled => 'cancelled',
     DocumentStatus.unknown => 'unknown',
   };
 }
@@ -109,6 +114,17 @@ abstract class MovementDocument with _$MovementDocument {
     String? userName,
     String? createdAt,
     CostCenterRef? costCenter,
+
+    /// Días sin firmar; `null` si no está pendiente.
+    int? daysPending,
+
+    /// `warning` o `overdue` según la antigüedad del pendiente.
+    String? alertLevel,
+    int? assignedReceiverId,
+    String? assignedReceiverName,
+    String? cancelledAt,
+    String? cancelledByName,
+    String? cancelReason,
     @Default([]) List<DocumentSignature> signatures,
     @Default([]) List<MovementLine> movements,
   }) = _MovementDocument;
@@ -120,4 +136,10 @@ abstract class MovementDocument with _$MovementDocument {
 
   bool get isPending => status == DocumentStatus.pendingSignature;
   bool get isConfirmed => status == DocumentStatus.confirmed;
+  bool get isCancelled => status == DocumentStatus.cancelled;
+
+  /// Firma de entrega ya registrada en un comprobante pendiente.
+  DocumentSignature? get deliverySignature => signatures
+      .where((signature) => signature.role == 'delivered_by')
+      .firstOrNull;
 }

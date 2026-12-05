@@ -73,6 +73,7 @@ void main() {
       DocumentStatus.pendingSignature,
     );
     expect(converter.fromJson('confirmed'), DocumentStatus.confirmed);
+    expect(converter.fromJson('cancelled'), DocumentStatus.cancelled);
     expect(converter.fromJson('otro'), DocumentStatus.unknown);
     expect(
       converter.toJson(DocumentStatus.pendingSignature),

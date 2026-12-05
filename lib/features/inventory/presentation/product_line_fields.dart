@@ -181,10 +181,7 @@ class ProductLineFieldsState extends ConsumerState<ProductLineFields> {
   });
 
   static String _batchLabel(Batch batch) {
-    final quantity = AppFormat.decimal(
-      batch.quantityAvailable ?? 0,
-      maxDecimals: 3,
-    );
+    final quantity = AppFormat.decimal(batch.freeQuantity, maxDecimals: 3);
     return '${batch.lotNumber} · $quantity';
   }
 
@@ -319,7 +316,11 @@ class ProductLineFieldsState extends ConsumerState<ProductLineFields> {
           if (product != null && config.needsVariant) ...[
             const SizedBox(height: AppSpacing.md),
             if (product.variants.isEmpty)
-              Text(l10n.noVariants)
+              UnavailableOptionField<int>(
+                label: l10n.fieldVariant,
+                validator: (_) => l10n.validationRequired,
+                child: Text(l10n.noVariants),
+              )
             else
               OptionDropdown<int>(
                 label: l10n.fieldVariant,

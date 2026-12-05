@@ -51,6 +51,8 @@ _Batch _$BatchFromJson(Map<String, dynamic> json) => _Batch(
   totalQuantityAvailable: const DoubleConverter().fromJson(
     json['total_quantity_available'],
   ),
+  quantityReserved: const DoubleConverter().fromJson(json['quantity_reserved']),
+  quantityFree: const DoubleConverter().fromJson(json['quantity_free']),
   status: json['status'] == null
       ? BatchStatus.unknown
       : const BatchStatusConverter().fromJson(json['status']),
@@ -78,6 +80,10 @@ Map<String, dynamic> _$BatchToJson(_Batch instance) => <String, dynamic>{
   'total_quantity_available': const DoubleConverter().toJson(
     instance.totalQuantityAvailable,
   ),
+  'quantity_reserved': const DoubleConverter().toJson(
+    instance.quantityReserved,
+  ),
+  'quantity_free': const DoubleConverter().toJson(instance.quantityFree),
   'status': const BatchStatusConverter().toJson(instance.status),
   'days_until_expiry': instance.daysUntilExpiry,
   'notes': instance.notes,

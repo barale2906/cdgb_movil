@@ -10,6 +10,7 @@ import 'package:sga_bojanini/features/inventory/data/batch.dart';
 import 'package:sga_bojanini/features/inventory/data/inventory_queries.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
+import 'package:sga_bojanini/features/inventory/data/receiver_option.dart';
 import 'package:sga_bojanini/features/inventory/data/stock_item.dart';
 
 /// Stock, lotes, movimientos y comprobantes
@@ -222,9 +223,81 @@ class InventoryRepository {
         return MovementDocument.fromJson(ApiResponse.object(response));
       });
 
-  Future<void> cancelPending(int documentId) => apiCall(
-    () => _dio.delete<dynamic>('/movement-documents/$documentId/pending'),
+  /// Anula un pendiente: se conserva el registro y se libera lo apartado.
+  Future<void> cancel(int documentId, String reason) => apiCall(
+    () => _dio.post<dynamic>(
+      '/movement-documents/$documentId/cancel',
+      data: {'reason': reason},
+    ),
   );
+
+  // ---- Pendientes de firma ----
+
+  /// Pendientes de los almacenes del usuario, del más antiguo al más nuevo.
+  /// [level] es `warning` u `overdue`.
+  Future<PagedList<MovementDocument>> pendingSignatures({
+    String? level,
+    int page = 1,
+  }) => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/movement-documents/pending-signatures',
+      queryParameters: {
+        'level': ?level,
+        'page': page,
+        'per_page': ApiResponse.defaultPageSize,
+      },
+    );
+    return ApiResponse.page(response, MovementDocument.fromJson);
+  });
+
+  /// Comprobantes que esperan la firma de recepción del usuario.
+  Future<List<MovementDocument>> assignedToMe() => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/movement-documents/assigned-to-me',
+      queryParameters: {'per_page': ApiResponse.maxPageSize},
+    );
+    return ApiResponse.list(response, MovementDocument.fromJson);
+  });
+
+  /// Detalle para quien recibe, aunque no consulte el inventario.
+  Future<MovementDocument> receptionDocument(int id) => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/movement-documents/$id/reception',
+    );
+    return MovementDocument.fromJson(ApiResponse.object(response));
+  });
+
+  Future<List<ReceiverOption>> receivers(String search) => apiCall(() async {
+    final response = await _dio.get<dynamic>(
+      '/movement-documents/receivers',
+      queryParameters: {if (search.isNotEmpty) 'search': search},
+    );
+    return ApiResponse.list(response, ReceiverOption.fromJson);
+  });
+
+  /// Firma la entrega y deja la recepción asignada a [receiverId].
+  Future<void> signDelivery(
+    int documentId, {
+    required int receiverId,
+    ExternalSigner? deliveredBy,
+  }) => apiCall(
+    () => _dio.post<dynamic>(
+      '/movement-documents/$documentId/sign-delivery',
+      data: {
+        'receiver_user_id': receiverId,
+        if (deliveredBy != null) 'delivered_by': deliveredBy.toJson(),
+      },
+    ),
+  );
+
+  /// Firma de recepción del usuario asignado; confirma el comprobante.
+  Future<void> signReception(int documentId, {ExternalSigner? receivedBy}) =>
+      apiCall(
+        () => _dio.post<dynamic>(
+          '/movement-documents/$documentId/sign-reception',
+          data: {if (receivedBy != null) 'received_by': receivedBy.toJson()},
+        ),
+      );
 
   Future<void> sendEmail(int documentId, List<String> recipients) => apiCall(
     () => _dio.post<dynamic>(

@@ -961,16 +961,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get confirmedMessage => 'Comprobante confirmado.';
 
   @override
-  String get cancelPendingAction => 'Cancelar comprobante';
+  String get cancelPendingAction => 'Anular comprobante';
 
   @override
-  String get cancelPendingTitle => '¿Cancelar este comprobante?';
+  String get cancelPendingTitle => '¿Anular este comprobante?';
 
   @override
-  String get cancelPendingBody => 'Quedará anulado y el stock no cambiará.';
-
-  @override
-  String get cancelledMessage => 'Comprobante cancelado.';
+  String get cancelledMessage => 'Comprobante anulado.';
 
   @override
   String get documentDetailTitle => 'Comprobante';
@@ -5600,4 +5597,237 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get movementNotes => 'Notas';
+
+  @override
+  String get cancelReasonLabel => 'Motivo de la anulación';
+
+  @override
+  String validationMinLength(int length) {
+    return 'Escriba al menos $length caracteres.';
+  }
+
+  @override
+  String get documentStatusCancelled => 'Anulado';
+
+  @override
+  String get documentFilterCancelled => 'Anulados';
+
+  @override
+  String get documentAssignedReceiver => 'Firmará la recepción';
+
+  @override
+  String get documentCancelledBy => 'Anulado por';
+
+  @override
+  String get documentCancelledAt => 'Fecha de anulación';
+
+  @override
+  String get documentCancelReason => 'Motivo de la anulación';
+
+  @override
+  String get documentType => 'Tipo';
+
+  @override
+  String batchReserved(String quantity) {
+    return 'Apartado: $quantity';
+  }
+
+  @override
+  String get batchReservedLabel => 'Apartado por firmar';
+
+  @override
+  String get confirmSignLater => 'Quien recibe firmará después';
+
+  @override
+  String get confirmSignLaterHelp =>
+      'El producto queda apartado hasta que firme desde su usuario.';
+
+  @override
+  String get confirmChooseReceiver => 'Elegir quién recibe';
+
+  @override
+  String get confirmChangeReceiver => 'Cambiar quién recibe';
+
+  @override
+  String confirmChosenReceiver(String name) {
+    return 'Recibe: $name';
+  }
+
+  @override
+  String get confirmReceiverRequired => 'Elija quién recibe.';
+
+  @override
+  String get confirmLeavePendingAction => 'Firmar entrega y dejar pendiente';
+
+  @override
+  String confirmLeftPending(String name) {
+    return 'Quedó pendiente de la firma de $name.';
+  }
+
+  @override
+  String confirmDeliveryAlreadySigned(String name) {
+    return 'Entrega ya firmada por $name.';
+  }
+
+  @override
+  String get receiverPickerTitle => 'Quién recibe';
+
+  @override
+  String get receiverSearchHint => 'Buscar por nombre';
+
+  @override
+  String get receiverEmpty => 'No se encontraron usuarios.';
+
+  @override
+  String get pendingTitle => 'Pendientes de firma';
+
+  @override
+  String get pendingMine => 'Esperan mi firma';
+
+  @override
+  String get pendingMineEmpty => 'No tiene comprobantes por firmar.';
+
+  @override
+  String get pendingWarehouses => 'De mis almacenes';
+
+  @override
+  String get pendingFilterWarning => 'Por vencer o vencidos';
+
+  @override
+  String get pendingFilterOverdue => 'Vencidos';
+
+  @override
+  String get pendingEmpty => 'No hay comprobantes pendientes de firma.';
+
+  @override
+  String get pendingLoadMore => 'Cargar más';
+
+  @override
+  String pendingRegisteredBy(String name) {
+    return 'Registró: $name';
+  }
+
+  @override
+  String pendingReceiver(String name) {
+    return 'Recibe: $name';
+  }
+
+  @override
+  String pendingAge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días sin firmar',
+      one: '1 día sin firmar',
+      zero: 'Registrado hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingAgeWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Por vencer: $count días',
+      one: 'Por vencer: 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingAgeOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vencido: $count días',
+      one: 'Vencido: 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pendingView => 'Ver';
+
+  @override
+  String pendingAssignedBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comprobantes esperan su firma.',
+      one: '1 comprobante espera su firma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingOverdueBanner(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comprobantes llevan $days días o más sin firmar.',
+      one: '1 comprobante lleva $days días o más sin firmar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingWarningBanner(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comprobantes llevan $days días o más sin firmar.',
+      one: '1 comprobante lleva $days días o más sin firmar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingTotalBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comprobantes pendientes de firma.',
+      one: '1 comprobante pendiente de firma.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pendingOpen(int count) {
+    return 'Pendientes de firma: $count';
+  }
+
+  @override
+  String pendingOpenOverdue(int count, int overdue) {
+    return 'Pendientes de firma: $count, vencidos: $overdue';
+  }
+
+  @override
+  String get receptionTitle => 'Firmar recepción';
+
+  @override
+  String get receptionSignAction => 'Firmar recepción';
+
+  @override
+  String get receptionYourSignature => 'Su firma';
+
+  @override
+  String get receptionSigned => 'Recepción firmada.';
+
+  @override
+  String notificationPendingLine(
+    String number,
+    String type,
+    String warehouse,
+    int days,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return '$number ($type) en $warehouse: $_temp0 sin firmar';
+  }
 }

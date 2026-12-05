@@ -53,7 +53,7 @@ double availableQuantity(
   );
   return eligible.fold<double>(
     0,
-    (sum, batch) => sum + remaining(batch, batch.quantityAvailable ?? 0),
+    (sum, batch) => sum + remaining(batch, batch.freeQuantity),
   );
 }
 
@@ -75,10 +75,7 @@ List<BatchAllocation>? allocateFefo(
       continue;
     }
     final free = _round(
-      math.max(
-        (batch.quantityAvailable ?? 0) - (added?.call(batch.id) ?? 0),
-        0,
-      ),
+      math.max(batch.freeQuantity - (added?.call(batch.id) ?? 0), 0),
     );
     final take = math.min(pending, free);
     if (take <= 0) continue;
@@ -100,9 +97,13 @@ double _batchQuantity(Batch batch, StockLimit limit, int? locationId) {
   if (limit == StockLimit.atLocation &&
       locationId != null &&
       batch.locations.isNotEmpty) {
-    return batch.locations
+    final atLocation = batch.locations
         .where((location) => location.locationId == locationId)
         .fold<double>(0, (sum, location) => sum + (location.quantity ?? 0));
+    // Lo apartado se descuenta del almacén, no de una ubicación concreta.
+    return batch.quantityFree == null
+        ? atLocation
+        : math.min(atLocation, batch.freeQuantity);
   }
-  return batch.quantityAvailable ?? 0;
+  return batch.freeQuantity;
 }

@@ -8,10 +8,12 @@ import 'package:sga_bojanini/core/auth/session_controller.dart';
 import 'package:sga_bojanini/core/navigation/app_section_label.dart';
 import 'package:sga_bojanini/core/navigation/menu_provider.dart';
 import 'package:sga_bojanini/core/navigation/quick_action_permissions.dart';
+import 'package:sga_bojanini/core/signing/pending_signatures.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
+import 'package:sga_bojanini/core/widgets/pending_signatures_alert.dart';
 import 'package:sga_bojanini/core/widgets/scan_product.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/features/dashboard/application/dashboard_providers.dart';
@@ -59,7 +61,9 @@ class HomePage extends ConsumerWidget {
         return RefreshIndicator(
           onRefresh: () async {
             invalidateDashboard(ref);
-            ref.invalidate(menuProvider);
+            ref
+              ..invalidate(pendingSummaryProvider)
+              ..invalidate(menuProvider);
           },
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -68,6 +72,9 @@ class HomePage extends ConsumerWidget {
               Text(
                 l10n.homeGreeting(name ?? ''),
                 style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const PendingSignaturesBanner(
+                padding: EdgeInsets.only(top: AppSpacing.md),
               ),
               if (canMove || canScan || canSell || canOrder) ...[
                 const SizedBox(height: AppSpacing.lg),

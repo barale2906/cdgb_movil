@@ -35,7 +35,43 @@ class DocumentStatusChip extends StatelessWidget {
         kind: StatusKind.success,
         icon: Icons.check_circle_outline,
       ),
+      DocumentStatus.cancelled => StatusChip(
+        label: l10n.documentStatusCancelled,
+        kind: StatusKind.error,
+        icon: Icons.block,
+      ),
       DocumentStatus.unknown => const SizedBox.shrink(),
+    };
+  }
+}
+
+/// Antigüedad de un pendiente; el nivel se dice en texto, no solo en color.
+class PendingAgeChip extends StatelessWidget {
+  const PendingAgeChip({required this.document, super.key});
+
+  final MovementDocument document;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final days = document.daysPending;
+    if (days == null) return const SizedBox.shrink();
+    return switch (document.alertLevel) {
+      'overdue' => StatusChip(
+        label: l10n.pendingAgeOverdue(days),
+        kind: StatusKind.error,
+        icon: Icons.error_outline,
+      ),
+      'warning' => StatusChip(
+        label: l10n.pendingAgeWarning(days),
+        kind: StatusKind.warning,
+        icon: Icons.warning_amber_outlined,
+      ),
+      _ => StatusChip(
+        label: l10n.pendingAge(days),
+        kind: StatusKind.info,
+        icon: Icons.schedule,
+      ),
     };
   }
 }

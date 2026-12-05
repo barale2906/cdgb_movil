@@ -1,3 +1,4 @@
+import 'package:sga_bojanini/core/router/redirect.dart';
 import 'package:sga_bojanini/features/notifications/data/app_notification.dart';
 
 /// Pantalla a la que lleva una notificación (por su `type`); `null` si no
@@ -23,5 +24,7 @@ String? notificationTargetForType(String? type) => switch (type) {
   'service_order_discount_pending' ||
   'service_order_discount_approved' => '/service-orders',
   'asset_maintenance_alert' || 'asset_expiration_alert' => '/assets',
+  'pending_signatures' ||
+  'reception_signature_requested' => Routes.pendingSignatures,
   _ => null,
 };

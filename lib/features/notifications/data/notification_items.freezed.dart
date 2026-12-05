@@ -833,4 +833,282 @@ as String,
 
 }
 
+
+/// @nodoc
+mixin _$PendingSignatureItem {
+
+ String get documentNumber; String get typeLabel; String get warehouseName; int get daysPending; String? get createdBy; String? get receiverName;
+/// Create a copy of PendingSignatureItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PendingSignatureItemCopyWith<PendingSignatureItem> get copyWith => _$PendingSignatureItemCopyWithImpl<PendingSignatureItem>(this as PendingSignatureItem, _$identity);
+
+  /// Serializes this PendingSignatureItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PendingSignatureItem&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.typeLabel, typeLabel) || other.typeLabel == typeLabel)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.daysPending, daysPending) || other.daysPending == daysPending)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.receiverName, receiverName) || other.receiverName == receiverName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,documentNumber,typeLabel,warehouseName,daysPending,createdBy,receiverName);
+
+@override
+String toString() {
+  return 'PendingSignatureItem(documentNumber: $documentNumber, typeLabel: $typeLabel, warehouseName: $warehouseName, daysPending: $daysPending, createdBy: $createdBy, receiverName: $receiverName)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PendingSignatureItemCopyWith<$Res>  {
+  factory $PendingSignatureItemCopyWith(PendingSignatureItem value, $Res Function(PendingSignatureItem) _then) = _$PendingSignatureItemCopyWithImpl;
+@useResult
+$Res call({
+ String documentNumber, String typeLabel, String warehouseName, int daysPending, String? createdBy, String? receiverName
+});
+
+
+
+
+}
+/// @nodoc
+class _$PendingSignatureItemCopyWithImpl<$Res>
+    implements $PendingSignatureItemCopyWith<$Res> {
+  _$PendingSignatureItemCopyWithImpl(this._self, this._then);
+
+  final PendingSignatureItem _self;
+  final $Res Function(PendingSignatureItem) _then;
+
+/// Create a copy of PendingSignatureItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? documentNumber = null,Object? typeLabel = null,Object? warehouseName = null,Object? daysPending = null,Object? createdBy = freezed,Object? receiverName = freezed,}) {
+  return _then(_self.copyWith(
+documentNumber: null == documentNumber ? _self.documentNumber : documentNumber // ignore: cast_nullable_to_non_nullable
+as String,typeLabel: null == typeLabel ? _self.typeLabel : typeLabel // ignore: cast_nullable_to_non_nullable
+as String,warehouseName: null == warehouseName ? _self.warehouseName : warehouseName // ignore: cast_nullable_to_non_nullable
+as String,daysPending: null == daysPending ? _self.daysPending : daysPending // ignore: cast_nullable_to_non_nullable
+as int,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
+as String?,receiverName: freezed == receiverName ? _self.receiverName : receiverName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PendingSignatureItem].
+extension PendingSignatureItemPatterns on PendingSignatureItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PendingSignatureItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PendingSignatureItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PendingSignatureItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _PendingSignatureItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PendingSignatureItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PendingSignatureItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String documentNumber,  String typeLabel,  String warehouseName,  int daysPending,  String? createdBy,  String? receiverName)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PendingSignatureItem() when $default != null:
+return $default(_that.documentNumber,_that.typeLabel,_that.warehouseName,_that.daysPending,_that.createdBy,_that.receiverName);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String documentNumber,  String typeLabel,  String warehouseName,  int daysPending,  String? createdBy,  String? receiverName)  $default,) {final _that = this;
+switch (_that) {
+case _PendingSignatureItem():
+return $default(_that.documentNumber,_that.typeLabel,_that.warehouseName,_that.daysPending,_that.createdBy,_that.receiverName);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String documentNumber,  String typeLabel,  String warehouseName,  int daysPending,  String? createdBy,  String? receiverName)?  $default,) {final _that = this;
+switch (_that) {
+case _PendingSignatureItem() when $default != null:
+return $default(_that.documentNumber,_that.typeLabel,_that.warehouseName,_that.daysPending,_that.createdBy,_that.receiverName);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PendingSignatureItem implements PendingSignatureItem {
+  const _PendingSignatureItem({this.documentNumber = '', this.typeLabel = '', this.warehouseName = '', this.daysPending = 0, this.createdBy, this.receiverName});
+  factory _PendingSignatureItem.fromJson(Map<String, dynamic> json) => _$PendingSignatureItemFromJson(json);
+
+@override@JsonKey() final  String documentNumber;
+@override@JsonKey() final  String typeLabel;
+@override@JsonKey() final  String warehouseName;
+@override@JsonKey() final  int daysPending;
+@override final  String? createdBy;
+@override final  String? receiverName;
+
+/// Create a copy of PendingSignatureItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PendingSignatureItemCopyWith<_PendingSignatureItem> get copyWith => __$PendingSignatureItemCopyWithImpl<_PendingSignatureItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PendingSignatureItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PendingSignatureItem&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.typeLabel, typeLabel) || other.typeLabel == typeLabel)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.daysPending, daysPending) || other.daysPending == daysPending)&&(identical(other.createdBy, createdBy) || other.createdBy == createdBy)&&(identical(other.receiverName, receiverName) || other.receiverName == receiverName));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,documentNumber,typeLabel,warehouseName,daysPending,createdBy,receiverName);
+
+@override
+String toString() {
+  return 'PendingSignatureItem(documentNumber: $documentNumber, typeLabel: $typeLabel, warehouseName: $warehouseName, daysPending: $daysPending, createdBy: $createdBy, receiverName: $receiverName)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PendingSignatureItemCopyWith<$Res> implements $PendingSignatureItemCopyWith<$Res> {
+  factory _$PendingSignatureItemCopyWith(_PendingSignatureItem value, $Res Function(_PendingSignatureItem) _then) = __$PendingSignatureItemCopyWithImpl;
+@override @useResult
+$Res call({
+ String documentNumber, String typeLabel, String warehouseName, int daysPending, String? createdBy, String? receiverName
+});
+
+
+
+
+}
+/// @nodoc
+class __$PendingSignatureItemCopyWithImpl<$Res>
+    implements _$PendingSignatureItemCopyWith<$Res> {
+  __$PendingSignatureItemCopyWithImpl(this._self, this._then);
+
+  final _PendingSignatureItem _self;
+  final $Res Function(_PendingSignatureItem) _then;
+
+/// Create a copy of PendingSignatureItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? documentNumber = null,Object? typeLabel = null,Object? warehouseName = null,Object? daysPending = null,Object? createdBy = freezed,Object? receiverName = freezed,}) {
+  return _then(_PendingSignatureItem(
+documentNumber: null == documentNumber ? _self.documentNumber : documentNumber // ignore: cast_nullable_to_non_nullable
+as String,typeLabel: null == typeLabel ? _self.typeLabel : typeLabel // ignore: cast_nullable_to_non_nullable
+as String,warehouseName: null == warehouseName ? _self.warehouseName : warehouseName // ignore: cast_nullable_to_non_nullable
+as String,daysPending: null == daysPending ? _self.daysPending : daysPending // ignore: cast_nullable_to_non_nullable
+as int,createdBy: freezed == createdBy ? _self.createdBy : createdBy // ignore: cast_nullable_to_non_nullable
+as String?,receiverName: freezed == receiverName ? _self.receiverName : receiverName // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 // dart format on
