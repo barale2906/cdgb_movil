@@ -9539,8 +9539,38 @@ abstract class AppLocalizations {
   /// No description provided for @userCreated.
   ///
   /// In es, this message translates to:
-  /// **'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.'**
+  /// **'Usuario creado. Puede asignar sus almacenes y equipos desde el menú del usuario.'**
   String get userCreated;
+
+  /// No description provided for @userCreatedWithWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado con sus almacenes asignados.'**
+  String get userCreatedWithWarehouses;
+
+  /// No description provided for @userCreatedWarehousesPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado, pero no se pudo confirmar la asignación de almacenes. Revísela en las opciones del usuario.'**
+  String get userCreatedWarehousesPending;
+
+  /// No description provided for @userNewWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'Almacenes (opcional)'**
+  String get userNewWarehouses;
+
+  /// No description provided for @userNewWarehousesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Los equipos de monitoreo de estos almacenes también quedan asignados.'**
+  String get userNewWarehousesHelp;
+
+  /// No description provided for @userAllWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'El superadministrador tiene acceso a todos los almacenes.'**
+  String get userAllWarehouses;
 
   /// No description provided for @userUpdated.
   ///

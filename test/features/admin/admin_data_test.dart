@@ -74,6 +74,17 @@ void main() {
     expect(calls.last.queryParameters, {'page': 1, 'per_page': 25});
   });
 
+  test('el alta devuelve el usuario creado', () async {
+    final first = (fixture('admin/users_response.json')['data'] as List).first;
+    adapter.on('POST', '/users', status: 201, body: envelope(first as Json));
+
+    final created = await users().create(
+      const UserDraft(name: 'n', email: 'e@x.co', isActive: true),
+    );
+
+    expect(created.id, 7);
+  });
+
   test('sin contraseña ni roles nuevos no se envían', () {
     const draft = UserDraft(name: 'n', email: 'e@x.co', isActive: false);
 

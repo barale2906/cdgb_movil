@@ -9,16 +9,22 @@ import 'package:sga_bojanini/core/utils/field_validators.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/admin/application/admin_providers.dart';
+import 'package:sga_bojanini/features/admin/presentation/admin_paths.dart';
 import 'package:sga_bojanini/features/admin/presentation/password_field.dart';
 import 'package:sga_bojanini/features/admin/presentation/role_checklist.dart';
+import 'package:sga_bojanini/features/admin/presentation/warehouse_checklist.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Datos de un usuario. Sin [roles] (sin permiso para verlos) no se tocan.
+/// Datos de un usuario. Sin [roles] (sin permiso para verlos) no se tocan;
+/// sin [warehouses] no se ofrece asignarlos.
 class UserForm extends ConsumerStatefulWidget {
-  const UserForm({super.key, this.user, this.roles});
+  const UserForm({super.key, this.user, this.roles, this.warehouses});
 
   final AuthUser? user;
   final List<Role>? roles;
+
+  /// Almacenes que se pueden asignar al crear.
+  final List<NamedRef>? warehouses;
 
   @override
   ConsumerState<UserForm> createState() => _UserFormState();
@@ -31,6 +37,13 @@ class _UserFormState extends ConsumerState<UserForm> {
   final _password = TextEditingController();
   late bool _active = widget.user?.isActive ?? true;
   late Set<int> _roleIds = {...?widget.user?.roles.map((r) => r.id)};
+  Set<int> _warehouseIds = {};
+
+  bool get _hasFullAccess =>
+      widget.roles?.any(
+        (r) => r.name == superAdminRole && _roleIds.contains(r.id),
+      ) ??
+      false;
 
   @override
   void dispose() {
@@ -42,7 +55,6 @@ class _UserFormState extends ConsumerState<UserForm> {
   }
 
   Future<void> _save() async {
-    final l10n = AppLocalizations.of(context);
     final id = widget.user?.id;
     final draft = UserDraft(
       name: _name.text.trim(),
@@ -52,11 +64,39 @@ class _UserFormState extends ConsumerState<UserForm> {
       isActive: _active,
       roleIds: widget.roles == null ? null : _roleIds.toList(),
     );
+    await (id == null ? _create(draft) : _update(id, draft));
+  }
+
+  Future<void> _create(UserDraft draft) async {
+    final l10n = AppLocalizations.of(context);
+    final selected = _warehouseIds.toList()..sort();
+    final outcome = await ref
+        .read(adminActionsProvider.notifier)
+        .createUser(draft, warehouseIds: _hasFullAccess ? const [] : selected);
+    if (outcome == null || !mounted) return;
+    switch (outcome) {
+      case UserCreation.created:
+        AppSnackbar.show(context, l10n.userCreated);
+      case UserCreation.createdWithWarehouses:
+        AppSnackbar.show(context, l10n.userCreatedWithWarehouses);
+      case UserCreation.warehousesNotConfirmed:
+        AppSnackbar.show(
+          context,
+          l10n.userCreatedWarehousesPending,
+          kind: AppSnackbarKind.error,
+          closeLabel: l10n.actionClose,
+        );
+    }
+    context.pop();
+  }
+
+  Future<void> _update(int id, UserDraft draft) async {
+    final l10n = AppLocalizations.of(context);
     final saved = await ref
         .read(adminActionsProvider.notifier)
-        .users((repository) => repository.save(draft, id: id));
+        .users((repository) => repository.update(id, draft));
     if (!saved || !mounted) return;
-    AppSnackbar.show(context, id == null ? l10n.userCreated : l10n.userUpdated);
+    AppSnackbar.show(context, l10n.userUpdated);
     context.pop();
   }
 
@@ -69,6 +109,7 @@ class _UserFormState extends ConsumerState<UserForm> {
         user != null &&
         ref.watch(currentUserProvider.select((u) => u?.id)) == user.id;
     final roles = widget.roles;
+    final warehouses = widget.warehouses;
     return WriteForm(
       submission: submission,
       submitLabel: user == null ? l10n.userCreate : l10n.actionSave,
@@ -121,6 +162,13 @@ class _UserFormState extends ConsumerState<UserForm> {
             // El servidor ignora una lista vacía al editar.
             requireOne: user != null && user.roles.isNotEmpty,
             onChanged: (value) => setState(() => _roleIds = value),
+          ),
+        if (warehouses != null)
+          WarehouseChecklist(
+            warehouses: warehouses,
+            selected: _warehouseIds,
+            hasFullAccess: _hasFullAccess,
+            onChanged: (value) => setState(() => _warehouseIds = value),
           ),
       ],
     );

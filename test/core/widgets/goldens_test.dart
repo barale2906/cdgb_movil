@@ -6,6 +6,7 @@ import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/alert_banner.dart';
 import 'package:sga_bojanini/core/widgets/billing_chip.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
+import 'package:sga_bojanini/core/widgets/choice_filter_bar.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
 import 'package:sga_bojanini/core/widgets/inline_error.dart';
 import 'package:sga_bojanini/core/widgets/patient_selector.dart';
@@ -94,6 +95,25 @@ void main() {
     await expectLater(
       find.byType(RepaintBoundary).first,
       matchesGoldenFile('goldens/status_chip.png'),
+    );
+  });
+
+  testWidgets('ChoiceFilterBar: filtro elegido y sin elegir', (tester) async {
+    await pumpOnCanvas(
+      tester,
+      Material(
+        type: MaterialType.transparency,
+        child: ChoiceFilterBar<int>(
+          options: const {0: 'Todos', 1: 'Vencidos'},
+          selected: 0,
+          onSelected: (_) {},
+        ),
+      ),
+    );
+
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/choice_filter_bar.png'),
     );
   });
 

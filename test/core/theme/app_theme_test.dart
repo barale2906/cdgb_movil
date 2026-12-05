@@ -25,6 +25,28 @@ void main() {
       expect(theme.scaffoldBackgroundColor, AppColors.background);
     });
 
+    test('los componentes también usan Montserrat', () {
+      final styles = {
+        'barra superior': theme.appBarTheme.titleTextStyle,
+        'diálogo': theme.dialogTheme.titleTextStyle,
+        'filtros': theme.chipTheme.labelStyle,
+        'aviso breve': theme.snackBarTheme.contentTextStyle,
+        'campo': theme.inputDecorationTheme.labelStyle,
+        'botón principal': theme.filledButtonTheme.style!.textStyle!.resolve(
+          {},
+        ),
+        'botón secundario': theme.outlinedButtonTheme.style!.textStyle!.resolve(
+          {},
+        ),
+        'botón de texto': theme.textButtonTheme.style!.textStyle!.resolve({}),
+        'navegación': theme.navigationBarTheme.labelTextStyle!.resolve({}),
+      };
+
+      for (final MapEntry(key: name, value: style) in styles.entries) {
+        expect(style?.fontFamily, AppTypography.family, reason: name);
+      }
+    });
+
     test('sobre amarillo el texto es oscuro y cumple contraste AA', () {
       expect(theme.colorScheme.onPrimary, AppColors.dark);
       expect(

@@ -94,10 +94,104 @@ void main() {
   });
 
   group('usuarios', () {
+    /// Respuesta del alta: el usuario recién creado, con id 12.
+    void stubCreation() {
+      final first =
+          (fixture('admin/users_response.json')['data'] as List).first
+              as Map<String, dynamic>;
+      harness.adapter.on(
+        'POST',
+        '/users',
+        status: 201,
+        body: envelope({...first, 'id': 12}),
+      );
+    }
+
+    Future<void> fillNewUser(WidgetTester tester) async {
+      await tapAndSettle(tester, find.text('Nuevo usuario'));
+      await enterField(tester, 'Nombre', 'Carla');
+      await enterField(tester, 'Correo', 'carla@example.test');
+      await enterField(tester, 'Contraseña', 'Temporal123');
+    }
+
+    testWidgets('crea un usuario y le asigna los almacenes elegidos', (
+      tester,
+    ) async {
+      stubCreation();
+      harness.adapter.on('PUT', '/users/12/warehouses', body: envelope(null));
+      await openAdmin(tester);
+      await fillNewUser(tester);
+      await tapAndSettle(tester, find.text('Bodega'));
+      await tapAndSettle(tester, find.text('Farmacia'));
+      await tapAndSettle(tester, find.text('Crear usuario'));
+
+      expect(sent('PUT', '/users/12/warehouses'), {
+        'warehouse_ids': [1, 2],
+      });
+      expect(
+        find.text('Usuario creado con sus almacenes asignados.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('si falla la asignación avisa y no repite el alta', (
+      tester,
+    ) async {
+      stubCreation();
+      harness.adapter.on(
+        'PUT',
+        '/users/12/warehouses',
+        status: 500,
+        body: {'success': false, 'message': 'Error'},
+      );
+      await openAdmin(tester);
+      await fillNewUser(tester);
+      await tapAndSettle(tester, find.text('Bodega'));
+      await tapAndSettle(tester, find.text('Crear usuario'));
+
+      expect(
+        find.textContaining('no se pudo confirmar la asignación'),
+        findsOneWidget,
+      );
+      expect(find.text('Crear usuario'), findsNothing);
+      expect(harness.adapter.callsTo('POST', '/users'), hasLength(1));
+    });
+
+    testWidgets('sin permiso de asignar no ofrece almacenes al crear', (
+      tester,
+    ) async {
+      await openAdmin(
+        tester,
+        permissions: [..._read, 'usuarios.crear', 'almacenes.ver'],
+      );
+      await tapAndSettle(tester, find.text('Nuevo usuario'));
+
+      expect(find.text('Crear usuario'), findsOneWidget);
+      expect(find.text('Almacenes (opcional)'), findsNothing);
+    });
+
+    testWidgets('el superadministrador no elige almacenes', (tester) async {
+      stubCreation();
+      await openAdmin(tester);
+      await fillNewUser(tester);
+      await tapAndSettle(tester, find.text('Bodega'));
+      await tapAndSettle(tester, find.text('Super administrador'));
+
+      expect(find.text('Bodega'), findsNothing);
+      expect(
+        find.textContaining('acceso a todos los almacenes'),
+        findsOneWidget,
+      );
+
+      await tapAndSettle(tester, find.text('Crear usuario'));
+      expect(harness.adapter.callsTo('PUT', '/users/12/warehouses'), isEmpty);
+    });
+
     testWidgets('crea un usuario con sus roles', (tester) async {
-      harness.adapter.on('POST', '/users', status: 201, body: envelope(null));
+      stubCreation();
       await openAdmin(tester);
       await tapAndSettle(tester, find.text('Nuevo usuario'));
+      expect(find.text('Almacenes (opcional)'), findsOneWidget);
       await tapAndSettle(tester, find.text('Crear usuario'));
       expect(find.text('Este campo es obligatorio.'), findsNWidgets(3));
 
@@ -119,6 +213,11 @@ void main() {
         'password': 'Temporal123',
         'role_ids': [2],
       });
+      expect(harness.adapter.callsTo('PUT', '/users/12/warehouses'), isEmpty);
+      expect(
+        find.textContaining('Puede asignar sus almacenes'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('al editar conserva la contraseña y exige un rol', (

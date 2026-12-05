@@ -2,6 +2,14 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.16.0+29] - 2026-12-05
+### Añadido
+- **Usuarios**: al crear un usuario puede asignarle sus almacenes (opcional). Requiere permiso para asignar almacenes.
+
+### Corregido
+- **Filtros**: el texto de los que no estaban elegidos salía blanco y no se leía; el icono de «Stock bajo» ahora también contrasta.
+- **Tipografía**: títulos de pantalla, filtros, botones, diálogos y avisos usan Montserrat y no la fuente del teléfono.
+
 ## [1.15.1+28] - 2026-12-04
 ### Corregido
 - Fechas: lo registrado **desde las 7 p. m.** podía mostrarse con la fecha del día siguiente.
