@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sga_bojanini/core/utils/code_from_name.dart';
-import 'package:sga_bojanini/core/utils/field_validators.dart';
-import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_actions.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_providers.dart';
 import 'package:sga_bojanini/features/warehouse/data/location.dart';
-import 'package:sga_bojanini/features/warehouse/data/warehouse_requests.dart';
-import 'package:sga_bojanini/features/warehouse/presentation/volume_fields.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/location_fields.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Crear una ubicación en la zona [zoneId] o editar la [locationId].
@@ -60,41 +56,27 @@ class _LocationForm extends ConsumerStatefulWidget {
 }
 
 class _LocationFormState extends ConsumerState<_LocationForm> {
-  late final _name = TextEditingController(text: widget.location?.name);
-  late final _code = TextEditingController(text: widget.location?.code);
-  late final _volume = VolumeInput(widget.location?.volumeCm3);
-  late final _weight = TextEditingController(
-    text: AppFormat.plain(widget.location?.maxWeightKg),
-  );
-  late final _description = TextEditingController(
-    text: widget.location?.description,
+  late final _input = LocationInput(
+    name: widget.location?.name,
+    code: widget.location?.code,
+    volumeCm3: widget.location?.volumeCm3,
+    maxWeightKg: widget.location?.maxWeightKg,
+    description: widget.location?.description,
   );
 
   @override
   void dispose() {
-    _name.dispose();
-    _code.dispose();
-    _volume.dispose();
-    _weight.dispose();
-    _description.dispose();
+    _input.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
-    final name = _name.text.trim();
     final saved = await ref
         .read(warehouseActionsProvider.notifier)
         .saveLocation(
           widget.warehouseId,
-          LocationDraft(
-            zoneId: widget.zoneId,
-            name: name,
-            code: blankToNull(_code.text) ?? codeFromName(name),
-            volumeCm3: AppFormat.parseDecimal(_volume.total.text),
-            maxWeightKg: AppFormat.parseDecimal(_weight.text),
-            description: blankToNull(_description.text),
-          ),
+          _input.toDraft(zoneId: widget.zoneId),
           id: widget.location?.id,
         );
     if (!saved || !mounted) return;
@@ -114,46 +96,7 @@ class _LocationFormState extends ConsumerState<_LocationForm> {
       timeoutWarning: l10n.writeMaybeSaved,
       onSubmit: _save,
       children: [
-        TextFormField(
-          controller: _name,
-          maxLength: 255,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            labelText: l10n.fieldName,
-            errorText: submission.fieldError('name'),
-          ),
-          validator: requiredText(l10n),
-        ),
-        TextFormField(
-          controller: _code,
-          maxLength: 50,
-          textCapitalization: TextCapitalization.characters,
-          decoration: InputDecoration(
-            labelText: l10n.fieldCode,
-            helperText: l10n.codeFromNameHelp,
-            helperMaxLines: 3,
-            errorText: submission.fieldError('code'),
-          ),
-        ),
-        VolumeFields(
-          input: _volume,
-          errorText: submission.fieldError('volume_cm3'),
-        ),
-        TextFormField(
-          controller: _weight,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: l10n.locationMaxWeight,
-            errorText: submission.fieldError('max_weight_kg'),
-          ),
-          validator: optionalNumber(l10n, min: 0),
-        ),
-        TextFormField(
-          controller: _description,
-          maxLines: 3,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: l10n.fieldDescription),
-        ),
+        LocationFields(input: _input, fieldError: submission.fieldError),
       ],
     );
   }

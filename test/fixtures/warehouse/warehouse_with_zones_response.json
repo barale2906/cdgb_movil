@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "message": "Almacén creado exitosamente",
+  "data": {
+    "id": 3, "name": "Anexo", "code": "ANEXO", "site_id": 2, "site": { "id": 2, "name": "Anexo" },
+    "address": null, "description": null, "is_active": true,
+    "zones": [
+      {
+        "id": 30, "warehouse_id": 3, "name": "Zona fría", "code": "ZONA-FRIA", "type": "cold",
+        "temp_min": 2, "temp_max": 8, "humidity_min": null, "humidity_max": null, "description": null, "is_active": true,
+        "locations": [
+          { "id": 300, "zone_id": 30, "name": "Estante A", "code": "ESTANTE-A", "volume_cm3": 6000, "max_weight_kg": null, "description": null, "is_active": true }
+        ]
+      }
+    ]
+  }
+}

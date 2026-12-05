@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.18.0+32] - 2026-12-05
+### Añadido
+- **Almacenes**: al crear uno puede agregar sus zonas y las ubicaciones de cada zona, como en el web; todo se guarda junto (según los permisos de zonas y ubicaciones).
+
+### Corregido
+- **Zonas y ubicaciones**: la app avisa si la temperatura, el volumen o el peso superan lo que el servidor puede guardar.
+
 ## [1.17.1+31] - 2026-12-05
 ### Añadido
 - **Almacenes**: botón **Sedes** en la lista para gestionar las sedes sin entrar a un formulario (según los permisos de sedes).

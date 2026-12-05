@@ -8162,6 +8162,42 @@ abstract class AppLocalizations {
   /// **'Peso máximo (kg)'**
   String get locationMaxWeight;
 
+  /// No description provided for @codeRepeated.
+  ///
+  /// In es, this message translates to:
+  /// **'El código «{code}» ya está en uso en esta lista. Cambie el nombre o escriba otro código.'**
+  String codeRepeated(String code);
+
+  /// No description provided for @draftAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get draftAccept;
+
+  /// No description provided for @draftRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {name}'**
+  String draftRemove(String name);
+
+  /// No description provided for @draftZonesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional: agregue las zonas y ubicaciones que se crearán con el almacén.'**
+  String get draftZonesEmpty;
+
+  /// No description provided for @draftLocationsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ubicaciones'**
+  String get draftLocationsTitle;
+
+  /// No description provided for @draftLocationsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin ubicaciones.'**
+  String get draftLocationsEmpty;
+
   /// No description provided for @validationInteger.
   ///
   /// In es, this message translates to:

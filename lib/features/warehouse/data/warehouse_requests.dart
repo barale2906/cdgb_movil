@@ -10,6 +10,7 @@ class WarehouseDraft {
     this.address,
     this.description,
     this.isActive,
+    this.zones = const [],
   });
 
   final String name;
@@ -27,6 +28,9 @@ class WarehouseDraft {
   /// Solo al editar; un almacén nuevo nace activo.
   final bool? isActive;
 
+  /// Solo al crear: zonas y ubicaciones que nacen con el almacén.
+  final List<ZoneDraft> zones;
+
   Map<String, dynamic> toJson() => {
     'name': name,
     'site_id': ?siteId,
@@ -34,25 +38,28 @@ class WarehouseDraft {
     'address': address,
     'description': description,
     'is_active': ?isActive,
+    if (zones.isNotEmpty) 'zones': [for (final zone in zones) zone.toJson()],
   };
 }
 
-/// Datos de una zona (`POST`/`PUT /zones`).
+/// Datos de una zona (`POST`/`PUT /zones`, o dentro de un almacén nuevo).
 @immutable
 class ZoneDraft {
   const ZoneDraft({
-    required this.warehouseId,
     required this.name,
     required this.code,
     required this.type,
+    this.warehouseId,
     this.tempMin,
     this.tempMax,
     this.humidityMin,
     this.humidityMax,
     this.description,
+    this.locations = const [],
   });
 
-  final int warehouseId;
+  /// Sin él, la zona viaja dentro del almacén que se está creando.
+  final int? warehouseId;
   final String name;
   final String code;
   final String type;
@@ -62,8 +69,11 @@ class ZoneDraft {
   final double? humidityMax;
   final String? description;
 
+  /// Solo dentro de un almacén nuevo.
+  final List<LocationDraft> locations;
+
   Map<String, dynamic> toJson() => {
-    'warehouse_id': warehouseId,
+    'warehouse_id': ?warehouseId,
     'name': name,
     'code': code,
     'type': type,
@@ -72,22 +82,26 @@ class ZoneDraft {
     'humidity_min': humidityMin,
     'humidity_max': humidityMax,
     'description': description,
+    if (locations.isNotEmpty)
+      'locations': [for (final location in locations) location.toJson()],
   };
 }
 
-/// Datos de una ubicación (`POST`/`PUT /locations`).
+/// Datos de una ubicación (`POST`/`PUT /locations`, o dentro de una zona
+/// nueva).
 @immutable
 class LocationDraft {
   const LocationDraft({
-    required this.zoneId,
     required this.name,
     required this.code,
+    this.zoneId,
     this.volumeCm3,
     this.maxWeightKg,
     this.description,
   });
 
-  final int zoneId;
+  /// Sin él, la ubicación viaja dentro de su zona nueva.
+  final int? zoneId;
   final String name;
   final String code;
   final double? volumeCm3;
@@ -95,7 +109,7 @@ class LocationDraft {
   final String? description;
 
   Map<String, dynamic> toJson() => {
-    'zone_id': zoneId,
+    'zone_id': ?zoneId,
     'name': name,
     'code': code,
     'volume_cm3': volumeCm3,

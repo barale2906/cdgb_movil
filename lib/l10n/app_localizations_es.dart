@@ -4427,6 +4427,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get locationMaxWeight => 'Peso máximo (kg)';
 
   @override
+  String codeRepeated(String code) {
+    return 'El código «$code» ya está en uso en esta lista. Cambie el nombre o escriba otro código.';
+  }
+
+  @override
+  String get draftAccept => 'Aceptar';
+
+  @override
+  String draftRemove(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String get draftZonesEmpty =>
+      'Opcional: agregue las zonas y ubicaciones que se crearán con el almacén.';
+
+  @override
+  String get draftLocationsTitle => 'Ubicaciones';
+
+  @override
+  String get draftLocationsEmpty => 'Sin ubicaciones.';
+
+  @override
   String get validationInteger => 'Ingrese un número entero.';
 
   @override

@@ -43,12 +43,13 @@ class WarehouseActions extends SubmissionNotifier {
   }
 
   /// Crea la zona (sin [id]) o la actualiza.
-  Future<bool> saveZone(ZoneDraft draft, {int? id}) => _writeStructure(
-    draft.warehouseId,
-    () => id == null
-        ? _repository.createZone(draft)
-        : _repository.updateZone(id, draft),
-  );
+  Future<bool> saveZone(int warehouseId, ZoneDraft draft, {int? id}) =>
+      _writeStructure(
+        warehouseId,
+        () => id == null
+            ? _repository.createZone(draft)
+            : _repository.updateZone(id, draft),
+      );
 
   Future<bool> deleteZone(int warehouseId, int id) =>
       _writeStructure(warehouseId, () => _repository.deleteZone(id));

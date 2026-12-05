@@ -26,3 +26,8 @@ String codeFromName(String name, {int maxLength = 50}) {
   if (code.isEmpty) return _fallback;
   return code.length > maxLength ? code.substring(0, maxLength) : code;
 }
+
+/// El código tal como lo escribió el usuario: vacío si es el que se genera a
+/// partir de [name], para que siga al nombre si este cambia.
+String? typedCode(String? name, String? code) =>
+    name != null && code == codeFromName(name) ? null : code;

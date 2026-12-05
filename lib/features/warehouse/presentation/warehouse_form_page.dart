@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/sites/site.dart';
 import 'package:sga_bojanini/core/sites/site_providers.dart';
@@ -14,6 +15,7 @@ import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_actions.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_providers.dart';
 import 'package:sga_bojanini/features/warehouse/data/warehouse_requests.dart';
+import 'package:sga_bojanini/features/warehouse/presentation/draft_zone_list.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Crear (sin [warehouseId]) o editar un almacén.
@@ -55,6 +57,9 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
   late bool _active = widget.warehouse?.isActive ?? true;
   late int? _siteId = widget.warehouse?.siteId;
 
+  /// Zonas que se crearán con el almacén nuevo.
+  List<ZoneDraft> _zones = const [];
+
   /// Sedes elegibles: las activas y la que el almacén ya tiene.
   List<Site> _selectable(List<Site> all) => [
     for (final site in all)
@@ -88,6 +93,7 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
       address: blankToNull(_address.text),
       description: blankToNull(_description.text),
       isActive: widget.warehouse == null ? null : _active,
+      zones: _zones,
     );
     final id = widget.warehouse?.id;
     final String message;
@@ -123,6 +129,9 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
     final l10n = AppLocalizations.of(context);
     final submission = ref.watch(warehouseActionsProvider);
     final sites = ref.watch(allSiteListProvider);
+    final canAddZones =
+        widget.warehouse == null &&
+        ref.watch(permissionServiceProvider).can('zonas.crear');
     final names = {
       for (final site in sites.value ?? <Site>[]) site.id: site.name,
     };
@@ -189,6 +198,12 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
             subtitle: Text(l10n.warehouseActiveHelp),
             value: _active,
             onChanged: (value) => setState(() => _active = value),
+          ),
+        if (canAddZones)
+          DraftZoneList(
+            zones: _zones,
+            onChanged: (zones) => setState(() => _zones = zones),
+            errorOf: (index) => submission.firstErrorUnder('zones.$index.'),
           ),
       ],
     );
