@@ -4104,6 +4104,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get warehouseSearch => 'Buscar por nombre, código o sede';
 
   @override
+  String get warehouseNoMatch => 'Ningún almacén coincide con la búsqueda.';
+
+  @override
   String get warehouseNew => 'Nuevo almacén';
 
   @override

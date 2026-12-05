@@ -1967,6 +1967,7 @@
   "deleteHasStock": "Tiene existencias registradas.",
   "deleteNotChecked": "Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.",
   "warehouseSearch": "Buscar por nombre, código o sede",
+  "warehouseNoMatch": "Ningún almacén coincide con la búsqueda.",
   "warehouseNew": "Nuevo almacén",
   "warehouseNewTitle": "Nuevo almacén",
   "warehouseEditTitle": "Editar almacén",

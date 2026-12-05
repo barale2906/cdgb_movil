@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.17.1+31] - 2026-12-05
+### Añadido
+- **Almacenes**: botón **Sedes** en la lista para gestionar las sedes sin entrar a un formulario (según los permisos de sedes).
+
+### Cambiado
+- Una búsqueda de almacenes sin coincidencias lo dice con claridad: «Ningún almacén coincide con la búsqueda».
+
 ## [1.17.0+30] - 2026-12-05
 ### Añadido
 - **Sedes**: cada almacén y cada activo pertenece a una sede. Al crear o editar un almacén se elige la sede (obligatoria).

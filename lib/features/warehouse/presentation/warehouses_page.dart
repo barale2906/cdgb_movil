@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/sites/site_paths.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
@@ -16,7 +17,7 @@ import 'package:sga_bojanini/features/warehouse/presentation/warehouse_paths.dar
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Lista de los almacenes asignados al usuario, con búsqueda por nombre,
-/// código o sede y alta de almacenes.
+/// código o sede, alta de almacenes y acceso a la gestión de sedes.
 class WarehousesPage extends ConsumerStatefulWidget {
   const WarehousesPage({super.key});
 
@@ -61,14 +62,22 @@ class _WarehousesPageState extends ConsumerState<WarehousesPage> {
         ),
         data: (items) {
           if (items.isEmpty) {
-            return EmptyState(
-              icon: Icons.warehouse_outlined,
-              message: l10n.warehouseEmpty,
+            return Column(
+              children: [
+                const _SitesButton(),
+                Expanded(
+                  child: EmptyState(
+                    icon: Icons.warehouse_outlined,
+                    message: l10n.warehouseEmpty,
+                  ),
+                ),
+              ],
             );
           }
           final found = items.where(_matches).toList();
           return Column(
             children: [
+              const _SitesButton(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
@@ -85,7 +94,7 @@ class _WarehousesPageState extends ConsumerState<WarehousesPage> {
                 child: found.isEmpty
                     ? EmptyState(
                         icon: Icons.search_off,
-                        message: l10n.noResults,
+                        message: l10n.warehouseNoMatch,
                       )
                     : RefreshIndicator(
                         onRefresh: () => ref.refresh(warehousesProvider.future),
@@ -107,6 +116,36 @@ class _WarehousesPageState extends ConsumerState<WarehousesPage> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Acceso a la gestión de sedes, para quien pueda crearlas, editarlas o
+/// eliminarlas.
+class _SitesButton extends ConsumerWidget {
+  const _SitesButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canManage = ref.watch(
+      permissionServiceProvider.select((p) => p.canAny(manageSitePermissions)),
+    );
+    if (!canManage) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        0,
+      ),
+      child: Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: OutlinedButton.icon(
+          onPressed: () => unawaited(context.push(SitePaths.list)),
+          icon: const Icon(Icons.edit_location_alt_outlined),
+          label: Text(AppLocalizations.of(context).sitesTitle),
+        ),
       ),
     );
   }
