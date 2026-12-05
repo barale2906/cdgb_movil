@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/models/named_ref.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/core/widgets/alert_banner.dart';
@@ -83,8 +84,8 @@ class _FormState extends ConsumerState<_Form> {
   final _destination = TextEditingController();
   final _reason = TextEditingController();
   TransferType? _type;
-  AssetSite? _site;
-  AssetPlace? _place;
+  Site? _site;
+  SitePlace? _place;
   NamedRef? _responsible;
   DateTime? _expectedReturn;
 
@@ -189,7 +190,7 @@ class _FormState extends ConsumerState<_Form> {
                 ],
                 if (needsPlace) ...[
                   const SizedBox(height: AppSpacing.md),
-                  OptionDropdown<AssetSite>(
+                  OptionDropdown<Site>(
                     label: l10n.transferSite,
                     options: {
                       for (final s in widget.filters.sites) s: s.name,
@@ -202,10 +203,10 @@ class _FormState extends ConsumerState<_Form> {
                     }),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  OptionDropdown<AssetPlace>(
+                  OptionDropdown<SitePlace>(
                     label: l10n.transferPlace,
                     options: {
-                      for (final p in _site?.places ?? const <AssetPlace>[])
+                      for (final p in _site?.places ?? const <SitePlace>[])
                         p: p.name,
                     },
                     value: _place,

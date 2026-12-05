@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 class WarehouseDraft {
   const WarehouseDraft({
     required this.name,
+    this.siteId,
     this.code,
     this.address,
     this.description,
@@ -12,6 +13,10 @@ class WarehouseDraft {
   });
 
   final String name;
+
+  /// Sede del almacén. Sin ella el servidor conserva la que tiene o, al
+  /// crear, usa la única activa.
+  final int? siteId;
 
   /// Sin él, al crear el servidor lo genera a partir del nombre. La edición
   /// envía el que ya tiene (un servidor anterior lo regeneraría).
@@ -24,6 +29,7 @@ class WarehouseDraft {
 
   Map<String, dynamic> toJson() => {
     'name': name,
+    'site_id': ?siteId,
     'code': ?code,
     'address': address,
     'description': description,

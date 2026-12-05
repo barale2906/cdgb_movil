@@ -52,6 +52,7 @@ void main() {
       ..stubSignedInUser(permissions: permissions, menu: _menu)
       ..storeSession();
     harness.adapter
+      ..on('GET', '/sites', body: fixture('sites/sites_response.json'))
       ..on(
         'GET',
         '/warehouses/1/capacity',
@@ -155,13 +156,15 @@ void main() {
       await openWarehouses(tester);
       await tap(tester, find.text('Nuevo almacén'));
       await tap(tester, find.text('Crear almacén'));
-      expect(find.text('Este campo es obligatorio.'), findsOneWidget);
+      expect(find.text('Este campo es obligatorio.'), findsNWidgets(2));
 
       await enterField(tester, 'Nombre', 'Anexo');
+      await pickOption(tester, 'Sede', 'Anexo');
       await tap(tester, find.text('Crear almacén'));
 
       expect(sent('POST', '/warehouses'), {
         'name': 'Anexo',
+        'site_id': 2,
         'address': null,
         'description': null,
       });
@@ -182,6 +185,7 @@ void main() {
 
       expect(sent('PUT', '/warehouses/1'), {
         'name': 'Bodega Principal',
+        'site_id': 1,
         'code': 'BC',
         'address': 'Calle 1',
         'description': null,

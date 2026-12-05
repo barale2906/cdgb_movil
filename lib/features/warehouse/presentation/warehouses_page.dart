@@ -15,8 +15,8 @@ import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/warehouse/presentation/warehouse_paths.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Lista de los almacenes asignados al usuario, con búsqueda por nombre o
-/// código y alta de almacenes.
+/// Lista de los almacenes asignados al usuario, con búsqueda por nombre,
+/// código o sede y alta de almacenes.
 class WarehousesPage extends ConsumerStatefulWidget {
   const WarehousesPage({super.key});
 
@@ -28,7 +28,11 @@ class _WarehousesPageState extends ConsumerState<WarehousesPage> {
   String _query = '';
 
   bool _matches(WarehouseSummary warehouse) {
-    final text = '${warehouse.name} ${warehouse.code ?? ''}'.toLowerCase();
+    final text = [
+      warehouse.name,
+      warehouse.code,
+      warehouse.site?.name,
+    ].nonNulls.join(' ').toLowerCase();
     return text.contains(_query.toLowerCase());
   }
 
@@ -116,12 +120,13 @@ class _WarehouseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final detail = [warehouse.code, warehouse.site?.name].nonNulls.join(' · ');
     return Card(
       child: ListTile(
         minTileHeight: AppSizes.minTouchTarget,
         leading: const Icon(Icons.warehouse_outlined),
         title: Text(warehouse.name),
-        subtitle: warehouse.code == null ? null : Text(warehouse.code!),
+        subtitle: detail.isEmpty ? null : Text(detail),
         trailing: StatusChip(
           label: warehouse.isActive ? l10n.statusActive : l10n.statusInactive,
           kind: warehouse.isActive ? StatusKind.success : StatusKind.error,

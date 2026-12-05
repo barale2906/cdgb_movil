@@ -51,6 +51,7 @@ import 'package:sga_bojanini/routes/purchasing_routes.dart';
 import 'package:sga_bojanini/routes/report_routes.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 import 'package:sga_bojanini/routes/service_order_routes.dart';
+import 'package:sga_bojanini/routes/site_routes.dart';
 import 'package:sga_bojanini/routes/warehouse_routes.dart';
 
 /// Mapa de rutas y guardas. Vive en la raíz (no en `core/`) porque es el
@@ -93,6 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       ...warehouseRoutes(ref),
+      ...siteRoutes(ref),
       ...catalogRoutes(ref),
       GoRoute(
         path: '${AppSection.catalog.path}/products/:id',

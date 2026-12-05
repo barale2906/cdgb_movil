@@ -167,6 +167,8 @@ class _DataTab extends ConsumerWidget {
             value: assetTypeLabel(l10n, asset.assetType),
           ),
           InfoRow(label: l10n.assetCategory, value: asset.category?.name),
+          if (asset.isOffPremises)
+            InfoRow(label: l10n.siteField, value: asset.site?.name),
           InfoRow(label: l10n.assetLocation, value: asset.locationLabel),
           InfoRow(label: l10n.assetResponsible, value: asset.responsible?.name),
           InfoRow(label: l10n.assetBrand, value: asset.brand),

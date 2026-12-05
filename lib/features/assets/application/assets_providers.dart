@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart'
     show FutureProviderFamily, NotifierProviderFamily;
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/paging/paged_notifier.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/assets/data/asset.dart';
 import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
@@ -36,9 +37,10 @@ final FutureProviderFamily<Asset, int> assetDetailProvider = FutureProvider
     );
 
 final FutureProvider<AssetFilters> assetFiltersProvider =
-    FutureProvider.autoDispose<AssetFilters>(
-      (ref) => ref.watch(assetsRepositoryProvider).filters(),
-    );
+    FutureProvider.autoDispose<AssetFilters>((ref) {
+      ref.watch(sitesRevisionProvider);
+      return ref.watch(assetsRepositoryProvider).filters();
+    });
 
 final FutureProvider<AssetStatistics> assetStatisticsProvider =
     FutureProvider.autoDispose<AssetStatistics>(

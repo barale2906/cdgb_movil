@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/auth/session_controller.dart';
 import 'package:sga_bojanini/core/auth/session_state.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/utils/preferences.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_repository.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
@@ -18,6 +19,8 @@ final warehousesProvider = FutureProvider<List<WarehouseSummary>>((ref) {
     permissionServiceProvider.select((p) => p.can(_warehousePermission)),
   );
   if (userId == null || !allowed) return const [];
+  // Cada almacén muestra el nombre de su sede.
+  ref.watch(sitesRevisionProvider);
   return ref.watch(warehouseRepositoryProvider).list();
 });
 

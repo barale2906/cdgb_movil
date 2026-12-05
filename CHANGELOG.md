@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.17.0+30] - 2026-12-05
+### Añadido
+- **Sedes**: cada almacén y cada activo pertenece a una sede. Al crear o editar un almacén se elige la sede (obligatoria).
+- **Gestionar sedes** desde el formulario de almacén y el alta de activos: consultar, crear, editar, desactivar y eliminar, según sus permisos de sedes. Lo escrito en el formulario se conserva y la sede nueva queda elegida.
+- En el alta de un activo se puede agregar un sitio a la sede elegida.
+- La sede se muestra en la lista y el detalle de almacenes (también sirve para buscar) y en la ficha de un activo que está fuera de las instalaciones.
+
+### Cambiado
+- La pestaña **Sedes** de Activos usa la misma gestión y exige los permisos de sedes para crear, editar o eliminar una sede (los sitios siguen con los permisos de catálogos de activos).
+
+**Requiere el backend actualizado** (`php artisan migrate` y `php artisan db:seed --class=SiteSeeder`).
+
 ## [1.16.0+29] - 2026-12-05
 ### Añadido
 - **Usuarios**: al crear un usuario puede asignarle sus almacenes (opcional). Requiere permiso para asignar almacenes.

@@ -109,6 +109,11 @@ abstract class Asset with _$Asset {
     AssetCategory? category,
     @Default(false) bool requiresMaintenance,
     @Default(AssetLocation()) AssetLocation location,
+
+    /// Sede a la que pertenece, también cuando está fuera de las
+    /// instalaciones.
+    int? siteId,
+    NamedRef? site,
     NamedRef? responsible,
     String? brand,
     String? model,

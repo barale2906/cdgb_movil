@@ -3567,9 +3567,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get assetFormPlace => 'Lugar';
 
   @override
-  String get assetFormSite => 'Sede';
-
-  @override
   String get assetFormInitialStatus => 'Estado inicial';
 
   @override
@@ -4104,7 +4101,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si tiene existencias, equipos o movimientos registrados, el sistema no permitirá eliminarlo.';
 
   @override
-  String get warehouseSearch => 'Buscar por nombre o código';
+  String get warehouseSearch => 'Buscar por nombre, código o sede';
 
   @override
   String get warehouseNew => 'Nuevo almacén';
@@ -5477,34 +5474,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get assetCategoryActive => 'Categoría activa';
 
   @override
-  String get assetSitesEmpty => 'No hay sedes registradas.';
+  String get siteField => 'Sede';
 
   @override
-  String get assetSiteNew => 'Nueva sede';
+  String get sitesTitle => 'Sedes';
 
   @override
-  String get assetSiteEdit => 'Editar sede';
+  String get sitesEmpty => 'No hay sedes registradas.';
 
   @override
-  String get assetSiteCreate => 'Crear sede';
+  String get sitesSearch => 'Buscar por nombre o dirección';
 
   @override
-  String get assetSiteCreated => 'Sede creada.';
+  String get sitesManage => 'Gestionar sedes';
 
   @override
-  String get assetSiteUpdated => 'Sede actualizada.';
+  String get sitesNoneActive => 'No hay sedes activas.';
 
   @override
-  String get assetSiteDelete => 'Eliminar sede';
+  String get siteNew => 'Nueva sede';
 
   @override
-  String get assetSiteDeleted => 'Sede eliminada.';
+  String get siteEdit => 'Editar sede';
 
   @override
-  String get assetSiteActive => 'Sede activa';
+  String get siteCreate => 'Crear sede';
 
   @override
-  String get assetSiteAddress => 'Dirección';
+  String get siteCreated => 'Sede creada.';
+
+  @override
+  String get siteUpdated => 'Sede actualizada.';
+
+  @override
+  String get siteDelete => 'Eliminar sede';
+
+  @override
+  String get siteDeleted => 'Sede eliminada.';
+
+  @override
+  String get siteActive => 'Sede activa';
+
+  @override
+  String get siteAddress => 'Dirección';
+
+  @override
+  String siteUsage(int warehouses, int assets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      warehouses,
+      locale: localeName,
+      other: '$warehouses almacenes',
+      one: '1 almacén',
+      zero: 'Sin almacenes',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      assets,
+      locale: localeName,
+      other: '$assets activos',
+      one: '1 activo',
+      zero: 'Sin activos',
+    );
+    return '$_temp0 · $_temp1';
+  }
 
   @override
   String get assetSiteNoPlaces => 'Esta sede aún no tiene sitios.';
