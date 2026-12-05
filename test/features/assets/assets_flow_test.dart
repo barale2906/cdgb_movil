@@ -225,6 +225,7 @@ void main() {
       await AppHarness.settle(tester);
 
       expect(find.text('PDF 4 bytes'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Hoja de vida'), findsOneWidget);
     });
   });
 

@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.18.1+33] - 2026-12-05
+### Corregido
+- **Visor de PDF**: la hoja de vida, las etiquetas QR, el acta de traslado y el reporte de mantenimiento muestran su propio título; antes todos decían «Comprobante en PDF».
+
 ## [1.18.0+32] - 2026-12-05
 ### Añadido
 - **Almacenes**: al crear uno puede agregar sus zonas y las ubicaciones de cada zona, como en el web; todo se guarda junto (según los permisos de zonas y ubicaciones).

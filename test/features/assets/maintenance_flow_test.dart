@@ -237,6 +237,10 @@ void main() {
       await tester.tap(find.text('Reporte del mantenimiento (PDF)'));
       await AppHarness.settle(tester);
       expect(find.text('PDF 2 bytes'), findsOneWidget);
+      expect(
+        find.widgetWithText(AppBar, 'Reporte del mantenimiento'),
+        findsOneWidget,
+      );
     });
   });
 

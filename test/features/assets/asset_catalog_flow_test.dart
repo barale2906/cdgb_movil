@@ -218,6 +218,7 @@ void main() {
       await tapAndSettle(tester, find.text('Etiquetas de esta lista (PDF)'));
 
       expect(find.text('PDF 3 bytes'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Etiquetas QR'), findsOneWidget);
       expect(
         harness.adapter.callsTo('GET', '/assets/labels').single.queryParameters,
         {'status': 'operational'},
@@ -247,6 +248,7 @@ void main() {
       await tapAndSettle(tester, find.text('Monitor de signos vitales'));
       await tapAndSettle(tester, find.text('Etiqueta QR (PDF)'));
 
+      expect(find.widgetWithText(AppBar, 'Etiqueta QR'), findsOneWidget);
       expect(
         harness.adapter.callsTo('GET', '/assets/labels').single.queryParameters,
         {'ids': '7'},

@@ -15,10 +15,14 @@ import 'package:sga_bojanini/l10n/app_localizations.dart';
 /// teléfono. Lo usan comprobantes, hoja de vida, actas y reportes.
 class PdfPreviewPage extends ConsumerWidget {
   const PdfPreviewPage({
+    required this.title,
     required this.provider,
     required this.fileName,
     super.key,
   });
+
+  /// Nombre del documento que se muestra en la barra superior.
+  final String title;
 
   final FutureProvider<Uint8List> provider;
 
@@ -31,7 +35,7 @@ class PdfPreviewPage extends ConsumerWidget {
     final pdf = ref.watch(provider);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.pdfTitle),
+        title: Text(title),
         actions: [
           IconButton(
             tooltip: l10n.pdfShare,

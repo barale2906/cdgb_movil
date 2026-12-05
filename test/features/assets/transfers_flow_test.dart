@@ -154,6 +154,7 @@ void main() {
       await AppHarness.settle(tester);
 
       expect(find.text('PDF 3 bytes'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Acta del traslado'), findsOneWidget);
     });
 
     testWidgets('confirma con firma registrada y PIN del receptor', (
