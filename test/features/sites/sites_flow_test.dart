@@ -36,7 +36,7 @@ void main() {
   void stubSites(List<Map<String, dynamic>> sites) =>
       harness.adapter.on('GET', '/sites', body: envelope(sites));
 
-  Future<void> openNewWarehouse(
+  Future<void> openWarehouses(
     WidgetTester tester, {
     List<String> permissions = _manage,
     bool tallScreen = true,
@@ -51,6 +51,18 @@ void main() {
     await harness.pump(tester);
     await tester.tap(find.text('Almacenes').last);
     await AppHarness.settle(tester);
+  }
+
+  Future<void> openNewWarehouse(
+    WidgetTester tester, {
+    List<String> permissions = _manage,
+    bool tallScreen = true,
+  }) async {
+    await openWarehouses(
+      tester,
+      permissions: permissions,
+      tallScreen: tallScreen,
+    );
     await tapAndSettle(tester, find.text('Nuevo almacén'));
   }
 
@@ -72,6 +84,34 @@ void main() {
     await tapAndSettle(tester, find.text('Crear almacén'));
 
     expect(sent('POST', '/warehouses')['site_id'], 1);
+  });
+
+  testWidgets('la lista de almacenes abre la gestión de sedes', (tester) async {
+    stubSites([site(1, 'Clínica')]);
+    await openWarehouses(tester);
+    await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Sedes'));
+
+    expect(find.text('Clínica'), findsOneWidget);
+    expect(find.text('Nueva sede'), findsOneWidget);
+  });
+
+  testWidgets('sin permisos de sedes la lista no ofrece gestionarlas', (
+    tester,
+  ) async {
+    await openWarehouses(tester, permissions: _warehouse);
+
+    expect(find.widgetWithText(OutlinedButton, 'Sedes'), findsNothing);
+  });
+
+  testWidgets('una búsqueda sin coincidencias lo explica', (tester) async {
+    await openWarehouses(tester);
+    await tester.enterText(find.byType(TextField), 'no existe');
+    await AppHarness.settle(tester);
+
+    expect(
+      find.text('Ningún almacén coincide con la búsqueda.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('con varias sedes exige elegir una', (tester) async {
@@ -218,8 +258,9 @@ void main() {
   testWidgets('con texto al 200 % no se corta nada', (tester) async {
     phoneWithDoubleText(tester);
     stubSites([site(1, 'Clínica Bojanini sede principal de la institución')]);
-    await openNewWarehouse(tester, tallScreen: false);
-    await tapAndSettle(tester, find.byTooltip('Gestionar sedes'));
+    await openWarehouses(tester, tallScreen: false);
+    expect(tester.takeException(), isNull);
+    await tapAndSettle(tester, find.widgetWithText(OutlinedButton, 'Sedes'));
 
     expect(tester.takeException(), isNull);
   });

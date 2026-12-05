@@ -7556,6 +7556,12 @@ abstract class AppLocalizations {
   /// **'Buscar por nombre, código o sede'**
   String get warehouseSearch;
 
+  /// No description provided for @warehouseNoMatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún almacén coincide con la búsqueda.'**
+  String get warehouseNoMatch;
+
   /// No description provided for @warehouseNew.
   ///
   /// In es, this message translates to:
