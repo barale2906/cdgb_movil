@@ -29,13 +29,11 @@ abstract final class AppFormat {
   /// Porcentaje con un decimal como máximo: `87,5 %`.
   static String percent(num value) => '${decimal(value, maxDecimals: 1)} %';
 
-  /// Fecha `DD/MM/AAAA` desde un ISO 8601 (`2027-05-01` o con hora); si no
-  /// se puede leer, devuelve el texto original.
+  /// Fecha `DD/MM/AAAA` (hora Colombia) desde un ISO 8601 (`2027-05-01` o
+  /// con hora); si no se puede leer, devuelve el texto original.
   static String date(String iso) {
-    final parsed = DateTime.tryParse(iso);
-    return parsed == null
-        ? iso
-        : DateFormat('dd/MM/yyyy', locale).format(parsed);
+    final value = ColombiaTime.parse(iso);
+    return value == null ? iso : _day(value);
   }
 
   /// Hora 12 h con a. m./p. m.: `02:30 p. m.`. Se arma a mano para no
@@ -61,8 +59,11 @@ abstract final class AppFormat {
   static String dateTime(String? raw) {
     final value = ColombiaTime.parse(raw);
     if (value == null) return raw ?? '';
-    return '${DateFormat('dd/MM/yyyy', locale).format(value)} ${time(value)}';
+    return '${_day(value)} ${time(value)}';
   }
+
+  static String _day(DateTime value) =>
+      DateFormat('dd/MM/yyyy', locale).format(value);
 
   /// Moneda colombiana sin decimales y con el símbolo delante: `$1.250.000`.
   static String cop(num value) => NumberFormat.currency(

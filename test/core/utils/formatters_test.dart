@@ -25,6 +25,17 @@ void main() {
       expect(AppFormat.date('2026-11-24T14:30:00-05:00'), '24/11/2026');
       expect(AppFormat.date('mañana'), 'mañana');
     });
+
+    test('date da el día de Colombia aunque en UTC ya sea el siguiente', () {
+      expect(AppFormat.date('2026-12-04T20:40:36-05:00'), '04/12/2026');
+      expect(AppFormat.date('2026-12-05T01:40:36.000000Z'), '04/12/2026');
+      expect(AppFormat.date('2026-12-04 23:59:00'), '04/12/2026');
+    });
+
+    test('date no corre las fechas sin hora que llegan como medianoche', () {
+      expect(AppFormat.date('2027-05-01T05:00:00.000000Z'), '01/05/2027');
+      expect(AppFormat.date('2027-05-01T00:00:00-05:00'), '01/05/2027');
+    });
   });
 
   test('DoubleConverter acepta número, texto decimal y nulo', () {
