@@ -55,25 +55,9 @@ void main() {
     expect(calls.last.queryParameters, isEmpty);
   });
 
-  test('sedes: dirección y sitios con sus activos', () async {
-    adapter.on(
-      'GET',
-      '/assets/sites',
-      body: fixture('assets/sites_response.json'),
-    );
-
-    final sites = await catalogs.sites(activeOnly: false);
-
-    expect(sites.first.address, 'Calle de prueba 1');
-    expect(sites.first.places.first.assetsCount, 2);
-    expect(sites.first.places.last.isActive, isFalse);
-    expect(sites.last.places, isEmpty);
-  });
-
   test('crear y editar envían todos los datos a su ruta', () async {
     adapter
       ..on('POST', '/assets/categories', status: 201, body: envelope(null))
-      ..on('PUT', '/assets/sites/1', body: envelope(null))
       ..on('POST', '/assets/places', status: 201, body: envelope(null));
 
     await catalogs.saveCategory(
@@ -83,10 +67,6 @@ void main() {
         assetType: AssetType.computing,
         isActive: true,
       ),
-    );
-    await catalogs.saveSite(
-      const SiteDraft(name: 'Principal', isActive: false),
-      id: 1,
     );
     await catalogs.savePlace(
       const PlaceDraft(siteId: 1, name: 'Sala', isActive: true),
@@ -100,7 +80,6 @@ void main() {
         'description': null,
         'is_active': true,
       },
-      {'name': 'Principal', 'address': null, 'is_active': false},
       {'site_id': 1, 'name': 'Sala', 'is_active': true},
     ]);
   });

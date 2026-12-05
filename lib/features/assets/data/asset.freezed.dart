@@ -1387,7 +1387,9 @@ as int,
 /// @nodoc
 mixin _$Asset {
 
- int get id; String get code; String get name;@AssetStatusConverter() AssetStatus get status;@AssetTypeConverter() AssetType get assetType; String? get description; AssetCategory? get category; bool get requiresMaintenance; AssetLocation get location; NamedRef? get responsible; String? get brand; String? get model; String? get serial; String? get acquisitionDate;@DoubleConverter() double? get acquisitionValue; NamedRef? get supplier; String? get invoiceNumber; String? get warrantyUntil; String? get retiredAt; String? get retirementReason; String? get notes; NextMaintenance? get nextMaintenance; PendingTransfer? get pendingTransfer; Map<String, dynamic> get technicalProfile; AssetCounts? get counts; String? get createdAt;
+ int get id; String get code; String get name;@AssetStatusConverter() AssetStatus get status;@AssetTypeConverter() AssetType get assetType; String? get description; AssetCategory? get category; bool get requiresMaintenance; AssetLocation get location;/// Sede a la que pertenece, también cuando está fuera de las
+/// instalaciones.
+ int? get siteId; NamedRef? get site; NamedRef? get responsible; String? get brand; String? get model; String? get serial; String? get acquisitionDate;@DoubleConverter() double? get acquisitionValue; NamedRef? get supplier; String? get invoiceNumber; String? get warrantyUntil; String? get retiredAt; String? get retirementReason; String? get notes; NextMaintenance? get nextMaintenance; PendingTransfer? get pendingTransfer; Map<String, dynamic> get technicalProfile; AssetCounts? get counts; String? get createdAt;
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1400,16 +1402,16 @@ $AssetCopyWith<Asset> get copyWith => _$AssetCopyWithImpl<Asset>(this as Asset, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.requiresMaintenance, requiresMaintenance) || other.requiresMaintenance == requiresMaintenance)&&(identical(other.location, location) || other.location == location)&&(identical(other.responsible, responsible) || other.responsible == responsible)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.acquisitionDate, acquisitionDate) || other.acquisitionDate == acquisitionDate)&&(identical(other.acquisitionValue, acquisitionValue) || other.acquisitionValue == acquisitionValue)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.warrantyUntil, warrantyUntil) || other.warrantyUntil == warrantyUntil)&&(identical(other.retiredAt, retiredAt) || other.retiredAt == retiredAt)&&(identical(other.retirementReason, retirementReason) || other.retirementReason == retirementReason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.nextMaintenance, nextMaintenance) || other.nextMaintenance == nextMaintenance)&&(identical(other.pendingTransfer, pendingTransfer) || other.pendingTransfer == pendingTransfer)&&const DeepCollectionEquality().equals(other.technicalProfile, technicalProfile)&&(identical(other.counts, counts) || other.counts == counts)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.requiresMaintenance, requiresMaintenance) || other.requiresMaintenance == requiresMaintenance)&&(identical(other.location, location) || other.location == location)&&(identical(other.siteId, siteId) || other.siteId == siteId)&&(identical(other.site, site) || other.site == site)&&(identical(other.responsible, responsible) || other.responsible == responsible)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.acquisitionDate, acquisitionDate) || other.acquisitionDate == acquisitionDate)&&(identical(other.acquisitionValue, acquisitionValue) || other.acquisitionValue == acquisitionValue)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.warrantyUntil, warrantyUntil) || other.warrantyUntil == warrantyUntil)&&(identical(other.retiredAt, retiredAt) || other.retiredAt == retiredAt)&&(identical(other.retirementReason, retirementReason) || other.retirementReason == retirementReason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.nextMaintenance, nextMaintenance) || other.nextMaintenance == nextMaintenance)&&(identical(other.pendingTransfer, pendingTransfer) || other.pendingTransfer == pendingTransfer)&&const DeepCollectionEquality().equals(other.technicalProfile, technicalProfile)&&(identical(other.counts, counts) || other.counts == counts)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,code,name,status,assetType,description,category,requiresMaintenance,location,responsible,brand,model,serial,acquisitionDate,acquisitionValue,supplier,invoiceNumber,warrantyUntil,retiredAt,retirementReason,notes,nextMaintenance,pendingTransfer,const DeepCollectionEquality().hash(technicalProfile),counts,createdAt]);
+int get hashCode => Object.hashAll([runtimeType,id,code,name,status,assetType,description,category,requiresMaintenance,location,siteId,site,responsible,brand,model,serial,acquisitionDate,acquisitionValue,supplier,invoiceNumber,warrantyUntil,retiredAt,retirementReason,notes,nextMaintenance,pendingTransfer,const DeepCollectionEquality().hash(technicalProfile),counts,createdAt]);
 
 @override
 String toString() {
-  return 'Asset(id: $id, code: $code, name: $name, status: $status, assetType: $assetType, description: $description, category: $category, requiresMaintenance: $requiresMaintenance, location: $location, responsible: $responsible, brand: $brand, model: $model, serial: $serial, acquisitionDate: $acquisitionDate, acquisitionValue: $acquisitionValue, supplier: $supplier, invoiceNumber: $invoiceNumber, warrantyUntil: $warrantyUntil, retiredAt: $retiredAt, retirementReason: $retirementReason, notes: $notes, nextMaintenance: $nextMaintenance, pendingTransfer: $pendingTransfer, technicalProfile: $technicalProfile, counts: $counts, createdAt: $createdAt)';
+  return 'Asset(id: $id, code: $code, name: $name, status: $status, assetType: $assetType, description: $description, category: $category, requiresMaintenance: $requiresMaintenance, location: $location, siteId: $siteId, site: $site, responsible: $responsible, brand: $brand, model: $model, serial: $serial, acquisitionDate: $acquisitionDate, acquisitionValue: $acquisitionValue, supplier: $supplier, invoiceNumber: $invoiceNumber, warrantyUntil: $warrantyUntil, retiredAt: $retiredAt, retirementReason: $retirementReason, notes: $notes, nextMaintenance: $nextMaintenance, pendingTransfer: $pendingTransfer, technicalProfile: $technicalProfile, counts: $counts, createdAt: $createdAt)';
 }
 
 
@@ -1420,11 +1422,11 @@ abstract mixin class $AssetCopyWith<$Res>  {
   factory $AssetCopyWith(Asset value, $Res Function(Asset) _then) = _$AssetCopyWithImpl;
 @useResult
 $Res call({
- int id, String code, String name,@AssetStatusConverter() AssetStatus status,@AssetTypeConverter() AssetType assetType, String? description, AssetCategory? category, bool requiresMaintenance, AssetLocation location, NamedRef? responsible, String? brand, String? model, String? serial, String? acquisitionDate,@DoubleConverter() double? acquisitionValue, NamedRef? supplier, String? invoiceNumber, String? warrantyUntil, String? retiredAt, String? retirementReason, String? notes, NextMaintenance? nextMaintenance, PendingTransfer? pendingTransfer, Map<String, dynamic> technicalProfile, AssetCounts? counts, String? createdAt
+ int id, String code, String name,@AssetStatusConverter() AssetStatus status,@AssetTypeConverter() AssetType assetType, String? description, AssetCategory? category, bool requiresMaintenance, AssetLocation location, int? siteId, NamedRef? site, NamedRef? responsible, String? brand, String? model, String? serial, String? acquisitionDate,@DoubleConverter() double? acquisitionValue, NamedRef? supplier, String? invoiceNumber, String? warrantyUntil, String? retiredAt, String? retirementReason, String? notes, NextMaintenance? nextMaintenance, PendingTransfer? pendingTransfer, Map<String, dynamic> technicalProfile, AssetCounts? counts, String? createdAt
 });
 
 
-$AssetCategoryCopyWith<$Res>? get category;$AssetLocationCopyWith<$Res> get location;$NamedRefCopyWith<$Res>? get responsible;$NamedRefCopyWith<$Res>? get supplier;$NextMaintenanceCopyWith<$Res>? get nextMaintenance;$PendingTransferCopyWith<$Res>? get pendingTransfer;$AssetCountsCopyWith<$Res>? get counts;
+$AssetCategoryCopyWith<$Res>? get category;$AssetLocationCopyWith<$Res> get location;$NamedRefCopyWith<$Res>? get site;$NamedRefCopyWith<$Res>? get responsible;$NamedRefCopyWith<$Res>? get supplier;$NextMaintenanceCopyWith<$Res>? get nextMaintenance;$PendingTransferCopyWith<$Res>? get pendingTransfer;$AssetCountsCopyWith<$Res>? get counts;
 
 }
 /// @nodoc
@@ -1437,7 +1439,7 @@ class _$AssetCopyWithImpl<$Res>
 
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? name = null,Object? status = null,Object? assetType = null,Object? description = freezed,Object? category = freezed,Object? requiresMaintenance = null,Object? location = null,Object? responsible = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? acquisitionDate = freezed,Object? acquisitionValue = freezed,Object? supplier = freezed,Object? invoiceNumber = freezed,Object? warrantyUntil = freezed,Object? retiredAt = freezed,Object? retirementReason = freezed,Object? notes = freezed,Object? nextMaintenance = freezed,Object? pendingTransfer = freezed,Object? technicalProfile = null,Object? counts = freezed,Object? createdAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? name = null,Object? status = null,Object? assetType = null,Object? description = freezed,Object? category = freezed,Object? requiresMaintenance = null,Object? location = null,Object? siteId = freezed,Object? site = freezed,Object? responsible = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? acquisitionDate = freezed,Object? acquisitionValue = freezed,Object? supplier = freezed,Object? invoiceNumber = freezed,Object? warrantyUntil = freezed,Object? retiredAt = freezed,Object? retirementReason = freezed,Object? notes = freezed,Object? nextMaintenance = freezed,Object? pendingTransfer = freezed,Object? technicalProfile = null,Object? counts = freezed,Object? createdAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -1448,7 +1450,9 @@ as AssetType,description: freezed == description ? _self.description : descripti
 as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as AssetCategory?,requiresMaintenance: null == requiresMaintenance ? _self.requiresMaintenance : requiresMaintenance // ignore: cast_nullable_to_non_nullable
 as bool,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as AssetLocation,responsible: freezed == responsible ? _self.responsible : responsible // ignore: cast_nullable_to_non_nullable
+as AssetLocation,siteId: freezed == siteId ? _self.siteId : siteId // ignore: cast_nullable_to_non_nullable
+as int?,site: freezed == site ? _self.site : site // ignore: cast_nullable_to_non_nullable
+as NamedRef?,responsible: freezed == responsible ? _self.responsible : responsible // ignore: cast_nullable_to_non_nullable
 as NamedRef?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as String?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
 as String?,serial: freezed == serial ? _self.serial : serial // ignore: cast_nullable_to_non_nullable
@@ -1488,6 +1492,18 @@ $AssetLocationCopyWith<$Res> get location {
   
   return $AssetLocationCopyWith<$Res>(_self.location, (value) {
     return _then(_self.copyWith(location: value));
+  });
+}/// Create a copy of Asset
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NamedRefCopyWith<$Res>? get site {
+    if (_self.site == null) {
+    return null;
+  }
+
+  return $NamedRefCopyWith<$Res>(_self.site!, (value) {
+    return _then(_self.copyWith(site: value));
   });
 }/// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
@@ -1631,10 +1647,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  int? siteId,  NamedRef? site,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Asset() when $default != null:
-return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
+return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.siteId,_that.site,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
   return orElse();
 
 }
@@ -1652,10 +1668,10 @@ return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  int? siteId,  NamedRef? site,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _Asset():
-return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
+return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.siteId,_that.site,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1672,10 +1688,10 @@ return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name, @AssetStatusConverter()  AssetStatus status, @AssetTypeConverter()  AssetType assetType,  String? description,  AssetCategory? category,  bool requiresMaintenance,  AssetLocation location,  int? siteId,  NamedRef? site,  NamedRef? responsible,  String? brand,  String? model,  String? serial,  String? acquisitionDate, @DoubleConverter()  double? acquisitionValue,  NamedRef? supplier,  String? invoiceNumber,  String? warrantyUntil,  String? retiredAt,  String? retirementReason,  String? notes,  NextMaintenance? nextMaintenance,  PendingTransfer? pendingTransfer,  Map<String, dynamic> technicalProfile,  AssetCounts? counts,  String? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Asset() when $default != null:
-return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
+return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_that.description,_that.category,_that.requiresMaintenance,_that.location,_that.siteId,_that.site,_that.responsible,_that.brand,_that.model,_that.serial,_that.acquisitionDate,_that.acquisitionValue,_that.supplier,_that.invoiceNumber,_that.warrantyUntil,_that.retiredAt,_that.retirementReason,_that.notes,_that.nextMaintenance,_that.pendingTransfer,_that.technicalProfile,_that.counts,_that.createdAt);case _:
   return null;
 
 }
@@ -1687,7 +1703,7 @@ return $default(_that.id,_that.code,_that.name,_that.status,_that.assetType,_tha
 @JsonSerializable()
 
 class _Asset extends Asset {
-  const _Asset({required this.id, required this.code, required this.name, @AssetStatusConverter() this.status = AssetStatus.unknown, @AssetTypeConverter() this.assetType = AssetType.unknown, this.description, this.category, this.requiresMaintenance = false, this.location = const AssetLocation(), this.responsible, this.brand, this.model, this.serial, this.acquisitionDate, @DoubleConverter() this.acquisitionValue, this.supplier, this.invoiceNumber, this.warrantyUntil, this.retiredAt, this.retirementReason, this.notes, this.nextMaintenance, this.pendingTransfer, final  Map<String, dynamic> technicalProfile = const {}, this.counts, this.createdAt}): _technicalProfile = technicalProfile,super._();
+  const _Asset({required this.id, required this.code, required this.name, @AssetStatusConverter() this.status = AssetStatus.unknown, @AssetTypeConverter() this.assetType = AssetType.unknown, this.description, this.category, this.requiresMaintenance = false, this.location = const AssetLocation(), this.siteId, this.site, this.responsible, this.brand, this.model, this.serial, this.acquisitionDate, @DoubleConverter() this.acquisitionValue, this.supplier, this.invoiceNumber, this.warrantyUntil, this.retiredAt, this.retirementReason, this.notes, this.nextMaintenance, this.pendingTransfer, final  Map<String, dynamic> technicalProfile = const {}, this.counts, this.createdAt}): _technicalProfile = technicalProfile,super._();
   factory _Asset.fromJson(Map<String, dynamic> json) => _$AssetFromJson(json);
 
 @override final  int id;
@@ -1699,6 +1715,10 @@ class _Asset extends Asset {
 @override final  AssetCategory? category;
 @override@JsonKey() final  bool requiresMaintenance;
 @override@JsonKey() final  AssetLocation location;
+/// Sede a la que pertenece, también cuando está fuera de las
+/// instalaciones.
+@override final  int? siteId;
+@override final  NamedRef? site;
 @override final  NamedRef? responsible;
 @override final  String? brand;
 @override final  String? model;
@@ -1736,16 +1756,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.requiresMaintenance, requiresMaintenance) || other.requiresMaintenance == requiresMaintenance)&&(identical(other.location, location) || other.location == location)&&(identical(other.responsible, responsible) || other.responsible == responsible)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.acquisitionDate, acquisitionDate) || other.acquisitionDate == acquisitionDate)&&(identical(other.acquisitionValue, acquisitionValue) || other.acquisitionValue == acquisitionValue)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.warrantyUntil, warrantyUntil) || other.warrantyUntil == warrantyUntil)&&(identical(other.retiredAt, retiredAt) || other.retiredAt == retiredAt)&&(identical(other.retirementReason, retirementReason) || other.retirementReason == retirementReason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.nextMaintenance, nextMaintenance) || other.nextMaintenance == nextMaintenance)&&(identical(other.pendingTransfer, pendingTransfer) || other.pendingTransfer == pendingTransfer)&&const DeepCollectionEquality().equals(other._technicalProfile, _technicalProfile)&&(identical(other.counts, counts) || other.counts == counts)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.assetType, assetType) || other.assetType == assetType)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.requiresMaintenance, requiresMaintenance) || other.requiresMaintenance == requiresMaintenance)&&(identical(other.location, location) || other.location == location)&&(identical(other.siteId, siteId) || other.siteId == siteId)&&(identical(other.site, site) || other.site == site)&&(identical(other.responsible, responsible) || other.responsible == responsible)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.acquisitionDate, acquisitionDate) || other.acquisitionDate == acquisitionDate)&&(identical(other.acquisitionValue, acquisitionValue) || other.acquisitionValue == acquisitionValue)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.warrantyUntil, warrantyUntil) || other.warrantyUntil == warrantyUntil)&&(identical(other.retiredAt, retiredAt) || other.retiredAt == retiredAt)&&(identical(other.retirementReason, retirementReason) || other.retirementReason == retirementReason)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.nextMaintenance, nextMaintenance) || other.nextMaintenance == nextMaintenance)&&(identical(other.pendingTransfer, pendingTransfer) || other.pendingTransfer == pendingTransfer)&&const DeepCollectionEquality().equals(other._technicalProfile, _technicalProfile)&&(identical(other.counts, counts) || other.counts == counts)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,code,name,status,assetType,description,category,requiresMaintenance,location,responsible,brand,model,serial,acquisitionDate,acquisitionValue,supplier,invoiceNumber,warrantyUntil,retiredAt,retirementReason,notes,nextMaintenance,pendingTransfer,const DeepCollectionEquality().hash(_technicalProfile),counts,createdAt]);
+int get hashCode => Object.hashAll([runtimeType,id,code,name,status,assetType,description,category,requiresMaintenance,location,siteId,site,responsible,brand,model,serial,acquisitionDate,acquisitionValue,supplier,invoiceNumber,warrantyUntil,retiredAt,retirementReason,notes,nextMaintenance,pendingTransfer,const DeepCollectionEquality().hash(_technicalProfile),counts,createdAt]);
 
 @override
 String toString() {
-  return 'Asset(id: $id, code: $code, name: $name, status: $status, assetType: $assetType, description: $description, category: $category, requiresMaintenance: $requiresMaintenance, location: $location, responsible: $responsible, brand: $brand, model: $model, serial: $serial, acquisitionDate: $acquisitionDate, acquisitionValue: $acquisitionValue, supplier: $supplier, invoiceNumber: $invoiceNumber, warrantyUntil: $warrantyUntil, retiredAt: $retiredAt, retirementReason: $retirementReason, notes: $notes, nextMaintenance: $nextMaintenance, pendingTransfer: $pendingTransfer, technicalProfile: $technicalProfile, counts: $counts, createdAt: $createdAt)';
+  return 'Asset(id: $id, code: $code, name: $name, status: $status, assetType: $assetType, description: $description, category: $category, requiresMaintenance: $requiresMaintenance, location: $location, siteId: $siteId, site: $site, responsible: $responsible, brand: $brand, model: $model, serial: $serial, acquisitionDate: $acquisitionDate, acquisitionValue: $acquisitionValue, supplier: $supplier, invoiceNumber: $invoiceNumber, warrantyUntil: $warrantyUntil, retiredAt: $retiredAt, retirementReason: $retirementReason, notes: $notes, nextMaintenance: $nextMaintenance, pendingTransfer: $pendingTransfer, technicalProfile: $technicalProfile, counts: $counts, createdAt: $createdAt)';
 }
 
 
@@ -1756,11 +1776,11 @@ abstract mixin class _$AssetCopyWith<$Res> implements $AssetCopyWith<$Res> {
   factory _$AssetCopyWith(_Asset value, $Res Function(_Asset) _then) = __$AssetCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String code, String name,@AssetStatusConverter() AssetStatus status,@AssetTypeConverter() AssetType assetType, String? description, AssetCategory? category, bool requiresMaintenance, AssetLocation location, NamedRef? responsible, String? brand, String? model, String? serial, String? acquisitionDate,@DoubleConverter() double? acquisitionValue, NamedRef? supplier, String? invoiceNumber, String? warrantyUntil, String? retiredAt, String? retirementReason, String? notes, NextMaintenance? nextMaintenance, PendingTransfer? pendingTransfer, Map<String, dynamic> technicalProfile, AssetCounts? counts, String? createdAt
+ int id, String code, String name,@AssetStatusConverter() AssetStatus status,@AssetTypeConverter() AssetType assetType, String? description, AssetCategory? category, bool requiresMaintenance, AssetLocation location, int? siteId, NamedRef? site, NamedRef? responsible, String? brand, String? model, String? serial, String? acquisitionDate,@DoubleConverter() double? acquisitionValue, NamedRef? supplier, String? invoiceNumber, String? warrantyUntil, String? retiredAt, String? retirementReason, String? notes, NextMaintenance? nextMaintenance, PendingTransfer? pendingTransfer, Map<String, dynamic> technicalProfile, AssetCounts? counts, String? createdAt
 });
 
 
-@override $AssetCategoryCopyWith<$Res>? get category;@override $AssetLocationCopyWith<$Res> get location;@override $NamedRefCopyWith<$Res>? get responsible;@override $NamedRefCopyWith<$Res>? get supplier;@override $NextMaintenanceCopyWith<$Res>? get nextMaintenance;@override $PendingTransferCopyWith<$Res>? get pendingTransfer;@override $AssetCountsCopyWith<$Res>? get counts;
+@override $AssetCategoryCopyWith<$Res>? get category;@override $AssetLocationCopyWith<$Res> get location;@override $NamedRefCopyWith<$Res>? get site;@override $NamedRefCopyWith<$Res>? get responsible;@override $NamedRefCopyWith<$Res>? get supplier;@override $NextMaintenanceCopyWith<$Res>? get nextMaintenance;@override $PendingTransferCopyWith<$Res>? get pendingTransfer;@override $AssetCountsCopyWith<$Res>? get counts;
 
 }
 /// @nodoc
@@ -1773,7 +1793,7 @@ class __$AssetCopyWithImpl<$Res>
 
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? name = null,Object? status = null,Object? assetType = null,Object? description = freezed,Object? category = freezed,Object? requiresMaintenance = null,Object? location = null,Object? responsible = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? acquisitionDate = freezed,Object? acquisitionValue = freezed,Object? supplier = freezed,Object? invoiceNumber = freezed,Object? warrantyUntil = freezed,Object? retiredAt = freezed,Object? retirementReason = freezed,Object? notes = freezed,Object? nextMaintenance = freezed,Object? pendingTransfer = freezed,Object? technicalProfile = null,Object? counts = freezed,Object? createdAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? name = null,Object? status = null,Object? assetType = null,Object? description = freezed,Object? category = freezed,Object? requiresMaintenance = null,Object? location = null,Object? siteId = freezed,Object? site = freezed,Object? responsible = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? acquisitionDate = freezed,Object? acquisitionValue = freezed,Object? supplier = freezed,Object? invoiceNumber = freezed,Object? warrantyUntil = freezed,Object? retiredAt = freezed,Object? retirementReason = freezed,Object? notes = freezed,Object? nextMaintenance = freezed,Object? pendingTransfer = freezed,Object? technicalProfile = null,Object? counts = freezed,Object? createdAt = freezed,}) {
   return _then(_Asset(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -1784,7 +1804,9 @@ as AssetType,description: freezed == description ? _self.description : descripti
 as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as AssetCategory?,requiresMaintenance: null == requiresMaintenance ? _self.requiresMaintenance : requiresMaintenance // ignore: cast_nullable_to_non_nullable
 as bool,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as AssetLocation,responsible: freezed == responsible ? _self.responsible : responsible // ignore: cast_nullable_to_non_nullable
+as AssetLocation,siteId: freezed == siteId ? _self.siteId : siteId // ignore: cast_nullable_to_non_nullable
+as int?,site: freezed == site ? _self.site : site // ignore: cast_nullable_to_non_nullable
+as NamedRef?,responsible: freezed == responsible ? _self.responsible : responsible // ignore: cast_nullable_to_non_nullable
 as NamedRef?,brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as String?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
 as String?,serial: freezed == serial ? _self.serial : serial // ignore: cast_nullable_to_non_nullable
@@ -1825,6 +1847,18 @@ $AssetLocationCopyWith<$Res> get location {
   
   return $AssetLocationCopyWith<$Res>(_self.location, (value) {
     return _then(_self.copyWith(location: value));
+  });
+}/// Create a copy of Asset
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NamedRefCopyWith<$Res>? get site {
+    if (_self.site == null) {
+    return null;
+  }
+
+  return $NamedRefCopyWith<$Res>(_self.site!, (value) {
+    return _then(_self.copyWith(site: value));
   });
 }/// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.

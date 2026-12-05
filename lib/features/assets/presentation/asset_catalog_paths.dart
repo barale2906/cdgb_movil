@@ -11,11 +11,8 @@ abstract final class AssetCatalogPaths {
   static const labels = '/assets/labels';
 
   static const newCategory = '$_base/categories/new';
-  static const newSite = '$_base/sites/new';
 
   static String editCategory(int id) => '$_base/categories/$id/edit';
-
-  static String editSite(int id) => '$_base/sites/$id/edit';
 
   static String newPlace(int siteId) => '$_base/sites/$siteId/places/new';
 

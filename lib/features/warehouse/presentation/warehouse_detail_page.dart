@@ -131,6 +131,7 @@ class _Content extends StatelessWidget {
           value: summary?.code ?? capacity.code,
           mono: true,
         ),
+        InfoRow(label: l10n.siteField, value: summary?.site?.name),
         InfoRow(label: l10n.warehouseAddress, value: summary?.address),
         InfoRow(label: l10n.fieldDescription, value: summary?.description),
         const SizedBox(height: AppSpacing.sm),

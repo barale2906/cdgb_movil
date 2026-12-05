@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
+import 'package:sga_bojanini/core/sites/site_repository.dart';
 import 'package:sga_bojanini/core/utils/field_validators.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
-import 'package:sga_bojanini/features/assets/application/asset_catalog_admin.dart';
-import 'package:sga_bojanini/features/assets/data/asset_catalog_drafts.dart';
-import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Crear (sin [siteId]) o editar una sede.
-class AssetSiteFormPage extends ConsumerWidget {
-  const AssetSiteFormPage({super.key, this.siteId});
+class SiteFormPage extends ConsumerWidget {
+  const SiteFormPage({super.key, this.siteId});
 
   final int? siteId;
 
@@ -26,7 +26,7 @@ class AssetSiteFormPage extends ConsumerWidget {
               .watch(allSiteListProvider)
               .whenData((all) => all.where((s) => s.id == id).firstOrNull);
     return FormPage(
-      title: id == null ? l10n.assetSiteNew : l10n.assetSiteEdit,
+      title: id == null ? l10n.siteNew : l10n.siteEdit,
       sources: [?current],
       onRetry: () => ref.invalidate(allSiteListProvider),
       builder: (_) => _SiteForm(site: current?.value),
@@ -37,7 +37,7 @@ class AssetSiteFormPage extends ConsumerWidget {
 class _SiteForm extends ConsumerStatefulWidget {
   const _SiteForm({this.site});
 
-  final AssetSite? site;
+  final Site? site;
 
   @override
   ConsumerState<_SiteForm> createState() => _SiteFormState();
@@ -64,23 +64,20 @@ class _SiteFormState extends ConsumerState<_SiteForm> {
       isActive: _active,
     );
     final saved = await ref
-        .read(assetCatalogActionsProvider.notifier)
-        .write((repository) => repository.saveSite(draft, id: id));
+        .read(siteActionsProvider.notifier)
+        .save(draft, id: id);
     if (!saved || !mounted) return;
-    AppSnackbar.show(
-      context,
-      id == null ? l10n.assetSiteCreated : l10n.assetSiteUpdated,
-    );
+    AppSnackbar.show(context, id == null ? l10n.siteCreated : l10n.siteUpdated);
     context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final submission = ref.watch(assetCatalogActionsProvider);
+    final submission = ref.watch(siteActionsProvider);
     return WriteForm(
       submission: submission,
-      submitLabel: widget.site == null ? l10n.assetSiteCreate : l10n.actionSave,
+      submitLabel: widget.site == null ? l10n.siteCreate : l10n.actionSave,
       timeoutWarning: l10n.writeMaybeSaved,
       onSubmit: _save,
       children: [
@@ -95,14 +92,15 @@ class _SiteFormState extends ConsumerState<_SiteForm> {
           validator: requiredText(l10n),
         ),
         LabeledTextField(
-          label: l10n.assetSiteAddress,
+          label: l10n.siteAddress,
           controller: _address,
           maxLines: 2,
+          maxLength: 255,
           textCapitalization: TextCapitalization.sentences,
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(l10n.assetSiteActive),
+          title: Text(l10n.siteActive),
           value: _active,
           onChanged: (value) => setState(() => _active = value),
         ),

@@ -6602,12 +6602,6 @@ abstract class AppLocalizations {
   /// **'Lugar'**
   String get assetFormPlace;
 
-  /// No description provided for @assetFormSite.
-  ///
-  /// In es, this message translates to:
-  /// **'Sede'**
-  String get assetFormSite;
-
   /// No description provided for @assetFormInitialStatus.
   ///
   /// In es, this message translates to:
@@ -7559,7 +7553,7 @@ abstract class AppLocalizations {
   /// No description provided for @warehouseSearch.
   ///
   /// In es, this message translates to:
-  /// **'Buscar por nombre o código'**
+  /// **'Buscar por nombre, código o sede'**
   String get warehouseSearch;
 
   /// No description provided for @warehouseNew.
@@ -9914,65 +9908,101 @@ abstract class AppLocalizations {
   /// **'Categoría activa'**
   String get assetCategoryActive;
 
-  /// No description provided for @assetSitesEmpty.
+  /// No description provided for @siteField.
+  ///
+  /// In es, this message translates to:
+  /// **'Sede'**
+  String get siteField;
+
+  /// No description provided for @sitesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sedes'**
+  String get sitesTitle;
+
+  /// No description provided for @sitesEmpty.
   ///
   /// In es, this message translates to:
   /// **'No hay sedes registradas.'**
-  String get assetSitesEmpty;
+  String get sitesEmpty;
 
-  /// No description provided for @assetSiteNew.
+  /// No description provided for @sitesSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o dirección'**
+  String get sitesSearch;
+
+  /// No description provided for @sitesManage.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestionar sedes'**
+  String get sitesManage;
+
+  /// No description provided for @sitesNoneActive.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay sedes activas.'**
+  String get sitesNoneActive;
+
+  /// No description provided for @siteNew.
   ///
   /// In es, this message translates to:
   /// **'Nueva sede'**
-  String get assetSiteNew;
+  String get siteNew;
 
-  /// No description provided for @assetSiteEdit.
+  /// No description provided for @siteEdit.
   ///
   /// In es, this message translates to:
   /// **'Editar sede'**
-  String get assetSiteEdit;
+  String get siteEdit;
 
-  /// No description provided for @assetSiteCreate.
+  /// No description provided for @siteCreate.
   ///
   /// In es, this message translates to:
   /// **'Crear sede'**
-  String get assetSiteCreate;
+  String get siteCreate;
 
-  /// No description provided for @assetSiteCreated.
+  /// No description provided for @siteCreated.
   ///
   /// In es, this message translates to:
   /// **'Sede creada.'**
-  String get assetSiteCreated;
+  String get siteCreated;
 
-  /// No description provided for @assetSiteUpdated.
+  /// No description provided for @siteUpdated.
   ///
   /// In es, this message translates to:
   /// **'Sede actualizada.'**
-  String get assetSiteUpdated;
+  String get siteUpdated;
 
-  /// No description provided for @assetSiteDelete.
+  /// No description provided for @siteDelete.
   ///
   /// In es, this message translates to:
   /// **'Eliminar sede'**
-  String get assetSiteDelete;
+  String get siteDelete;
 
-  /// No description provided for @assetSiteDeleted.
+  /// No description provided for @siteDeleted.
   ///
   /// In es, this message translates to:
   /// **'Sede eliminada.'**
-  String get assetSiteDeleted;
+  String get siteDeleted;
 
-  /// No description provided for @assetSiteActive.
+  /// No description provided for @siteActive.
   ///
   /// In es, this message translates to:
   /// **'Sede activa'**
-  String get assetSiteActive;
+  String get siteActive;
 
-  /// No description provided for @assetSiteAddress.
+  /// No description provided for @siteAddress.
   ///
   /// In es, this message translates to:
   /// **'Dirección'**
-  String get assetSiteAddress;
+  String get siteAddress;
+
+  /// No description provided for @siteUsage.
+  ///
+  /// In es, this message translates to:
+  /// **'{warehouses, plural, =0{Sin almacenes} =1{1 almacén} other{{warehouses} almacenes}} · {assets, plural, =0{Sin activos} =1{1 activo} other{{assets} activos}}'**
+  String siteUsage(int warehouses, int assets);
 
   /// No description provided for @assetSiteNoPlaces.
   ///

@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
+import 'package:sga_bojanini/core/sites/with_manage_sites.dart';
 import 'package:sga_bojanini/core/utils/field_validators.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/core/warehouse/warehouse_summary.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
+import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_actions.dart';
 import 'package:sga_bojanini/features/warehouse/application/warehouse_providers.dart';
@@ -49,6 +53,21 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
     text: widget.warehouse?.description,
   );
   late bool _active = widget.warehouse?.isActive ?? true;
+  late int? _siteId = widget.warehouse?.siteId;
+
+  /// Sedes elegibles: las activas y la que el almacén ya tiene.
+  List<Site> _selectable(List<Site> all) => [
+    for (final site in all)
+      if (site.isActive || site.id == widget.warehouse?.siteId) site,
+  ];
+
+  /// La sede elegida, si aún se puede elegir. Un almacén nuevo con una sola
+  /// sede posible no obliga a elegirla.
+  int? _selectedSite(List<Site>? all) {
+    final ids = [for (final site in _selectable(all ?? const [])) site.id];
+    if (ids.contains(_siteId)) return _siteId;
+    return widget.warehouse == null && ids.length == 1 ? ids.single : null;
+  }
 
   @override
   void dispose() {
@@ -64,6 +83,7 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
     final actions = ref.read(warehouseActionsProvider.notifier);
     final draft = WarehouseDraft(
       name: _name.text.trim(),
+      siteId: _selectedSite(ref.read(allSiteListProvider).value),
       code: blankToNull(_code.text),
       address: blankToNull(_address.text),
       description: blankToNull(_description.text),
@@ -102,6 +122,10 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final submission = ref.watch(warehouseActionsProvider);
+    final sites = ref.watch(allSiteListProvider);
+    final names = {
+      for (final site in sites.value ?? <Site>[]) site.id: site.name,
+    };
     return WriteForm(
       submission: submission,
       submitLabel: widget.warehouse == null
@@ -129,6 +153,22 @@ class _WarehouseFormState extends ConsumerState<_WarehouseForm> {
             helperText: l10n.codeFromNameHelp,
             helperMaxLines: 3,
             errorText: submission.fieldError('code'),
+          ),
+        ),
+        WithManageSites(
+          onManaged: (created) => setState(() => _siteId = created ?? _siteId),
+          child: AsyncOptionDropdown<int>(
+            label: l10n.siteField,
+            options: sites.whenData(
+              (all) => [for (final site in _selectable(all)) site.id],
+            ),
+            labelOf: (id) => names[id] ?? '',
+            value: _selectedSite(sites.value),
+            onChanged: (value) => setState(() => _siteId = value),
+            onRetry: () => ref.invalidate(allSiteListProvider),
+            validator: (value) =>
+                value == null ? l10n.validationRequired : null,
+            emptyMessage: l10n.sitesNoneActive,
           ),
         ),
         TextFormField(

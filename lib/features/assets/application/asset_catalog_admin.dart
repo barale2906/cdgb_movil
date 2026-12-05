@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/assets/application/assets_providers.dart';
 import 'package:sga_bojanini/features/assets/data/asset.dart';
 import 'package:sga_bojanini/features/assets/data/asset_catalog_repository.dart';
-import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/features/assets/data/asset_export_repository.dart';
 import 'package:sga_bojanini/features/assets/data/assets_repository.dart';
 
@@ -24,18 +24,6 @@ allCategoryListProvider = FutureProvider.autoDispose
       (ref, search) => ref
           .watch(assetCatalogRepositoryProvider)
           .categories(search: search, activeOnly: false),
-    );
-
-final FutureProvider<List<AssetSite>> siteListProvider =
-    FutureProvider.autoDispose<List<AssetSite>>(
-      (ref) => ref.watch(assetCatalogRepositoryProvider).sites(),
-    );
-
-/// Todas las sedes y sitios, incluidos los inactivos.
-final FutureProvider<List<AssetSite>> allSiteListProvider =
-    FutureProvider.autoDispose<List<AssetSite>>(
-      (ref) =>
-          ref.watch(assetCatalogRepositoryProvider).sites(activeOnly: false),
     );
 
 final FutureProviderFamily<Uint8List, int> assetLabelProvider = FutureProvider
@@ -63,9 +51,8 @@ class AssetCatalogActions extends SubmissionNotifier {
       ref
         ..invalidate(categoryListProvider)
         ..invalidate(allCategoryListProvider)
-        ..invalidate(siteListProvider)
-        ..invalidate(allSiteListProvider)
         ..invalidate(assetFiltersProvider);
+      ref.read(sitesRevisionProvider.notifier).bump();
     }
     return done;
   }

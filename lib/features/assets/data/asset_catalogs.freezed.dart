@@ -13,559 +13,6 @@ part of 'asset_catalogs.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$AssetSite {
-
- int get id; String get name; String? get address; bool get isActive; List<AssetPlace> get places;
-/// Create a copy of AssetSite
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$AssetSiteCopyWith<AssetSite> get copyWith => _$AssetSiteCopyWithImpl<AssetSite>(this as AssetSite, _$identity);
-
-  /// Serializes this AssetSite to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.places, places));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name,address,isActive,const DeepCollectionEquality().hash(places));
-
-@override
-String toString() {
-  return 'AssetSite(id: $id, name: $name, address: $address, isActive: $isActive, places: $places)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $AssetSiteCopyWith<$Res>  {
-  factory $AssetSiteCopyWith(AssetSite value, $Res Function(AssetSite) _then) = _$AssetSiteCopyWithImpl;
-@useResult
-$Res call({
- int id, String name, String? address, bool isActive, List<AssetPlace> places
-});
-
-
-
-
-}
-/// @nodoc
-class _$AssetSiteCopyWithImpl<$Res>
-    implements $AssetSiteCopyWith<$Res> {
-  _$AssetSiteCopyWithImpl(this._self, this._then);
-
-  final AssetSite _self;
-  final $Res Function(AssetSite) _then;
-
-/// Create a copy of AssetSite
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? address = freezed,Object? isActive = null,Object? places = null,}) {
-  return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
-as List<AssetPlace>,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [AssetSite].
-extension AssetSitePatterns on AssetSite {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AssetSite value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _AssetSite() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AssetSite value)  $default,){
-final _that = this;
-switch (_that) {
-case _AssetSite():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AssetSite value)?  $default,){
-final _that = this;
-switch (_that) {
-case _AssetSite() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _AssetSite() when $default != null:
-return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)  $default,) {final _that = this;
-switch (_that) {
-case _AssetSite():
-return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? address,  bool isActive,  List<AssetPlace> places)?  $default,) {final _that = this;
-switch (_that) {
-case _AssetSite() when $default != null:
-return $default(_that.id,_that.name,_that.address,_that.isActive,_that.places);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _AssetSite implements AssetSite {
-  const _AssetSite({required this.id, required this.name, this.address, this.isActive = true, final  List<AssetPlace> places = const []}): _places = places;
-  factory _AssetSite.fromJson(Map<String, dynamic> json) => _$AssetSiteFromJson(json);
-
-@override final  int id;
-@override final  String name;
-@override final  String? address;
-@override@JsonKey() final  bool isActive;
- final  List<AssetPlace> _places;
-@override@JsonKey() List<AssetPlace> get places {
-  if (_places is EqualUnmodifiableListView) return _places;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_places);
-}
-
-
-/// Create a copy of AssetSite
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$AssetSiteCopyWith<_AssetSite> get copyWith => __$AssetSiteCopyWithImpl<_AssetSite>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$AssetSiteToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetSite&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other._places, _places));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name,address,isActive,const DeepCollectionEquality().hash(_places));
-
-@override
-String toString() {
-  return 'AssetSite(id: $id, name: $name, address: $address, isActive: $isActive, places: $places)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$AssetSiteCopyWith<$Res> implements $AssetSiteCopyWith<$Res> {
-  factory _$AssetSiteCopyWith(_AssetSite value, $Res Function(_AssetSite) _then) = __$AssetSiteCopyWithImpl;
-@override @useResult
-$Res call({
- int id, String name, String? address, bool isActive, List<AssetPlace> places
-});
-
-
-
-
-}
-/// @nodoc
-class __$AssetSiteCopyWithImpl<$Res>
-    implements _$AssetSiteCopyWith<$Res> {
-  __$AssetSiteCopyWithImpl(this._self, this._then);
-
-  final _AssetSite _self;
-  final $Res Function(_AssetSite) _then;
-
-/// Create a copy of AssetSite
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? address = freezed,Object? isActive = null,Object? places = null,}) {
-  return _then(_AssetSite(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
-as List<AssetPlace>,
-  ));
-}
-
-
-}
-
-
-/// @nodoc
-mixin _$AssetPlace {
-
- int get id; String get name; bool get isActive; int get assetsCount;
-/// Create a copy of AssetPlace
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$AssetPlaceCopyWith<AssetPlace> get copyWith => _$AssetPlaceCopyWithImpl<AssetPlace>(this as AssetPlace, _$identity);
-
-  /// Serializes this AssetPlace to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.assetsCount, assetsCount) || other.assetsCount == assetsCount));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name,isActive,assetsCount);
-
-@override
-String toString() {
-  return 'AssetPlace(id: $id, name: $name, isActive: $isActive, assetsCount: $assetsCount)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $AssetPlaceCopyWith<$Res>  {
-  factory $AssetPlaceCopyWith(AssetPlace value, $Res Function(AssetPlace) _then) = _$AssetPlaceCopyWithImpl;
-@useResult
-$Res call({
- int id, String name, bool isActive, int assetsCount
-});
-
-
-
-
-}
-/// @nodoc
-class _$AssetPlaceCopyWithImpl<$Res>
-    implements $AssetPlaceCopyWith<$Res> {
-  _$AssetPlaceCopyWithImpl(this._self, this._then);
-
-  final AssetPlace _self;
-  final $Res Function(AssetPlace) _then;
-
-/// Create a copy of AssetPlace
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? isActive = null,Object? assetsCount = null,}) {
-  return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,assetsCount: null == assetsCount ? _self.assetsCount : assetsCount // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [AssetPlace].
-extension AssetPlacePatterns on AssetPlace {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AssetPlace value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _AssetPlace() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AssetPlace value)  $default,){
-final _that = this;
-switch (_that) {
-case _AssetPlace():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AssetPlace value)?  $default,){
-final _that = this;
-switch (_that) {
-case _AssetPlace() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  bool isActive,  int assetsCount)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _AssetPlace() when $default != null:
-return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  bool isActive,  int assetsCount)  $default,) {final _that = this;
-switch (_that) {
-case _AssetPlace():
-return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  bool isActive,  int assetsCount)?  $default,) {final _that = this;
-switch (_that) {
-case _AssetPlace() when $default != null:
-return $default(_that.id,_that.name,_that.isActive,_that.assetsCount);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _AssetPlace implements AssetPlace {
-  const _AssetPlace({required this.id, required this.name, this.isActive = true, this.assetsCount = 0});
-  factory _AssetPlace.fromJson(Map<String, dynamic> json) => _$AssetPlaceFromJson(json);
-
-@override final  int id;
-@override final  String name;
-@override@JsonKey() final  bool isActive;
-@override@JsonKey() final  int assetsCount;
-
-/// Create a copy of AssetPlace
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$AssetPlaceCopyWith<_AssetPlace> get copyWith => __$AssetPlaceCopyWithImpl<_AssetPlace>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$AssetPlaceToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetPlace&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.assetsCount, assetsCount) || other.assetsCount == assetsCount));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,id,name,isActive,assetsCount);
-
-@override
-String toString() {
-  return 'AssetPlace(id: $id, name: $name, isActive: $isActive, assetsCount: $assetsCount)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$AssetPlaceCopyWith<$Res> implements $AssetPlaceCopyWith<$Res> {
-  factory _$AssetPlaceCopyWith(_AssetPlace value, $Res Function(_AssetPlace) _then) = __$AssetPlaceCopyWithImpl;
-@override @useResult
-$Res call({
- int id, String name, bool isActive, int assetsCount
-});
-
-
-
-
-}
-/// @nodoc
-class __$AssetPlaceCopyWithImpl<$Res>
-    implements _$AssetPlaceCopyWith<$Res> {
-  __$AssetPlaceCopyWithImpl(this._self, this._then);
-
-  final _AssetPlace _self;
-  final $Res Function(_AssetPlace) _then;
-
-/// Create a copy of AssetPlace
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? isActive = null,Object? assetsCount = null,}) {
-  return _then(_AssetPlace(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,assetsCount: null == assetsCount ? _self.assetsCount : assetsCount // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
-
-}
-
-
-/// @nodoc
 mixin _$CatalogOption {
 
  String get value; String get label; bool get requiresSignature;
@@ -837,7 +284,7 @@ as bool,
 /// @nodoc
 mixin _$AssetFilters {
 
- List<AssetCategory> get categories; List<AssetSite> get sites; List<NamedRef> get users; List<NamedRef> get suppliers; List<CatalogOption> get transferTypes; List<CatalogOption> get maintenanceResults; List<CatalogOption> get documentTypes; List<CatalogOption> get settableStatuses;
+ List<AssetCategory> get categories; List<Site> get sites; List<NamedRef> get users; List<NamedRef> get suppliers; List<CatalogOption> get transferTypes; List<CatalogOption> get maintenanceResults; List<CatalogOption> get documentTypes; List<CatalogOption> get settableStatuses;
 /// Create a copy of AssetFilters
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -870,7 +317,7 @@ abstract mixin class $AssetFiltersCopyWith<$Res>  {
   factory $AssetFiltersCopyWith(AssetFilters value, $Res Function(AssetFilters) _then) = _$AssetFiltersCopyWithImpl;
 @useResult
 $Res call({
- List<AssetCategory> categories, List<AssetSite> sites, List<NamedRef> users, List<NamedRef> suppliers, List<CatalogOption> transferTypes, List<CatalogOption> maintenanceResults, List<CatalogOption> documentTypes, List<CatalogOption> settableStatuses
+ List<AssetCategory> categories, List<Site> sites, List<NamedRef> users, List<NamedRef> suppliers, List<CatalogOption> transferTypes, List<CatalogOption> maintenanceResults, List<CatalogOption> documentTypes, List<CatalogOption> settableStatuses
 });
 
 
@@ -891,7 +338,7 @@ class _$AssetFiltersCopyWithImpl<$Res>
   return _then(_self.copyWith(
 categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as List<AssetCategory>,sites: null == sites ? _self.sites : sites // ignore: cast_nullable_to_non_nullable
-as List<AssetSite>,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as List<Site>,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as List<NamedRef>,suppliers: null == suppliers ? _self.suppliers : suppliers // ignore: cast_nullable_to_non_nullable
 as List<NamedRef>,transferTypes: null == transferTypes ? _self.transferTypes : transferTypes // ignore: cast_nullable_to_non_nullable
 as List<CatalogOption>,maintenanceResults: null == maintenanceResults ? _self.maintenanceResults : maintenanceResults // ignore: cast_nullable_to_non_nullable
@@ -982,7 +429,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AssetCategory> categories,  List<AssetSite> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AssetCategory> categories,  List<Site> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssetFilters() when $default != null:
 return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.transferTypes,_that.maintenanceResults,_that.documentTypes,_that.settableStatuses);case _:
@@ -1003,7 +450,7 @@ return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AssetCategory> categories,  List<AssetSite> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AssetCategory> categories,  List<Site> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)  $default,) {final _that = this;
 switch (_that) {
 case _AssetFilters():
 return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.transferTypes,_that.maintenanceResults,_that.documentTypes,_that.settableStatuses);case _:
@@ -1023,7 +470,7 @@ return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AssetCategory> categories,  List<AssetSite> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AssetCategory> categories,  List<Site> sites,  List<NamedRef> users,  List<NamedRef> suppliers,  List<CatalogOption> transferTypes,  List<CatalogOption> maintenanceResults,  List<CatalogOption> documentTypes,  List<CatalogOption> settableStatuses)?  $default,) {final _that = this;
 switch (_that) {
 case _AssetFilters() when $default != null:
 return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.transferTypes,_that.maintenanceResults,_that.documentTypes,_that.settableStatuses);case _:
@@ -1038,7 +485,7 @@ return $default(_that.categories,_that.sites,_that.users,_that.suppliers,_that.t
 @JsonSerializable()
 
 class _AssetFilters implements AssetFilters {
-  const _AssetFilters({final  List<AssetCategory> categories = const [], final  List<AssetSite> sites = const [], final  List<NamedRef> users = const [], final  List<NamedRef> suppliers = const [], final  List<CatalogOption> transferTypes = const [], final  List<CatalogOption> maintenanceResults = const [], final  List<CatalogOption> documentTypes = const [], final  List<CatalogOption> settableStatuses = const []}): _categories = categories,_sites = sites,_users = users,_suppliers = suppliers,_transferTypes = transferTypes,_maintenanceResults = maintenanceResults,_documentTypes = documentTypes,_settableStatuses = settableStatuses;
+  const _AssetFilters({final  List<AssetCategory> categories = const [], final  List<Site> sites = const [], final  List<NamedRef> users = const [], final  List<NamedRef> suppliers = const [], final  List<CatalogOption> transferTypes = const [], final  List<CatalogOption> maintenanceResults = const [], final  List<CatalogOption> documentTypes = const [], final  List<CatalogOption> settableStatuses = const []}): _categories = categories,_sites = sites,_users = users,_suppliers = suppliers,_transferTypes = transferTypes,_maintenanceResults = maintenanceResults,_documentTypes = documentTypes,_settableStatuses = settableStatuses;
   factory _AssetFilters.fromJson(Map<String, dynamic> json) => _$AssetFiltersFromJson(json);
 
  final  List<AssetCategory> _categories;
@@ -1048,8 +495,8 @@ class _AssetFilters implements AssetFilters {
   return EqualUnmodifiableListView(_categories);
 }
 
- final  List<AssetSite> _sites;
-@override@JsonKey() List<AssetSite> get sites {
+ final  List<Site> _sites;
+@override@JsonKey() List<Site> get sites {
   if (_sites is EqualUnmodifiableListView) return _sites;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_sites);
@@ -1131,7 +578,7 @@ abstract mixin class _$AssetFiltersCopyWith<$Res> implements $AssetFiltersCopyWi
   factory _$AssetFiltersCopyWith(_AssetFilters value, $Res Function(_AssetFilters) _then) = __$AssetFiltersCopyWithImpl;
 @override @useResult
 $Res call({
- List<AssetCategory> categories, List<AssetSite> sites, List<NamedRef> users, List<NamedRef> suppliers, List<CatalogOption> transferTypes, List<CatalogOption> maintenanceResults, List<CatalogOption> documentTypes, List<CatalogOption> settableStatuses
+ List<AssetCategory> categories, List<Site> sites, List<NamedRef> users, List<NamedRef> suppliers, List<CatalogOption> transferTypes, List<CatalogOption> maintenanceResults, List<CatalogOption> documentTypes, List<CatalogOption> settableStatuses
 });
 
 
@@ -1152,7 +599,7 @@ class __$AssetFiltersCopyWithImpl<$Res>
   return _then(_AssetFilters(
 categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
 as List<AssetCategory>,sites: null == sites ? _self._sites : sites // ignore: cast_nullable_to_non_nullable
-as List<AssetSite>,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
+as List<Site>,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
 as List<NamedRef>,suppliers: null == suppliers ? _self._suppliers : suppliers // ignore: cast_nullable_to_non_nullable
 as List<NamedRef>,transferTypes: null == transferTypes ? _self._transferTypes : transferTypes // ignore: cast_nullable_to_non_nullable
 as List<CatalogOption>,maintenanceResults: null == maintenanceResults ? _self._maintenanceResults : maintenanceResults // ignore: cast_nullable_to_non_nullable

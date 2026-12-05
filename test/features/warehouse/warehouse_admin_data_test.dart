@@ -79,6 +79,10 @@ void main() {
         const WarehouseDraft(name: 'Bodega', code: 'BC').toJson()['code'],
         'BC',
       );
+      expect(
+        const WarehouseDraft(name: 'Bodega', siteId: 2).toJson()['site_id'],
+        2,
+      );
     });
 
     test('el estado del almacén solo viaja al editarlo', () {

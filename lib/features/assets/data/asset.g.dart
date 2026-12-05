@@ -113,6 +113,10 @@ _Asset _$AssetFromJson(Map<String, dynamic> json) => _Asset(
   location: json['location'] == null
       ? const AssetLocation()
       : AssetLocation.fromJson(json['location'] as Map<String, dynamic>),
+  siteId: (json['site_id'] as num?)?.toInt(),
+  site: json['site'] == null
+      ? null
+      : NamedRef.fromJson(json['site'] as Map<String, dynamic>),
   responsible: json['responsible'] == null
       ? null
       : NamedRef.fromJson(json['responsible'] as Map<String, dynamic>),
@@ -157,6 +161,8 @@ Map<String, dynamic> _$AssetToJson(_Asset instance) => <String, dynamic>{
   'category': instance.category?.toJson(),
   'requires_maintenance': instance.requiresMaintenance,
   'location': instance.location.toJson(),
+  'site_id': instance.siteId,
+  'site': instance.site?.toJson(),
   'responsible': instance.responsible?.toJson(),
   'brand': instance.brand,
   'model': instance.model,

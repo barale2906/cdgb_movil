@@ -15,6 +15,9 @@ const List<String> _all = [
   'activos_catalogos.crear',
   'activos_catalogos.editar',
   'activos_catalogos.eliminar',
+  'sedes.crear',
+  'sedes.editar',
+  'sedes.eliminar',
 ];
 
 void main() {
@@ -41,7 +44,7 @@ void main() {
         '/assets/categories',
         body: fixture('assets/categories_response.json'),
       )
-      ..on('GET', '/assets/sites', body: fixture('assets/sites_response.json'))
+      ..on('GET', '/sites', body: fixture('sites/sites_response.json'))
       ..on(
         'GET',
         '/assets/maintenances',
@@ -151,7 +154,7 @@ void main() {
     testWidgets('crea una sede', (tester) async {
       harness.adapter.on(
         'POST',
-        '/assets/sites',
+        '/sites',
         status: 201,
         body: envelope(null),
       );
@@ -161,7 +164,7 @@ void main() {
       await enterField(tester, 'Nombre', 'Edificio 2');
       await tapAndSettle(tester, find.text('Crear sede'));
 
-      expect(sent('POST', '/assets/sites'), {
+      expect(sent('POST', '/sites'), {
         'name': 'Edificio 2',
         'address': null,
         'is_active': true,
@@ -197,7 +200,7 @@ void main() {
     });
 
     testWidgets('elimina una sede sin sitios', (tester) async {
-      harness.adapter.on('DELETE', '/assets/sites/2', body: envelope(null));
+      harness.adapter.on('DELETE', '/sites/2', body: envelope(null));
       await openAssets(tester);
       await openTab(tester, 'Sedes');
       await choose(tester, 'Anexo', 'Eliminar');

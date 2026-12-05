@@ -1,9 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/models/named_ref.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
+import 'package:sga_bojanini/core/sites/with_manage_sites.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/features/assets/data/asset_enums.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -12,28 +20,32 @@ import 'package:sga_bojanini/l10n/app_localizations.dart';
 class AssetPlacementFields extends StatelessWidget {
   const AssetPlacementFields({
     required this.filters,
-    required this.site,
-    required this.place,
+    required this.siteId,
+    required this.placeId,
     required this.responsible,
     required this.status,
     required this.comment,
     required this.required,
     required this.onSite,
     required this.onPlace,
+    required this.onSitesManaged,
     required this.onResponsible,
     required this.onStatus,
     super.key,
   });
 
   final AssetFilters filters;
-  final AssetSite? site;
-  final AssetPlace? place;
+  final int? siteId;
+  final int? placeId;
   final NamedRef? responsible;
   final AssetStatus? status;
   final TextEditingController comment;
   final String? Function(Object?) required;
-  final ValueChanged<AssetSite?> onSite;
-  final ValueChanged<AssetPlace?> onPlace;
+  final ValueChanged<int?> onSite;
+  final ValueChanged<int?> onPlace;
+
+  /// Al volver de gestionar sedes, con el id de la creada allí.
+  final ValueChanged<int?> onSitesManaged;
   final ValueChanged<NamedRef?> onResponsible;
   final ValueChanged<AssetStatus?> onStatus;
 
@@ -41,25 +53,30 @@ class AssetPlacementFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     const gap = SizedBox(height: AppSpacing.md);
+    final site = filters.sites.where((s) => s.id == siteId).firstOrNull;
     return Column(
       children: [
-        OptionDropdown<AssetSite>(
-          label: l10n.assetFormSite,
-          options: {for (final s in filters.sites) s: s.name},
-          value: site,
-          validator: required,
-          onChanged: onSite,
+        WithManageSites(
+          onManaged: onSitesManaged,
+          child: OptionDropdown<int>(
+            label: l10n.siteField,
+            options: {for (final s in filters.sites) s.id: s.name},
+            value: siteId,
+            validator: required,
+            onChanged: onSite,
+          ),
         ),
         gap,
-        OptionDropdown<AssetPlace>(
+        OptionDropdown<int>(
           label: l10n.assetFormPlace,
           options: {
-            for (final p in site?.places ?? const <AssetPlace>[]) p: p.name,
+            for (final p in site?.places ?? const <SitePlace>[]) p.id: p.name,
           },
-          value: place,
+          value: placeId,
           validator: required,
           onChanged: onPlace,
         ),
+        if (site != null) _AddPlaceButton(siteId: site.id),
         gap,
         OptionDropdown<NamedRef>(
           label: l10n.assetResponsible,
@@ -90,6 +107,30 @@ class AssetPlacementFields extends StatelessWidget {
           maxLines: 2,
         ),
       ],
+    );
+  }
+}
+
+/// Una sede recién creada no tiene sitios: se agregan sin salir del alta.
+class _AddPlaceButton extends ConsumerWidget {
+  const _AddPlaceButton({required this.siteId});
+
+  final int siteId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canCreate = ref.watch(
+      permissionServiceProvider.select((p) => p.can(catalogCreatePermission)),
+    );
+    if (!canCreate) return const SizedBox.shrink();
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton.icon(
+        onPressed: () =>
+            unawaited(context.push(AssetCatalogPaths.newPlace(siteId))),
+        icon: const Icon(Icons.add),
+        label: Text(AppLocalizations.of(context).assetPlaceAdd),
+      ),
     );
   }
 }

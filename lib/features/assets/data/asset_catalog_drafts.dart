@@ -28,22 +28,6 @@ class CategoryDraft {
   };
 }
 
-/// Sede para crear o editar.
-@immutable
-class SiteDraft {
-  const SiteDraft({required this.name, required this.isActive, this.address});
-
-  final String name;
-  final String? address;
-  final bool isActive;
-
-  Map<String, Object?> toJson() => {
-    'name': name,
-    'address': address,
-    'is_active': isActive,
-  };
-}
-
 /// Sitio (lugar dentro de una sede) para crear o editar.
 @immutable
 class PlaceDraft {

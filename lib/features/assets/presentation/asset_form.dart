@@ -60,8 +60,8 @@ class _FormState extends ConsumerState<AssetForm> {
   late DateTime? _warrantyUntil = ColombiaTime.parse(
     widget.asset?.warrantyUntil,
   );
-  AssetSite? _site;
-  AssetPlace? _place;
+  int? _siteId;
+  int? _placeId;
   NamedRef? _responsible;
   AssetStatus? _status;
 
@@ -85,10 +85,23 @@ class _FormState extends ConsumerState<AssetForm> {
     super.dispose();
   }
 
+  /// El lugar elegido, si sigue existiendo en la sede elegida.
+  int? get _selectedPlaceId => widget.filters.sites
+      .where((s) => s.id == _siteId)
+      .expand((s) => s.places)
+      .where((p) => p.id == _placeId)
+      .firstOrNull
+      ?.id;
+
+  void _selectSite(int? id) => setState(() {
+    _siteId = id;
+    _placeId = null;
+  });
+
   AssetDraft _draft() => AssetDraft(
     name: _name.text,
     categoryId: _category!.id,
-    placeId: _place?.id,
+    placeId: _selectedPlaceId,
     responsibleId: _responsible?.id,
     status: _status,
     description: _description.text,
@@ -178,17 +191,17 @@ class _FormState extends ConsumerState<AssetForm> {
                   gap,
                   AssetPlacementFields(
                     filters: filters,
-                    site: _site,
-                    place: _place,
+                    siteId: _siteId,
+                    placeId: _selectedPlaceId,
                     responsible: _responsible,
                     status: _status,
                     comment: _comment,
                     required: required,
-                    onSite: (value) => setState(() {
-                      _site = value;
-                      _place = null;
-                    }),
-                    onPlace: (value) => setState(() => _place = value),
+                    onSite: _selectSite,
+                    onPlace: (value) => setState(() => _placeId = value),
+                    onSitesManaged: (created) {
+                      if (created != null) _selectSite(created);
+                    },
                     onResponsible: (value) =>
                         setState(() => _responsible = value),
                     onStatus: (value) => setState(() => _status = value),

@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:sga_bojanini/core/models/named_ref.dart';
 
 part 'warehouse_summary.freezed.dart';
 part 'warehouse_summary.g.dart';
@@ -11,6 +12,8 @@ abstract class WarehouseSummary with _$WarehouseSummary {
     required int id,
     required String name,
     String? code,
+    int? siteId,
+    NamedRef? site,
     String? address,
     String? description,
     @Default(true) bool isActive,

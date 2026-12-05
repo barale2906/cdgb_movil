@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/utils/field_validators.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/core/widgets/form_page.dart';
 import 'package:sga_bojanini/features/assets/application/asset_catalog_admin.dart';
 import 'package:sga_bojanini/features/assets/data/asset_catalog_drafts.dart';
-import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Crear (sin [placeId]) o editar un sitio dentro de la sede [siteId].
@@ -39,9 +40,9 @@ class AssetPlaceFormPage extends ConsumerWidget {
 class _PlaceForm extends ConsumerStatefulWidget {
   const _PlaceForm({required this.sites, required this.siteId, this.place});
 
-  final List<AssetSite> sites;
+  final List<Site> sites;
   final int siteId;
-  final AssetPlace? place;
+  final SitePlace? place;
 
   @override
   ConsumerState<_PlaceForm> createState() => _PlaceFormState();

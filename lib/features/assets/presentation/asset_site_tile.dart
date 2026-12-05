@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/sites/site.dart';
+import 'package:sga_bojanini/core/sites/site_delete.dart';
+import 'package:sga_bojanini/core/sites/site_paths.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/action_menu.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
 import 'package:sga_bojanini/features/assets/application/asset_catalog_admin.dart';
-import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_catalog_write.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -15,7 +18,7 @@ import 'package:sga_bojanini/l10n/app_localizations.dart';
 class AssetSiteTile extends ConsumerWidget {
   const AssetSiteTile({required this.site, super.key});
 
-  final AssetSite site;
+  final Site site;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -78,7 +81,7 @@ class _Subtitle extends StatelessWidget {
 class _SiteMenu extends ConsumerWidget {
   const _SiteMenu({required this.site});
 
-  final AssetSite site;
+  final Site site;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -86,29 +89,24 @@ class _SiteMenu extends ConsumerWidget {
     final permissions = ref.watch(permissionServiceProvider);
     return ActionMenu(
       tooltip: l10n.recordOptions(site.name),
-      enabled: !ref.watch(assetCatalogActionsProvider).isSubmitting,
+      enabled:
+          !ref.watch(siteActionsProvider).isSubmitting &&
+          !ref.watch(assetCatalogActionsProvider).isSubmitting,
       actions: [
-        if (permissions.can(catalogEditPermission))
+        if (permissions.can(siteEditPermission))
           (
             label: l10n.recordEdit,
-            run: () => context.push(AssetCatalogPaths.editSite(site.id)),
+            run: () => context.push(SitePaths.edit(site.id)),
           ),
         if (permissions.can(catalogCreatePermission))
           (
             label: l10n.assetPlaceAdd,
             run: () => context.push(AssetCatalogPaths.newPlace(site.id)),
           ),
-        if (permissions.can(catalogDeletePermission))
+        if (permissions.can(siteDeletePermission))
           (
             label: l10n.recordDelete,
-            run: () => confirmAssetCatalogDelete(
-              context,
-              ref,
-              title: l10n.assetSiteDelete,
-              message: l10n.recordDeleteConfirm(site.name),
-              done: l10n.assetSiteDeleted,
-              delete: (repository) => repository.deleteSite(site.id),
-            ),
+            run: () => confirmSiteDelete(context, ref, site),
           ),
       ],
     );
@@ -119,7 +117,7 @@ class _PlaceMenu extends ConsumerWidget {
   const _PlaceMenu({required this.siteId, required this.place});
 
   final int siteId;
-  final AssetPlace place;
+  final SitePlace place;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

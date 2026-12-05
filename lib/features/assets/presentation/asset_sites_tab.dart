@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/sites/site_paths.dart';
+import 'package:sga_bojanini/core/sites/site_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/widgets/empty_state.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
-import 'package:sga_bojanini/features/assets/application/asset_catalog_admin.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_site_tile.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -32,18 +33,17 @@ class _AssetSitesTabState extends ConsumerState<AssetSitesTab> {
     final sites = ref.watch(provider);
     return Scaffold(
       backgroundColor: Colors.transparent,
-      floatingActionButton: permissions.can(catalogCreatePermission)
+      floatingActionButton: permissions.can(siteCreatePermission)
           ? FloatingActionButton.extended(
               heroTag: null,
-              onPressed: () =>
-                  unawaited(context.push(AssetCatalogPaths.newSite)),
+              onPressed: () => unawaited(context.push(SitePaths.newSite)),
               icon: const Icon(Icons.add),
-              label: Text(l10n.assetSiteNew),
+              label: Text(l10n.siteNew),
             )
           : null,
       body: Column(
         children: [
-          if (permissions.can(catalogEditPermission))
+          if (permissions.canAny([siteEditPermission, catalogEditPermission]))
             SwitchListTile(
               title: Text(l10n.catalogShowInactive),
               value: _showInactive,
@@ -60,7 +60,7 @@ class _AssetSitesTabState extends ConsumerState<AssetSitesTab> {
               data: (items) => items.isEmpty
                   ? EmptyState(
                       icon: Icons.location_city_outlined,
-                      message: l10n.assetSitesEmpty,
+                      message: l10n.sitesEmpty,
                     )
                   : RefreshIndicator(
                       onRefresh: () => ref.refresh(provider.future),
