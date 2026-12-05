@@ -1017,7 +1017,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pdfShare => 'Compartir PDF';
 
   @override
-  String get pdfTitle => 'Comprobante en PDF';
+  String get pdfVoucherTitle => 'Comprobante en PDF';
+
+  @override
+  String get pdfLifeSheetTitle => 'Hoja de vida';
+
+  @override
+  String get pdfAssetLabelTitle => 'Etiqueta QR';
+
+  @override
+  String get pdfAssetLabelsTitle => 'Etiquetas QR';
+
+  @override
+  String get pdfTransferActTitle => 'Acta del traslado';
+
+  @override
+  String get pdfMaintenanceReportTitle => 'Reporte del mantenimiento';
 
   @override
   String get pdfError => 'No se pudo cargar el PDF.';

@@ -1942,11 +1942,41 @@ abstract class AppLocalizations {
   /// **'Compartir PDF'**
   String get pdfShare;
 
-  /// No description provided for @pdfTitle.
+  /// No description provided for @pdfVoucherTitle.
   ///
   /// In es, this message translates to:
   /// **'Comprobante en PDF'**
-  String get pdfTitle;
+  String get pdfVoucherTitle;
+
+  /// No description provided for @pdfLifeSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoja de vida'**
+  String get pdfLifeSheetTitle;
+
+  /// No description provided for @pdfAssetLabelTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta QR'**
+  String get pdfAssetLabelTitle;
+
+  /// No description provided for @pdfAssetLabelsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiquetas QR'**
+  String get pdfAssetLabelsTitle;
+
+  /// No description provided for @pdfTransferActTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Acta del traslado'**
+  String get pdfTransferActTitle;
+
+  /// No description provided for @pdfMaintenanceReportTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reporte del mantenimiento'**
+  String get pdfMaintenanceReportTitle;
 
   /// No description provided for @pdfError.
   ///

@@ -5,6 +5,7 @@ import 'package:sga_bojanini/features/assets/application/maintenance_providers.d
 import 'package:sga_bojanini/features/assets/presentation/complete_maintenance_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_detail_page.dart';
 import 'package:sga_bojanini/features/assets/presentation/reschedule_maintenance_page.dart';
+import 'package:sga_bojanini/l10n/app_localizations.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 
 /// Detalle, ejecución y reporte de un mantenimiento (la lista es la sección
@@ -29,7 +30,8 @@ List<GoRoute> maintenanceRoutes(Ref ref) => [
       ),
       GoRoute(
         path: 'report',
-        builder: (_, state) => PdfPreviewPage(
+        builder: (context, state) => PdfPreviewPage(
+          title: AppLocalizations.of(context).pdfMaintenanceReportTitle,
           provider: maintenanceReportProvider(routeId(state)),
           fileName: 'mantenimiento-${routeId(state)}.pdf',
         ),

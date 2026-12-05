@@ -580,6 +580,7 @@ void main() {
       await tester.tap(find.text('Ver PDF'));
       await AppHarness.settle(tester);
       expect(find.text('PDF 5 bytes'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Comprobante en PDF'), findsOneWidget);
       expect(
         harness.adapter
             .callsTo('GET', '/movement-documents/900/pdf')
