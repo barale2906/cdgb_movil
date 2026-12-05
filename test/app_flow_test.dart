@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sga_bojanini/core/auth/token_store.dart';
+import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 
 import 'helpers/app_harness.dart';
 import 'helpers/fake_http_adapter.dart';
@@ -217,6 +218,57 @@ void main() {
 
       expect(find.text('Iniciar sesión'), findsOneWidget);
       expect(harness.store.session, isNull);
+    });
+
+    void showErrorNotice(WidgetTester tester, Finder on, String message) =>
+        AppSnackbar.show(
+          tester.element(on),
+          message,
+          kind: AppSnackbarKind.error,
+          closeLabel: 'Cerrar',
+        );
+
+    testWidgets('al cambiar de usuario no queda ningún aviso del anterior', (
+      tester,
+    ) async {
+      await signIn(tester);
+      showErrorNotice(
+        tester,
+        find.text('Hola, Usuario Prueba'),
+        'No se puede eliminar el rol.',
+      );
+      await tester.pump(const Duration(minutes: 15, seconds: 1));
+      await AppHarness.settle(tester);
+      harness.adapter.on('POST', '/auth/logout', body: envelope(null));
+
+      await tester.tap(find.text('Cambiar de usuario'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Cambiar de usuario'));
+      await AppHarness.settle(tester);
+
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+      expect(find.text('No se puede eliminar el rol.'), findsNothing);
+    });
+
+    testWidgets('al ingresar no aparecen avisos surgidos sin sesión', (
+      tester,
+    ) async {
+      harness.stubLogin();
+      await harness.pump(tester);
+      showErrorNotice(
+        tester,
+        find.text('Iniciar sesión'),
+        'Respuesta tardía de la sesión anterior.',
+      );
+      await AppHarness.settle(tester);
+
+      await harness.login(tester);
+
+      expect(find.text('Hola, Usuario Prueba'), findsOneWidget);
+      expect(
+        find.text('Respuesta tardía de la sesión anterior.'),
+        findsNothing,
+      );
     });
 
     testWidgets(

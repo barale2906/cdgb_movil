@@ -47,6 +47,40 @@ class OptionDropdown<T> extends StatelessWidget {
   }
 }
 
+/// Reemplaza a un desplegable sin opciones que elegir (cargando, con error o
+/// vacío) sin sacarlo de la validación del formulario.
+class UnavailableOptionField<T> extends StatelessWidget {
+  const UnavailableOptionField({
+    required this.label,
+    required this.child,
+    super.key,
+    this.value,
+    this.validator,
+  });
+
+  final String label;
+
+  /// Lo que explica por qué no se puede elegir.
+  final Widget child;
+  final T? value;
+  final String? Function(T?)? validator;
+
+  @override
+  Widget build(BuildContext context) {
+    final validate = validator;
+    return FormField<T>(
+      validator: validate == null ? null : (_) => validate(value),
+      builder: (state) => InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          errorText: state.errorText,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
 /// Desplegable alimentado por un `AsyncValue`: muestra carga y error con
 /// reintento en lugar del campo.
 class AsyncOptionDropdown<T extends Object> extends StatelessWidget {
@@ -76,14 +110,16 @@ class AsyncOptionDropdown<T extends Object> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    Widget unavailable(Widget child) => UnavailableOptionField<T>(
+      label: label,
+      value: value,
+      validator: validator,
+      child: child,
+    );
     return options.when(
-      loading: () => InputDecorator(
-        decoration: InputDecoration(labelText: label),
-        child: const LinearProgressIndicator(),
-      ),
-      error: (error, _) => InputDecorator(
-        decoration: InputDecoration(labelText: label),
-        child: Row(
+      loading: () => unavailable(const LinearProgressIndicator()),
+      error: (error, _) => unavailable(
+        Row(
           children: [
             Expanded(child: Text(l10n.errorGeneric)),
             TextButton(onPressed: onRetry, child: Text(l10n.actionRetry)),
@@ -92,10 +128,7 @@ class AsyncOptionDropdown<T extends Object> extends StatelessWidget {
       ),
       data: (items) {
         if (items.isEmpty && emptyMessage != null) {
-          return InputDecorator(
-            decoration: InputDecoration(labelText: label),
-            child: Text(emptyMessage!),
-          );
+          return unavailable(Text(emptyMessage!));
         }
         return OptionDropdown<T>(
           label: label,

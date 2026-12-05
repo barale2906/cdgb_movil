@@ -26,10 +26,22 @@ Map<String, dynamic> _batchesBody(List<(String, num)> lots) => {
   ],
 };
 
-Map<String, dynamic> _productDetail(String productType) {
+Map<String, dynamic> _productDetail(
+  String productType, {
+  bool withVariants = true,
+}) {
   final detail = fixture('catalog/product_detail_response.json');
-  (detail['data'] as Map<String, dynamic>)['product_type'] = productType;
+  final data = detail['data'] as Map<String, dynamic>;
+  data['product_type'] = productType;
+  if (!withVariants) data['variants'] = <Object>[];
   return detail;
+}
+
+/// Almacén recién creado: sin zonas ni ubicaciones.
+Map<String, dynamic> _capacityWithoutLocations() {
+  final capacity = fixture('warehouse/capacity_response.json');
+  (capacity['data'] as Map<String, dynamic>)['zones'] = <Object>[];
+  return capacity;
 }
 
 void main() {
@@ -42,7 +54,9 @@ void main() {
     List<String> permissions,
     String typeLabel, {
     String productType = 'kit',
+    bool withVariants = true,
     Map<String, dynamic>? batches,
+    Map<String, dynamic>? capacity,
     Map<String, dynamic>? products,
   }) async {
     tester.view
@@ -62,7 +76,11 @@ void main() {
         '/generic-products',
         body: products ?? fixture('catalog/products_list_response.json'),
       )
-      ..on('GET', '/generic-products/5', body: _productDetail(productType))
+      ..on(
+        'GET',
+        '/generic-products/5',
+        body: _productDetail(productType, withVariants: withVariants),
+      )
       ..on(
         'GET',
         '/generic-products/5/kit-availability',
@@ -85,7 +103,7 @@ void main() {
       ..on(
         'GET',
         '/warehouses/1/capacity',
-        body: fixture('warehouse/capacity_response.json'),
+        body: capacity ?? fixture('warehouse/capacity_response.json'),
       )
       ..on(
         'GET',
@@ -888,6 +906,96 @@ void main() {
         'warehouse_id': 1,
         'quantity': 2.0,
       });
+    });
+
+    Future<void> submitExpectingRequired(
+      WidgetTester tester,
+      String emptyMessage,
+      String endpoint,
+    ) async {
+      await tester.tap(find.text('Registrar'));
+      await AppHarness.settle(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(find.text(emptyMessage), findsOneWidget);
+      expect(find.text('Este campo es obligatorio.'), findsWidgets);
+      expect(harness.adapter.callsTo('POST', endpoint), isEmpty);
+    }
+
+    testWidgets('baja por vencimiento sin lotes: lo marca y no envía', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.baja'],
+        'Baja por vencimiento',
+        batches: _batchesBody([]),
+      );
+      await pickProduct(tester);
+
+      await submitExpectingRequired(
+        tester,
+        'No hay lotes disponibles.',
+        '/movements/write-off',
+      );
+    });
+
+    testWidgets('pérdida sin lotes: lo marca y no envía', (tester) async {
+      await open(
+        tester,
+        ['movimientos.baja'],
+        'Pérdida',
+        batches: _batchesBody([]),
+      );
+      await pickProduct(tester);
+      await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
+      await typeInto(tester, 'Cantidad', '1');
+      await typeInto(tester, 'Motivo', 'Rotura');
+
+      await submitExpectingRequired(
+        tester,
+        'No hay lotes disponibles.',
+        '/movements/loss',
+      );
+    });
+
+    testWidgets('ajuste en un almacén sin ubicaciones: no envía', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.ajuste'],
+        'Ajuste',
+        capacity: _capacityWithoutLocations(),
+      );
+      await pickProduct(tester);
+      await typeInto(tester, 'Cantidad (negativa para restar)', '1');
+      await typeInto(tester, 'Motivo', 'Conteo físico');
+
+      await submitExpectingRequired(
+        tester,
+        'Este almacén no tiene ubicaciones.',
+        '/movements/adjustment',
+      );
+    });
+
+    testWidgets('devolución de un producto sin variantes: no envía', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        ['movimientos.devolucion'],
+        'Devolución',
+        withVariants: false,
+      );
+      await pickProduct(tester);
+      await typeInto(tester, 'Cantidad', '2');
+
+      await submitExpectingRequired(
+        tester,
+        'Este producto no tiene variantes.',
+        '/movements/return',
+      );
     });
   });
 }

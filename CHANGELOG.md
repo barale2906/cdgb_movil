@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.14.1+26] - 2026-12-04
+### Corregido
+- Compras y Catálogo: **no aparecía ningún proveedor** al crear órdenes de compra o de gasto ni en la pestaña Proveedores.
+- Movimientos: en baja por vencimiento, pérdida, ajuste y devolución, si no había lotes, ubicaciones o variantes que elegir, **«Registrar» no hacía nada**. Ahora marca el campo que falta.
+- Teléfonos compartidos: al cerrar sesión o cambiar de usuario **ya no queda en pantalla un aviso del usuario anterior**.
+
 ## [1.14.0+25] - 2026-12-04
 ### Añadido
 - Notificaciones: **Ver detalle** en los avisos que agrupan varios elementos (lotes por vencer, stock bajo, tendencias de sensores, necesidad de compra, activos y calibraciones).

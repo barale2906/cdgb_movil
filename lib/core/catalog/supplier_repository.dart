@@ -24,7 +24,9 @@ class SupplierRepository {
       final response = await _dio.get<dynamic>(
         '/suppliers',
         queryParameters: {
-          if (activeOnly) 'is_active': true,
+          // Este filtro llega al servidor como texto: `true` no coincide
+          // con ningún proveedor.
+          if (activeOnly) 'is_active': 1,
           if (search.isNotEmpty) 'search': search,
         },
       );

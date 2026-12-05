@@ -88,8 +88,25 @@ void main() {
       expect((await repository.supplier(1)).name, 'Proveedor Uno S.A.S.');
       expect(
         adapter.callsTo('GET', '/suppliers').single.queryParameters,
-        {'is_active': true, 'search': 'uno'},
+        {'is_active': 1, 'search': 'uno'},
       );
+    });
+
+    test('suppliers pide los activos con 1: con `true` el servidor no '
+        'devuelve ninguno', () async {
+      adapter.on(
+        'GET',
+        '/suppliers',
+        body: fixture('catalog/suppliers_list_response.json'),
+      );
+      final repository = container.read(supplierRepositoryProvider);
+
+      await repository.suppliers();
+      await repository.suppliers(activeOnly: false);
+
+      final calls = adapter.callsTo('GET', '/suppliers').toList();
+      expect(calls.first.uri.query, 'is_active=1');
+      expect(calls.last.uri.query, isEmpty);
     });
   });
 

@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sga_bojanini/app_router.dart';
 import 'package:sga_bojanini/core/auth/inactivity_guard.dart';
+import 'package:sga_bojanini/core/auth/session_notice_cleaner.dart';
 import 'package:sga_bojanini/core/theme/app_theme.dart';
 import 'package:sga_bojanini/core/update/update_widgets.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
@@ -31,8 +32,10 @@ class SgaApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => UpdateGate(
-        child: InactivityGuard(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => SessionNoticeCleaner(
+        child: UpdateGate(
+          child: InactivityGuard(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }
