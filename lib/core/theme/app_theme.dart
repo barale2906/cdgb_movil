@@ -10,6 +10,13 @@ abstract final class AppTheme {
   );
   static const _buttonMinSize = Size(64, AppSizes.minTouchTarget);
   static final Color _errorText = StatusColors.light.error.text;
+  static final _chipLabelColor = WidgetStateColor.resolveWith(
+    (states) =>
+        states.contains(WidgetState.selected) &&
+            !states.contains(WidgetState.disabled)
+        ? AppColors.onDark
+        : AppColors.textSecondary,
+  );
 
   static ThemeData light() {
     const colorScheme = ColorScheme(
@@ -41,7 +48,11 @@ abstract final class AppTheme {
       onInverseSurface: AppColors.onDark,
       inversePrimary: AppColors.primary,
     );
-    final textTheme = AppTypography.textTheme();
+    // Los temas de componente reemplazan el estilo heredado: sin la familia
+    // aquí, se verían con la fuente del sistema.
+    final textTheme = AppTypography.textTheme().apply(
+      fontFamily: AppTypography.family,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -170,7 +181,12 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceAlt,
-        labelStyle: textTheme.labelSmall,
+        // Sin color explícito, Material pinta el texto en blanco.
+        labelStyle: textTheme.labelSmall?.copyWith(color: _chipLabelColor),
+        iconTheme: const IconThemeData(
+          color: AppColors.textSecondary,
+          size: AppSizes.iconCompact,
+        ),
         side: BorderSide.none,
         shape: const StadiumBorder(),
       ),

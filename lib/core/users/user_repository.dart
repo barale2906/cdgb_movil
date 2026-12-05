@@ -89,12 +89,14 @@ class UserRepository {
     return AuthUser.fromJson(ApiResponse.object(response));
   });
 
-  /// Crea (sin [id]) o reemplaza un usuario.
-  Future<void> save(UserDraft draft, {int? id}) => apiCall(
-    () => id == null
-        ? _dio.post<dynamic>(_users, data: draft.toJson())
-        : _dio.put<dynamic>('$_users/$id', data: draft.toJson()),
-  );
+  Future<AuthUser> create(UserDraft draft) => apiCall(() async {
+    final response = await _dio.post<dynamic>(_users, data: draft.toJson());
+    return AuthUser.fromJson(ApiResponse.object(response));
+  });
+
+  /// Reemplaza los datos de un usuario.
+  Future<void> update(int id, UserDraft draft) =>
+      apiCall(() => _dio.put<dynamic>('$_users/$id', data: draft.toJson()));
 
   Future<void> delete(int id) =>
       apiCall(() => _dio.delete<dynamic>('$_users/$id'));

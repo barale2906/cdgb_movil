@@ -5183,7 +5183,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get userCreated =>
-      'Usuario creado. Asigne sus almacenes y equipos desde el menú del usuario.';
+      'Usuario creado. Puede asignar sus almacenes y equipos desde el menú del usuario.';
+
+  @override
+  String get userCreatedWithWarehouses =>
+      'Usuario creado con sus almacenes asignados.';
+
+  @override
+  String get userCreatedWarehousesPending =>
+      'Usuario creado, pero no se pudo confirmar la asignación de almacenes. Revísela en las opciones del usuario.';
+
+  @override
+  String get userNewWarehouses => 'Almacenes (opcional)';
+
+  @override
+  String get userNewWarehousesHelp =>
+      'Los equipos de monitoreo de estos almacenes también quedan asignados.';
+
+  @override
+  String get userAllWarehouses =>
+      'El superadministrador tiene acceso a todos los almacenes.';
 
   @override
   String get userUpdated => 'Usuario actualizado.';
