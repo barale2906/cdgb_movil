@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.15.1+28] - 2026-12-04
+### Corregido
+- Fechas: lo registrado **desde las 7 p. m.** podía mostrarse con la fecha del día siguiente.
+
 ## [1.15.0+27] - 2026-12-04
 ### Añadido
 - **Pendientes de firma**: lista de lo que usted debe recibir y de lo pendiente en sus almacenes, con la antigüedad de cada comprobante. Aviso en el inicio y en la barra superior mientras haya algo por firmar.
