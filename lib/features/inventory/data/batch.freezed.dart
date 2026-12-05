@@ -583,7 +583,9 @@ $BatchZoneCopyWith<$Res>? get zone {
 /// @nodoc
 mixin _$Batch {
 
- int get id; String get lotNumber; int? get productVariantId; String? get expirationDate; String? get manufacturingDate;@DoubleConverter() double? get quantityAvailable;@DoubleConverter() double? get totalQuantityAvailable;@BatchStatusConverter() BatchStatus get status; int? get daysUntilExpiry; String? get notes; StockVariant? get variant; List<BatchLocation> get locations;
+ int get id; String get lotNumber; int? get productVariantId; String? get expirationDate; String? get manufacturingDate;@DoubleConverter() double? get quantityAvailable;@DoubleConverter() double? get totalQuantityAvailable;/// Apartado por comprobantes pendientes de firma (con filtro de almacén).
+@DoubleConverter() double? get quantityReserved;/// Saldo menos lo apartado (con filtro de almacén).
+@DoubleConverter() double? get quantityFree;@BatchStatusConverter() BatchStatus get status; int? get daysUntilExpiry; String? get notes; StockVariant? get variant; List<BatchLocation> get locations;
 /// Create a copy of Batch
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -596,16 +598,16 @@ $BatchCopyWith<Batch> get copyWith => _$BatchCopyWithImpl<Batch>(this as Batch, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Batch&&(identical(other.id, id) || other.id == id)&&(identical(other.lotNumber, lotNumber) || other.lotNumber == lotNumber)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.manufacturingDate, manufacturingDate) || other.manufacturingDate == manufacturingDate)&&(identical(other.quantityAvailable, quantityAvailable) || other.quantityAvailable == quantityAvailable)&&(identical(other.totalQuantityAvailable, totalQuantityAvailable) || other.totalQuantityAvailable == totalQuantityAvailable)&&(identical(other.status, status) || other.status == status)&&(identical(other.daysUntilExpiry, daysUntilExpiry) || other.daysUntilExpiry == daysUntilExpiry)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.variant, variant) || other.variant == variant)&&const DeepCollectionEquality().equals(other.locations, locations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Batch&&(identical(other.id, id) || other.id == id)&&(identical(other.lotNumber, lotNumber) || other.lotNumber == lotNumber)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.manufacturingDate, manufacturingDate) || other.manufacturingDate == manufacturingDate)&&(identical(other.quantityAvailable, quantityAvailable) || other.quantityAvailable == quantityAvailable)&&(identical(other.totalQuantityAvailable, totalQuantityAvailable) || other.totalQuantityAvailable == totalQuantityAvailable)&&(identical(other.quantityReserved, quantityReserved) || other.quantityReserved == quantityReserved)&&(identical(other.quantityFree, quantityFree) || other.quantityFree == quantityFree)&&(identical(other.status, status) || other.status == status)&&(identical(other.daysUntilExpiry, daysUntilExpiry) || other.daysUntilExpiry == daysUntilExpiry)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.variant, variant) || other.variant == variant)&&const DeepCollectionEquality().equals(other.locations, locations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,lotNumber,productVariantId,expirationDate,manufacturingDate,quantityAvailable,totalQuantityAvailable,status,daysUntilExpiry,notes,variant,const DeepCollectionEquality().hash(locations));
+int get hashCode => Object.hash(runtimeType,id,lotNumber,productVariantId,expirationDate,manufacturingDate,quantityAvailable,totalQuantityAvailable,quantityReserved,quantityFree,status,daysUntilExpiry,notes,variant,const DeepCollectionEquality().hash(locations));
 
 @override
 String toString() {
-  return 'Batch(id: $id, lotNumber: $lotNumber, productVariantId: $productVariantId, expirationDate: $expirationDate, manufacturingDate: $manufacturingDate, quantityAvailable: $quantityAvailable, totalQuantityAvailable: $totalQuantityAvailable, status: $status, daysUntilExpiry: $daysUntilExpiry, notes: $notes, variant: $variant, locations: $locations)';
+  return 'Batch(id: $id, lotNumber: $lotNumber, productVariantId: $productVariantId, expirationDate: $expirationDate, manufacturingDate: $manufacturingDate, quantityAvailable: $quantityAvailable, totalQuantityAvailable: $totalQuantityAvailable, quantityReserved: $quantityReserved, quantityFree: $quantityFree, status: $status, daysUntilExpiry: $daysUntilExpiry, notes: $notes, variant: $variant, locations: $locations)';
 }
 
 
@@ -616,7 +618,7 @@ abstract mixin class $BatchCopyWith<$Res>  {
   factory $BatchCopyWith(Batch value, $Res Function(Batch) _then) = _$BatchCopyWithImpl;
 @useResult
 $Res call({
- int id, String lotNumber, int? productVariantId, String? expirationDate, String? manufacturingDate,@DoubleConverter() double? quantityAvailable,@DoubleConverter() double? totalQuantityAvailable,@BatchStatusConverter() BatchStatus status, int? daysUntilExpiry, String? notes, StockVariant? variant, List<BatchLocation> locations
+ int id, String lotNumber, int? productVariantId, String? expirationDate, String? manufacturingDate,@DoubleConverter() double? quantityAvailable,@DoubleConverter() double? totalQuantityAvailable,@DoubleConverter() double? quantityReserved,@DoubleConverter() double? quantityFree,@BatchStatusConverter() BatchStatus status, int? daysUntilExpiry, String? notes, StockVariant? variant, List<BatchLocation> locations
 });
 
 
@@ -633,7 +635,7 @@ class _$BatchCopyWithImpl<$Res>
 
 /// Create a copy of Batch
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? lotNumber = null,Object? productVariantId = freezed,Object? expirationDate = freezed,Object? manufacturingDate = freezed,Object? quantityAvailable = freezed,Object? totalQuantityAvailable = freezed,Object? status = null,Object? daysUntilExpiry = freezed,Object? notes = freezed,Object? variant = freezed,Object? locations = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? lotNumber = null,Object? productVariantId = freezed,Object? expirationDate = freezed,Object? manufacturingDate = freezed,Object? quantityAvailable = freezed,Object? totalQuantityAvailable = freezed,Object? quantityReserved = freezed,Object? quantityFree = freezed,Object? status = null,Object? daysUntilExpiry = freezed,Object? notes = freezed,Object? variant = freezed,Object? locations = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,lotNumber: null == lotNumber ? _self.lotNumber : lotNumber // ignore: cast_nullable_to_non_nullable
@@ -642,6 +644,8 @@ as int?,expirationDate: freezed == expirationDate ? _self.expirationDate : expir
 as String?,manufacturingDate: freezed == manufacturingDate ? _self.manufacturingDate : manufacturingDate // ignore: cast_nullable_to_non_nullable
 as String?,quantityAvailable: freezed == quantityAvailable ? _self.quantityAvailable : quantityAvailable // ignore: cast_nullable_to_non_nullable
 as double?,totalQuantityAvailable: freezed == totalQuantityAvailable ? _self.totalQuantityAvailable : totalQuantityAvailable // ignore: cast_nullable_to_non_nullable
+as double?,quantityReserved: freezed == quantityReserved ? _self.quantityReserved : quantityReserved // ignore: cast_nullable_to_non_nullable
+as double?,quantityFree: freezed == quantityFree ? _self.quantityFree : quantityFree // ignore: cast_nullable_to_non_nullable
 as double?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BatchStatus,daysUntilExpiry: freezed == daysUntilExpiry ? _self.daysUntilExpiry : daysUntilExpiry // ignore: cast_nullable_to_non_nullable
 as int?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
@@ -744,10 +748,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @DoubleConverter()  double? quantityReserved, @DoubleConverter()  double? quantityFree, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Batch() when $default != null:
-return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
+return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.quantityReserved,_that.quantityFree,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
   return orElse();
 
 }
@@ -765,10 +769,10 @@ return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expiration
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @DoubleConverter()  double? quantityReserved, @DoubleConverter()  double? quantityFree, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)  $default,) {final _that = this;
 switch (_that) {
 case _Batch():
-return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
+return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.quantityReserved,_that.quantityFree,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -785,10 +789,10 @@ return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expiration
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String lotNumber,  int? productVariantId,  String? expirationDate,  String? manufacturingDate, @DoubleConverter()  double? quantityAvailable, @DoubleConverter()  double? totalQuantityAvailable, @DoubleConverter()  double? quantityReserved, @DoubleConverter()  double? quantityFree, @BatchStatusConverter()  BatchStatus status,  int? daysUntilExpiry,  String? notes,  StockVariant? variant,  List<BatchLocation> locations)?  $default,) {final _that = this;
 switch (_that) {
 case _Batch() when $default != null:
-return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
+return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expirationDate,_that.manufacturingDate,_that.quantityAvailable,_that.totalQuantityAvailable,_that.quantityReserved,_that.quantityFree,_that.status,_that.daysUntilExpiry,_that.notes,_that.variant,_that.locations);case _:
   return null;
 
 }
@@ -800,7 +804,7 @@ return $default(_that.id,_that.lotNumber,_that.productVariantId,_that.expiration
 @JsonSerializable()
 
 class _Batch extends Batch {
-  const _Batch({required this.id, required this.lotNumber, this.productVariantId, this.expirationDate, this.manufacturingDate, @DoubleConverter() this.quantityAvailable, @DoubleConverter() this.totalQuantityAvailable, @BatchStatusConverter() this.status = BatchStatus.unknown, this.daysUntilExpiry, this.notes, this.variant, final  List<BatchLocation> locations = const []}): _locations = locations,super._();
+  const _Batch({required this.id, required this.lotNumber, this.productVariantId, this.expirationDate, this.manufacturingDate, @DoubleConverter() this.quantityAvailable, @DoubleConverter() this.totalQuantityAvailable, @DoubleConverter() this.quantityReserved, @DoubleConverter() this.quantityFree, @BatchStatusConverter() this.status = BatchStatus.unknown, this.daysUntilExpiry, this.notes, this.variant, final  List<BatchLocation> locations = const []}): _locations = locations,super._();
   factory _Batch.fromJson(Map<String, dynamic> json) => _$BatchFromJson(json);
 
 @override final  int id;
@@ -810,6 +814,10 @@ class _Batch extends Batch {
 @override final  String? manufacturingDate;
 @override@DoubleConverter() final  double? quantityAvailable;
 @override@DoubleConverter() final  double? totalQuantityAvailable;
+/// Apartado por comprobantes pendientes de firma (con filtro de almacén).
+@override@DoubleConverter() final  double? quantityReserved;
+/// Saldo menos lo apartado (con filtro de almacén).
+@override@DoubleConverter() final  double? quantityFree;
 @override@JsonKey()@BatchStatusConverter() final  BatchStatus status;
 @override final  int? daysUntilExpiry;
 @override final  String? notes;
@@ -835,16 +843,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Batch&&(identical(other.id, id) || other.id == id)&&(identical(other.lotNumber, lotNumber) || other.lotNumber == lotNumber)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.manufacturingDate, manufacturingDate) || other.manufacturingDate == manufacturingDate)&&(identical(other.quantityAvailable, quantityAvailable) || other.quantityAvailable == quantityAvailable)&&(identical(other.totalQuantityAvailable, totalQuantityAvailable) || other.totalQuantityAvailable == totalQuantityAvailable)&&(identical(other.status, status) || other.status == status)&&(identical(other.daysUntilExpiry, daysUntilExpiry) || other.daysUntilExpiry == daysUntilExpiry)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.variant, variant) || other.variant == variant)&&const DeepCollectionEquality().equals(other._locations, _locations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Batch&&(identical(other.id, id) || other.id == id)&&(identical(other.lotNumber, lotNumber) || other.lotNumber == lotNumber)&&(identical(other.productVariantId, productVariantId) || other.productVariantId == productVariantId)&&(identical(other.expirationDate, expirationDate) || other.expirationDate == expirationDate)&&(identical(other.manufacturingDate, manufacturingDate) || other.manufacturingDate == manufacturingDate)&&(identical(other.quantityAvailable, quantityAvailable) || other.quantityAvailable == quantityAvailable)&&(identical(other.totalQuantityAvailable, totalQuantityAvailable) || other.totalQuantityAvailable == totalQuantityAvailable)&&(identical(other.quantityReserved, quantityReserved) || other.quantityReserved == quantityReserved)&&(identical(other.quantityFree, quantityFree) || other.quantityFree == quantityFree)&&(identical(other.status, status) || other.status == status)&&(identical(other.daysUntilExpiry, daysUntilExpiry) || other.daysUntilExpiry == daysUntilExpiry)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.variant, variant) || other.variant == variant)&&const DeepCollectionEquality().equals(other._locations, _locations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,lotNumber,productVariantId,expirationDate,manufacturingDate,quantityAvailable,totalQuantityAvailable,status,daysUntilExpiry,notes,variant,const DeepCollectionEquality().hash(_locations));
+int get hashCode => Object.hash(runtimeType,id,lotNumber,productVariantId,expirationDate,manufacturingDate,quantityAvailable,totalQuantityAvailable,quantityReserved,quantityFree,status,daysUntilExpiry,notes,variant,const DeepCollectionEquality().hash(_locations));
 
 @override
 String toString() {
-  return 'Batch(id: $id, lotNumber: $lotNumber, productVariantId: $productVariantId, expirationDate: $expirationDate, manufacturingDate: $manufacturingDate, quantityAvailable: $quantityAvailable, totalQuantityAvailable: $totalQuantityAvailable, status: $status, daysUntilExpiry: $daysUntilExpiry, notes: $notes, variant: $variant, locations: $locations)';
+  return 'Batch(id: $id, lotNumber: $lotNumber, productVariantId: $productVariantId, expirationDate: $expirationDate, manufacturingDate: $manufacturingDate, quantityAvailable: $quantityAvailable, totalQuantityAvailable: $totalQuantityAvailable, quantityReserved: $quantityReserved, quantityFree: $quantityFree, status: $status, daysUntilExpiry: $daysUntilExpiry, notes: $notes, variant: $variant, locations: $locations)';
 }
 
 
@@ -855,7 +863,7 @@ abstract mixin class _$BatchCopyWith<$Res> implements $BatchCopyWith<$Res> {
   factory _$BatchCopyWith(_Batch value, $Res Function(_Batch) _then) = __$BatchCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String lotNumber, int? productVariantId, String? expirationDate, String? manufacturingDate,@DoubleConverter() double? quantityAvailable,@DoubleConverter() double? totalQuantityAvailable,@BatchStatusConverter() BatchStatus status, int? daysUntilExpiry, String? notes, StockVariant? variant, List<BatchLocation> locations
+ int id, String lotNumber, int? productVariantId, String? expirationDate, String? manufacturingDate,@DoubleConverter() double? quantityAvailable,@DoubleConverter() double? totalQuantityAvailable,@DoubleConverter() double? quantityReserved,@DoubleConverter() double? quantityFree,@BatchStatusConverter() BatchStatus status, int? daysUntilExpiry, String? notes, StockVariant? variant, List<BatchLocation> locations
 });
 
 
@@ -872,7 +880,7 @@ class __$BatchCopyWithImpl<$Res>
 
 /// Create a copy of Batch
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? lotNumber = null,Object? productVariantId = freezed,Object? expirationDate = freezed,Object? manufacturingDate = freezed,Object? quantityAvailable = freezed,Object? totalQuantityAvailable = freezed,Object? status = null,Object? daysUntilExpiry = freezed,Object? notes = freezed,Object? variant = freezed,Object? locations = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? lotNumber = null,Object? productVariantId = freezed,Object? expirationDate = freezed,Object? manufacturingDate = freezed,Object? quantityAvailable = freezed,Object? totalQuantityAvailable = freezed,Object? quantityReserved = freezed,Object? quantityFree = freezed,Object? status = null,Object? daysUntilExpiry = freezed,Object? notes = freezed,Object? variant = freezed,Object? locations = null,}) {
   return _then(_Batch(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,lotNumber: null == lotNumber ? _self.lotNumber : lotNumber // ignore: cast_nullable_to_non_nullable
@@ -881,6 +889,8 @@ as int?,expirationDate: freezed == expirationDate ? _self.expirationDate : expir
 as String?,manufacturingDate: freezed == manufacturingDate ? _self.manufacturingDate : manufacturingDate // ignore: cast_nullable_to_non_nullable
 as String?,quantityAvailable: freezed == quantityAvailable ? _self.quantityAvailable : quantityAvailable // ignore: cast_nullable_to_non_nullable
 as double?,totalQuantityAvailable: freezed == totalQuantityAvailable ? _self.totalQuantityAvailable : totalQuantityAvailable // ignore: cast_nullable_to_non_nullable
+as double?,quantityReserved: freezed == quantityReserved ? _self.quantityReserved : quantityReserved // ignore: cast_nullable_to_non_nullable
+as double?,quantityFree: freezed == quantityFree ? _self.quantityFree : quantityFree // ignore: cast_nullable_to_non_nullable
 as double?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BatchStatus,daysUntilExpiry: freezed == daysUntilExpiry ? _self.daysUntilExpiry : daysUntilExpiry // ignore: cast_nullable_to_non_nullable
 as int?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable

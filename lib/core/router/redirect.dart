@@ -11,6 +11,9 @@ abstract final class Routes {
   static const about = '/about';
   static const home = '/home';
   static const scan = '/scan';
+
+  /// Fuera de las secciones: quien recibe puede firmar sin ver inventario.
+  static const pendingSignatures = '/pending-signatures';
 }
 
 /// Guarda de rutas (sin I/O, para poder probarla). Devuelve la ruta a la que

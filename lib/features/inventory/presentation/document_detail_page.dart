@@ -5,15 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/auth/session_controller.dart';
+import 'package:sga_bojanini/core/router/redirect.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
-import 'package:sga_bojanini/core/widgets/confirm_dialog.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
 import 'package:sga_bojanini/core/widgets/info_row.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
+import 'package:sga_bojanini/core/widgets/text_prompt_dialog.dart';
 import 'package:sga_bojanini/features/inventory/application/document_actions.dart';
 import 'package:sga_bojanini/features/inventory/application/inventory_providers.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
@@ -22,8 +24,11 @@ import 'package:sga_bojanini/features/inventory/presentation/history_tab.dart';
 import 'package:sga_bojanini/features/inventory/presentation/inventory_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Comprobante: datos, líneas, firmas y acciones (confirmar, cancelar,
-/// PDF, correo). El stock cambia solo al confirmar.
+/// Largo mínimo del motivo de anulación (lo exige el backend).
+const cancelReasonMinLength = 5;
+
+/// Comprobante: datos, líneas, firmas y acciones (confirmar, anular, PDF,
+/// correo). El stock cambia solo al confirmar; mientras tanto queda apartado.
 class DocumentDetailPage extends ConsumerWidget {
   const DocumentDetailPage({required this.documentId, super.key});
 
@@ -76,6 +81,9 @@ class _Content extends ConsumerWidget {
     // Mantiene vivo el controlador de cancelación mientras dure la petición.
     ref.watch(cancelDocumentControllerProvider);
     final date = document.movementDate ?? document.createdAt;
+    final userId = ref.watch(currentUserProvider.select((user) => user?.id));
+    final isAssignedReceiver =
+        userId != null && document.assignedReceiverId == userId;
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -92,6 +100,13 @@ class _Content extends ConsumerWidget {
             DocumentStatusChip(status: document.status),
           ],
         ),
+        if (document.isPending) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: PendingAgeChip(document: document),
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
         InfoRow(label: l10n.documentWarehouse, value: document.warehouseName),
         InfoRow(
@@ -108,6 +123,27 @@ class _Content extends ConsumerWidget {
         ),
         InfoRow(label: l10n.documentCreatedBy, value: document.userName),
         InfoRow(label: l10n.documentReason, value: document.reason),
+        if (document.isPending)
+          InfoRow(
+            label: l10n.documentAssignedReceiver,
+            value: document.assignedReceiverName,
+          ),
+        if (document.isCancelled) ...[
+          InfoRow(
+            label: l10n.documentCancelledBy,
+            value: document.cancelledByName,
+          ),
+          InfoRow(
+            label: l10n.documentCancelledAt,
+            value: document.cancelledAt == null
+                ? null
+                : AppFormat.date(document.cancelledAt!),
+          ),
+          InfoRow(
+            label: l10n.documentCancelReason,
+            value: document.cancelReason,
+          ),
+        ],
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.documentLines, style: textTheme.titleSmall),
         const SizedBox(height: AppSpacing.sm),
@@ -121,6 +157,16 @@ class _Content extends ConsumerWidget {
             _SignatureTile(documentId: document.id, signature: signature),
         ],
         const SizedBox(height: AppSpacing.lg),
+        if (document.isPending && isAssignedReceiver) ...[
+          BojaniButton(
+            label: l10n.receptionSignAction,
+            icon: Icons.draw_outlined,
+            onPressed: () => unawaited(
+              context.push('${Routes.pendingSignatures}/${document.id}'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         if (document.isPending && permissions.can('movimientos.confirmar')) ...[
           BojaniButton(
             label: l10n.confirmAction,
@@ -163,17 +209,19 @@ class _Content extends ConsumerWidget {
 
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await ConfirmDialog.show(
+    final reason = await promptText(
       context,
       title: l10n.cancelPendingTitle,
-      message: l10n.cancelPendingBody,
+      fieldLabel: l10n.cancelReasonLabel,
       confirmLabel: l10n.cancelPendingAction,
       destructive: true,
+      required: true,
+      minLength: cancelReasonMinLength,
     );
-    if (!confirmed || !context.mounted) return;
+    if (reason == null || !context.mounted) return;
     final done = await ref
         .read(cancelDocumentControllerProvider.notifier)
-        .cancel(document.id);
+        .cancel(document.id, reason);
     if (!context.mounted) return;
     if (done) {
       AppSnackbar.show(context, l10n.cancelledMessage);

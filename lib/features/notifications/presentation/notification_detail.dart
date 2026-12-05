@@ -83,6 +83,21 @@ List<NotificationDetailSection> notificationDetail(
         trend.confidence,
       ),
     ),
+    'pending_signatures' => items(
+      PendingSignatureItem.fromJson,
+      (document) => [
+        l10n.notificationPendingLine(
+          document.documentNumber,
+          document.typeLabel,
+          document.warehouseName,
+          document.daysPending,
+        ),
+        if (document.createdBy case final author?)
+          l10n.pendingRegisteredBy(author),
+        if (document.receiverName case final receiver?)
+          l10n.pendingReceiver(receiver),
+      ].join(' · '),
+    ),
     'reorder_suggestions' => texts([(key: 'items', title: null)], capped: true),
     'asset_maintenance_alert' => texts([
       (key: 'overdue', title: l10n.notificationSectionOverdue),

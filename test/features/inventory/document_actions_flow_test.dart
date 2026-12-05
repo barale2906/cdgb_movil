@@ -327,56 +327,201 @@ void main() {
     });
   });
 
-  group('cancelar', () {
-    testWidgets('pide confirmación y anula el comprobante pendiente', (
+  group('anular', () {
+    testWidgets('pide el motivo y anula el comprobante pendiente', (
       tester,
     ) async {
       await openDocument(tester);
       harness.adapter.on(
-        'DELETE',
-        '/movement-documents/900/pending',
+        'POST',
+        '/movement-documents/900/cancel',
         body: envelope(null),
       );
 
-      await tester.tap(find.text('Cancelar comprobante'));
+      await tester.tap(find.text('Anular comprobante'));
       await AppHarness.settle(tester);
-      expect(find.text('¿Cancelar este comprobante?'), findsOneWidget);
-      await tester.tap(
-        find.widgetWithText(FilledButton, 'Cancelar comprobante'),
+      expect(find.text('¿Anular este comprobante?'), findsOneWidget);
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Motivo de la anulación'),
+        'No se entregó',
       );
+      await tester.tap(find.widgetWithText(FilledButton, 'Anular comprobante'));
       await AppHarness.settle(tester);
 
       expect(
-        harness.adapter.callsTo('DELETE', '/movement-documents/900/pending'),
-        hasLength(1),
+        harness.adapter
+            .callsTo('POST', '/movement-documents/900/cancel')
+            .single
+            .data,
+        {'reason': 'No se entregó'},
       );
-      expect(find.text('Comprobante cancelado.'), findsOneWidget);
+      expect(find.text('Comprobante anulado.'), findsOneWidget);
+    });
+
+    testWidgets('sin un motivo suficiente no anula', (tester) async {
+      await openDocument(tester);
+
+      await tester.tap(find.text('Anular comprobante'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Anular comprobante'));
+      await AppHarness.settle(tester);
+      expect(find.text('Este campo es obligatorio.'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Motivo de la anulación'),
+        'no',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Anular comprobante'));
+      await AppHarness.settle(tester);
+
+      expect(find.text('Escriba al menos 5 caracteres.'), findsOneWidget);
+      expect(
+        harness.adapter.callsTo('POST', '/movement-documents/900/cancel'),
+        isEmpty,
+      );
     });
 
     testWidgets('"Cancelar" en el diálogo no anula nada', (tester) async {
       await openDocument(tester);
 
-      await tester.tap(find.text('Cancelar comprobante'));
+      await tester.tap(find.text('Anular comprobante'));
       await AppHarness.settle(tester);
       await tester.tap(find.widgetWithText(TextButton, 'Cancelar'));
       await AppHarness.settle(tester);
 
       expect(
-        harness.adapter.callsTo('DELETE', '/movement-documents/900/pending'),
+        harness.adapter.callsTo('POST', '/movement-documents/900/cancel'),
         isEmpty,
       );
     });
 
     testWidgets(
-      'un comprobante confirmado ya no se puede cancelar ni confirmar',
-      (tester) async {
+      'un comprobante confirmado ya no se puede anular ni confirmar',
+      (
+        tester,
+      ) async {
         await openDocument(tester, document: _confirmedDocument());
 
-        expect(find.text('Cancelar comprobante'), findsNothing);
+        expect(find.text('Anular comprobante'), findsNothing);
         expect(find.text('Confirmar y firmar'), findsNothing);
         expect(find.text('CONFIRMADO'), findsOneWidget);
       },
     );
+
+    testWidgets('un comprobante anulado muestra quién lo anuló y por qué', (
+      tester,
+    ) async {
+      final body = fixture('inventory/document_response.json');
+      (body['data'] as Map<String, dynamic>).addAll({
+        'status': 'cancelled',
+        'cancelled_by_name': 'Encargado Prueba',
+        'cancel_reason': 'No se entregó',
+        'cancelled_at': '2026-11-24T10:00:00-05:00',
+      });
+
+      await openDocument(tester, document: body);
+
+      expect(find.text('ANULADO'), findsOneWidget);
+      expect(find.text('Encargado Prueba'), findsOneWidget);
+      expect(find.text('No se entregó'), findsOneWidget);
+      expect(find.text('Confirmar y firmar'), findsNothing);
+      expect(find.text('Anular comprobante'), findsNothing);
+    });
+  });
+
+  group('firma posterior', () {
+    testWidgets('firma la entrega y deja asignado a quien recibe', (
+      tester,
+    ) async {
+      await openDocument(tester);
+      harness.adapter
+        ..on(
+          'GET',
+          '/movement-documents/receivers',
+          body: envelope([
+            {'id': 7, 'name': 'Receptora Prueba'},
+          ]),
+        )
+        ..on(
+          'POST',
+          '/movement-documents/900/sign-delivery',
+          body: envelope(null),
+        );
+      await goToConfirm(tester);
+
+      await tester.tap(find.text('Quien recibe firmará después'));
+      await AppHarness.settle(tester);
+      expect(
+        find.widgetWithText(TextFormField, 'PIN de 3 dígitos'),
+        findsNothing,
+      );
+
+      await tester.tap(find.text('Firmar entrega y dejar pendiente'));
+      await AppHarness.settle(tester);
+      expect(find.text('Elija quién recibe.'), findsOneWidget);
+
+      await tester.tap(find.text('Elegir quién recibe'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Receptora Prueba'));
+      await AppHarness.settle(tester);
+      await tester.tap(find.text('Firmar entrega y dejar pendiente'));
+      await AppHarness.settle(tester);
+
+      expect(
+        harness.adapter
+            .callsTo('POST', '/movement-documents/900/sign-delivery')
+            .single
+            .data,
+        {'receiver_user_id': 7},
+      );
+      expect(
+        harness.adapter.callsTo('POST', '/movement-documents/900/confirm'),
+        isEmpty,
+      );
+      expect(
+        find.text('Quedó pendiente de la firma de Receptora Prueba.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('con la entrega ya firmada solo pide la recepción', (
+      tester,
+    ) async {
+      final body = fixture('inventory/document_response.json');
+      (body['data'] as Map<String, dynamic>)['signatures'] = [
+        {'role': 'delivered_by', 'signer_name': 'Entregó Antes'},
+      ];
+      await openDocument(tester, document: body, registeredSignature: false);
+      harness.adapter.on(
+        'POST',
+        '/movement-documents/900/confirm',
+        body: _confirmedDocument(),
+      );
+      await goToConfirm(tester);
+
+      expect(
+        find.text('Entrega ya firmada por Entregó Antes.'),
+        findsOneWidget,
+      );
+      expect(find.byType(SignaturePad), findsNothing);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'PIN de 3 dígitos'),
+        '123',
+      );
+      await tester.tap(find.text('Confirmar y firmar'));
+      await AppHarness.settle(tester);
+
+      expect(
+        harness.adapter
+            .callsTo('POST', '/movement-documents/900/confirm')
+            .single
+            .data,
+        {
+          'received_by': {'pin': '123'},
+        },
+      );
+    });
   });
 
   group('firmas, PDF y correo', () {

@@ -40,6 +40,7 @@ class _DocumentsTabState extends ConsumerState<DocumentsTab> {
             null: l10n.documentFilterAll,
             DocumentStatus.pendingSignature: l10n.documentFilterPending,
             DocumentStatus.confirmed: l10n.documentFilterConfirmed,
+            DocumentStatus.cancelled: l10n.documentFilterCancelled,
           },
           selected: _status,
           onSelected: (value) => setState(() => _status = value),
@@ -80,7 +81,14 @@ class DocumentTile extends StatelessWidget {
             Text(movementTypeLabel(l10n, document.documentType)),
             if (date != null) Text(AppFormat.date(date)),
             const SizedBox(height: AppSpacing.xs),
-            DocumentStatusChip(status: document.status),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                DocumentStatusChip(status: document.status),
+                if (document.isPending) PendingAgeChip(document: document),
+              ],
+            ),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),

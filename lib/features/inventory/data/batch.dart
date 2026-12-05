@@ -58,6 +58,12 @@ abstract class Batch with _$Batch {
     String? manufacturingDate,
     @DoubleConverter() double? quantityAvailable,
     @DoubleConverter() double? totalQuantityAvailable,
+
+    /// Apartado por comprobantes pendientes de firma (con filtro de almacén).
+    @DoubleConverter() double? quantityReserved,
+
+    /// Saldo menos lo apartado (con filtro de almacén).
+    @DoubleConverter() double? quantityFree,
     @BatchStatusConverter() @Default(BatchStatus.unknown) BatchStatus status,
     int? daysUntilExpiry,
     String? notes,
@@ -70,6 +76,9 @@ abstract class Batch with _$Batch {
   factory Batch.fromJson(Map<String, dynamic> json) => _$BatchFromJson(json);
 
   String get productName => variant?.generic?.name ?? '';
+
+  /// Lo que todavía se puede pedir: el saldo sin lo apartado.
+  double get freeQuantity => quantityFree ?? quantityAvailable ?? 0;
 
   /// Vencido por estado o por fecha.
   bool get isExpired =>

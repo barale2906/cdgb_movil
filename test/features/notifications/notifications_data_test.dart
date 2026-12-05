@@ -47,6 +47,8 @@ void main() {
       expect(target('purchase_order_pending_approval'), '/purchasing');
       expect(target('service_order_discount_pending'), '/service-orders');
       expect(target('asset_maintenance_alert'), '/assets');
+      expect(target('pending_signatures'), '/pending-signatures');
+      expect(target('reception_signature_requested'), '/pending-signatures');
     });
 
     test('un tipo sin destino solo muestra el mensaje', () {

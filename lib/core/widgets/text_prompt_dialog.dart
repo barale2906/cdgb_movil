@@ -4,7 +4,8 @@ import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Pide un texto (comentarios, motivo). Devuelve el texto escrito, o `null`
-/// si la persona cancela. Con [required] no deja continuar sin escribir.
+/// si la persona cancela. Con [required] no deja continuar sin escribir y
+/// [minLength] exige un largo mínimo.
 Future<String?> promptText(
   BuildContext context, {
   required String title,
@@ -12,6 +13,7 @@ Future<String?> promptText(
   required String fieldLabel,
   bool destructive = false,
   bool required = false,
+  int minLength = 0,
 }) => showDialog<String>(
   context: context,
   builder: (_) => _TextPromptDialog(
@@ -20,6 +22,7 @@ Future<String?> promptText(
     fieldLabel: fieldLabel,
     destructive: destructive,
     required: required,
+    minLength: minLength,
   ),
 );
 
@@ -30,6 +33,7 @@ class _TextPromptDialog extends StatefulWidget {
     required this.fieldLabel,
     required this.destructive,
     required this.required,
+    required this.minLength,
   });
 
   final String title;
@@ -37,6 +41,7 @@ class _TextPromptDialog extends StatefulWidget {
   final String fieldLabel;
   final bool destructive;
   final bool required;
+  final int minLength;
 
   @override
   State<_TextPromptDialog> createState() => _TextPromptDialogState();
@@ -69,9 +74,14 @@ class _TextPromptDialogState extends State<_TextPromptDialog> {
           controller: _controller,
           maxLines: 3,
           decoration: InputDecoration(labelText: widget.fieldLabel),
-          validator: (value) => widget.required && (value ?? '').trim().isEmpty
-              ? l10n.validationRequired
-              : null,
+          validator: (value) {
+            final text = (value ?? '').trim();
+            if (widget.required && text.isEmpty) return l10n.validationRequired;
+            if (text.isNotEmpty && text.length < widget.minLength) {
+              return l10n.validationMinLength(widget.minLength);
+            }
+            return null;
+          },
         ),
       ),
       actionsPadding: const EdgeInsets.all(AppSpacing.md),

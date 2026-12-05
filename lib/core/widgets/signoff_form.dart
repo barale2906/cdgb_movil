@@ -53,6 +53,10 @@ class SignoffController extends ChangeNotifier {
   final _received = _SignerFields();
   _DeliveredMode? _deliveredMode;
   _ReceiverMode _receiverMode = _ReceiverMode.pin;
+  bool _isDeferred = false;
+
+  /// Quien recibe firmará después, desde su usuario.
+  bool get isDeferred => _isDeferred;
 
   _DeliveredMode _effectiveDelivered({required bool hasRegisteredSignature}) =>
       _deliveredMode ??
@@ -61,17 +65,20 @@ class SignoffController extends ChangeNotifier {
           : _DeliveredMode.onScreen);
 
   /// Valida y arma la confirmación; `null` si falta algo (el formulario
-  /// muestra qué).
+  /// muestra qué). Con [deliveryStored] la entrega ya está firmada.
   Future<ConfirmRequest?> collect({
     required bool hasRegisteredSignature,
+    bool deliveryStored = false,
   }) async {
     final deliveredMode = _effectiveDelivered(
       hasRegisteredSignature: hasRegisteredSignature,
     );
+    final needsPad =
+        !deliveryStored && deliveredMode == _DeliveredMode.onScreen;
     final valid = formKey.currentState?.validate() ?? false;
 
     ExternalSigner? delivered;
-    if (deliveredMode == _DeliveredMode.onScreen) {
+    if (needsPad) {
       delivered = await _delivered.read();
     }
     Receiver? receiver;
@@ -82,10 +89,31 @@ class SignoffController extends ChangeNotifier {
       if (signer != null) receiver = ExternalReceiver(signer);
     }
     notifyListeners();
-    final deliveredOk =
-        deliveredMode == _DeliveredMode.registered || delivered != null;
+    final deliveredOk = !needsPad || delivered != null;
     if (!valid || !deliveredOk || receiver == null) return null;
     return ConfirmRequest(receivedBy: receiver, deliveredBy: delivered);
+  }
+
+  /// Solo la entrega, para dejar la recepción pendiente. `deliveredBy` nulo
+  /// significa usar la firma registrada (o la que ya tiene el comprobante).
+  Future<({ExternalSigner? deliveredBy})?> collectDelivery({
+    required bool hasRegisteredSignature,
+    bool deliveryStored = false,
+  }) async {
+    final needsPad =
+        !deliveryStored &&
+        _effectiveDelivered(hasRegisteredSignature: hasRegisteredSignature) ==
+            _DeliveredMode.onScreen;
+    final valid = formKey.currentState?.validate() ?? false;
+    final delivered = needsPad ? await _delivered.read() : null;
+    notifyListeners();
+    if (!valid || (needsPad && delivered == null)) return null;
+    return (deliveredBy: delivered);
+  }
+
+  void _setDeferred({required bool value}) {
+    _isDeferred = value;
+    notifyListeners();
   }
 
   void _setDelivered(_DeliveredMode mode) {
@@ -110,10 +138,23 @@ class SignoffController extends ChangeNotifier {
 /// Formulario de quién entrega y quién recibe. [pinError] es el error del
 /// servidor sobre el PIN (p. ej. PIN incorrecto).
 class SignoffForm extends ConsumerWidget {
-  const SignoffForm({required this.controller, super.key, this.pinError});
+  const SignoffForm({
+    required this.controller,
+    super.key,
+    this.pinError,
+    this.deliveredSignerName,
+    this.deferred,
+  });
 
   final SignoffController controller;
   final String? pinError;
+
+  /// Quien ya firmó la entrega; no se vuelve a pedir.
+  final String? deliveredSignerName;
+
+  /// Si se indica, permite dejar la recepción para después y muestra este
+  /// contenido (la elección de quién recibe).
+  final Widget? deferred;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -134,68 +175,89 @@ class SignoffForm extends ConsumerWidget {
             children: [
               Text(l10n.confirmDelivered, style: textTheme.titleSmall),
               const SizedBox(height: AppSpacing.sm),
-              SegmentedButton<_DeliveredMode>(
-                segments: [
-                  ButtonSegment(
-                    value: _DeliveredMode.registered,
-                    label: Text(l10n.confirmUseMySignature),
-                    enabled: hasSignature,
-                  ),
-                  ButtonSegment(
-                    value: _DeliveredMode.onScreen,
-                    label: Text(l10n.signHere),
+              if (deliveredSignerName case final signer?)
+                AlertBanner(
+                  message: l10n.confirmDeliveryAlreadySigned(signer),
+                  kind: StatusKind.success,
+                  icon: Icons.check_circle_outline,
+                )
+              else ...[
+                SegmentedButton<_DeliveredMode>(
+                  segments: [
+                    ButtonSegment(
+                      value: _DeliveredMode.registered,
+                      label: Text(l10n.confirmUseMySignature),
+                      enabled: hasSignature,
+                    ),
+                    ButtonSegment(
+                      value: _DeliveredMode.onScreen,
+                      label: Text(l10n.signHere),
+                    ),
+                  ],
+                  selected: {deliveredMode},
+                  onSelectionChanged: (s) => controller._setDelivered(s.first),
+                ),
+                if (!hasSignature && !signature.isLoading) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  AlertBanner(
+                    message: l10n.confirmNoSignature,
+                    kind: StatusKind.info,
+                    actionLabel: l10n.confirmRegisterSignature,
+                    onAction: () =>
+                        unawaited(context.push('/profile/signature')),
                   ),
                 ],
-                selected: {deliveredMode},
-                onSelectionChanged: (s) => controller._setDelivered(s.first),
-              ),
-              if (!hasSignature && !signature.isLoading) ...[
-                const SizedBox(height: AppSpacing.sm),
-                AlertBanner(
-                  message: l10n.confirmNoSignature,
-                  kind: StatusKind.info,
-                  actionLabel: l10n.confirmRegisterSignature,
-                  onAction: () => unawaited(context.push('/profile/signature')),
-                ),
-              ],
-              if (deliveredMode == _DeliveredMode.onScreen) ...[
-                const SizedBox(height: AppSpacing.md),
-                _SignerForm(fields: controller._delivered),
+                if (deliveredMode == _DeliveredMode.onScreen) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  _SignerForm(fields: controller._delivered),
+                ],
               ],
               const SizedBox(height: AppSpacing.lg),
               Text(l10n.confirmReceived, style: textTheme.titleSmall),
               const SizedBox(height: AppSpacing.sm),
-              SegmentedButton<_ReceiverMode>(
-                segments: [
-                  ButtonSegment(
-                    value: _ReceiverMode.pin,
-                    label: Text(l10n.confirmModePin),
-                  ),
-                  ButtonSegment(
-                    value: _ReceiverMode.external,
-                    label: Text(l10n.confirmModeExternal),
-                  ),
-                ],
-                selected: {controller._receiverMode},
-                onSelectionChanged: (s) => controller._setReceiver(s.first),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              if (controller._receiverMode == _ReceiverMode.pin)
-                BojaniTextField(
-                  label: l10n.fieldPin,
-                  controller: controller._pin,
-                  isPassword: true,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(3),
+              if (deferred != null)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.confirmSignLater),
+                  subtitle: Text(l10n.confirmSignLaterHelp),
+                  value: controller.isDeferred,
+                  onChanged: (value) => controller._setDeferred(value: value),
+                ),
+              if (deferred != null && controller.isDeferred)
+                deferred!
+              else ...[
+                SegmentedButton<_ReceiverMode>(
+                  segments: [
+                    ButtonSegment(
+                      value: _ReceiverMode.pin,
+                      label: Text(l10n.confirmModePin),
+                    ),
+                    ButtonSegment(
+                      value: _ReceiverMode.external,
+                      label: Text(l10n.confirmModeExternal),
+                    ),
                   ],
-                  errorText: pinError,
-                  validator: (v) =>
-                      (v ?? '').length == 3 ? null : l10n.validationPin,
-                )
-              else
-                _SignerForm(fields: controller._received),
+                  selected: {controller._receiverMode},
+                  onSelectionChanged: (s) => controller._setReceiver(s.first),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                if (controller._receiverMode == _ReceiverMode.pin)
+                  BojaniTextField(
+                    label: l10n.fieldPin,
+                    controller: controller._pin,
+                    isPassword: true,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(3),
+                    ],
+                    errorText: pinError,
+                    validator: (v) =>
+                        (v ?? '').length == 3 ? null : l10n.validationPin,
+                  )
+                else
+                  _SignerForm(fields: controller._received),
+              ],
             ],
           ),
         );
@@ -235,6 +297,96 @@ class _SignerForm extends StatelessWidget {
           errorText: fields.padError ? l10n.signatureRequired : null,
         ),
       ],
+    );
+  }
+}
+
+/// Firma propia de quien recibe desde su usuario: la registrada o una en
+/// pantalla. Lo crea la pantalla y lo libera.
+class OwnSignatureController extends ChangeNotifier {
+  final formKey = GlobalKey<FormState>();
+  final _fields = _SignerFields();
+  bool? _useRegistered;
+
+  bool _registered({required bool hasRegisteredSignature}) =>
+      hasRegisteredSignature && (_useRegistered ?? true);
+
+  /// Nombre sugerido para la firma en pantalla.
+  void suggestName(String name) {
+    if (_fields.name.text.isEmpty) _fields.name.text = name;
+  }
+
+  /// `null` si falta algo; `signer` nulo significa la firma registrada.
+  Future<({ExternalSigner? signer})?> collect({
+    required bool hasRegisteredSignature,
+  }) async {
+    if (_registered(hasRegisteredSignature: hasRegisteredSignature)) {
+      return (signer: null);
+    }
+    final valid = formKey.currentState?.validate() ?? false;
+    final signer = await _fields.read();
+    notifyListeners();
+    return !valid || signer == null ? null : (signer: signer);
+  }
+
+  void _setRegistered({required bool value}) {
+    _useRegistered = value;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _fields.dispose();
+    super.dispose();
+  }
+}
+
+class OwnSignatureForm extends ConsumerWidget {
+  const OwnSignatureForm({required this.controller, super.key});
+
+  final OwnSignatureController controller;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasSignature = ref.watch(mySignatureProvider).value != null;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
+        final registered = controller._registered(
+          hasRegisteredSignature: hasSignature,
+        );
+        return Form(
+          key: controller.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.receptionYourSignature,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(
+                    value: true,
+                    label: Text(l10n.confirmUseMySignature),
+                    enabled: hasSignature,
+                  ),
+                  ButtonSegment(value: false, label: Text(l10n.signHere)),
+                ],
+                selected: {registered},
+                onSelectionChanged: (s) =>
+                    controller._setRegistered(value: s.first),
+              ),
+              if (!registered) ...[
+                const SizedBox(height: AppSpacing.md),
+                _SignerForm(fields: controller._fields),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }

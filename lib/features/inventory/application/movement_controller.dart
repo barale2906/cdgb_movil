@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sga_bojanini/core/network/idempotency.dart';
+import 'package:sga_bojanini/core/signing/pending_signatures.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/inventory/application/inventory_providers.dart';
+import 'package:sga_bojanini/features/inventory/application/pending_providers.dart';
 import 'package:sga_bojanini/features/inventory/data/inventory_repository.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
@@ -70,6 +72,8 @@ class MovementController extends SubmissionNotifier {
       ..invalidate(expiringBatchesProvider)
       ..invalidate(expiredBatchesProvider)
       ..invalidate(documentListProvider)
+      ..invalidate(pendingSummaryProvider)
+      ..invalidate(pendingListProvider)
       ..invalidate(movementListProvider);
   }
 }

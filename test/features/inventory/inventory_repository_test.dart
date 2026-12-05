@@ -308,15 +308,19 @@ void main() {
       );
     });
 
-    test('cancelar pendiente y enviar por correo', () async {
+    test('anular pendiente y enviar por correo', () async {
       adapter
-        ..on('DELETE', '/movement-documents/900/pending', body: envelope(null))
+        ..on('POST', '/movement-documents/900/cancel', body: envelope(null))
         ..on(
           'POST',
           '/movement-documents/900/send-email',
           body: envelope(null),
         );
-      await repository.cancelPending(900);
+      await repository.cancel(900, 'No se entregó');
+      expect(
+        adapter.callsTo('POST', '/movement-documents/900/cancel').single.data,
+        {'reason': 'No se entregó'},
+      );
       await repository.sendEmail(900, ['a@example.com']);
       expect(
         (adapter

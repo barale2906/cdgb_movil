@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.15.0+27] - 2026-12-04
+### Añadido
+- **Pendientes de firma**: lista de lo que usted debe recibir y de lo pendiente en sus almacenes, con la antigüedad de cada comprobante. Aviso en el inicio y en la barra superior mientras haya algo por firmar.
+- **Firmar después**: quien entrega firma, elige quién recibe y esa persona firma la recepción desde su propio usuario, aunque no consulte inventario.
+- Notificaciones: detalle del aviso diario de movimientos sin firmar (20 días, 30 días y después a diario).
+
+### Cambiado
+- **Anular** un comprobante pendiente pide el motivo y conserva el registro como «Anulado» con quién y cuándo. Solo puede hacerlo el encargado del almacén.
+- El producto de un comprobante pendiente queda **apartado**: los lotes muestran y permiten pedir solo lo libre.
+
+**Requiere el backend actualizado** (con `php artisan migrate`).
+
 ## [1.14.1+26] - 2026-12-04
 ### Corregido
 - Compras y Catálogo: **no aparecía ningún proveedor** al crear órdenes de compra o de gasto ni en la pestaña Proveedores.

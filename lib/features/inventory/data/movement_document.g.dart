@@ -109,6 +109,13 @@ _MovementDocument _$MovementDocumentFromJson(Map<String, dynamic> json) =>
       costCenter: json['cost_center'] == null
           ? null
           : CostCenterRef.fromJson(json['cost_center'] as Map<String, dynamic>),
+      daysPending: (json['days_pending'] as num?)?.toInt(),
+      alertLevel: json['alert_level'] as String?,
+      assignedReceiverId: (json['assigned_receiver_id'] as num?)?.toInt(),
+      assignedReceiverName: json['assigned_receiver_name'] as String?,
+      cancelledAt: json['cancelled_at'] as String?,
+      cancelledByName: json['cancelled_by_name'] as String?,
+      cancelReason: json['cancel_reason'] as String?,
       signatures:
           (json['signatures'] as List<dynamic>?)
               ?.map(
@@ -140,6 +147,13 @@ Map<String, dynamic> _$MovementDocumentToJson(_MovementDocument instance) =>
       'user_name': instance.userName,
       'created_at': instance.createdAt,
       'cost_center': instance.costCenter?.toJson(),
+      'days_pending': instance.daysPending,
+      'alert_level': instance.alertLevel,
+      'assigned_receiver_id': instance.assignedReceiverId,
+      'assigned_receiver_name': instance.assignedReceiverName,
+      'cancelled_at': instance.cancelledAt,
+      'cancelled_by_name': instance.cancelledByName,
+      'cancel_reason': instance.cancelReason,
       'signatures': instance.signatures.map((e) => e.toJson()).toList(),
       'movements': instance.movements.map((e) => e.toJson()).toList(),
     };

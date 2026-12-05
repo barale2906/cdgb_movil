@@ -38,7 +38,7 @@ class BatchAvailability extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final total = batches.fold<double>(
       0,
-      (sum, batch) => sum + (batch.quantityAvailable ?? 0),
+      (sum, batch) => sum + batch.freeQuantity,
     );
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -83,9 +83,11 @@ class _BatchRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context).textTheme;
     final expiration = batch.expirationDate;
+    final reserved = batch.quantityReserved ?? 0;
     final detail = [
       if (batch.isExpired) l10n.batchStatusExpired,
       if (expiration != null) l10n.batchExpires(AppFormat.date(expiration)),
+      if (reserved > 0) l10n.batchReserved(_format(reserved, unit)),
     ].join(' · ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -103,7 +105,7 @@ class _BatchRow extends StatelessWidget {
               ),
             ),
             Text(
-              _format(batch.quantityAvailable ?? 0, unit),
+              _format(batch.freeQuantity, unit),
               style: theme.titleSmall,
             ),
           ],

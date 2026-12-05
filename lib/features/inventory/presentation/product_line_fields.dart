@@ -181,10 +181,7 @@ class ProductLineFieldsState extends ConsumerState<ProductLineFields> {
   });
 
   static String _batchLabel(Batch batch) {
-    final quantity = AppFormat.decimal(
-      batch.quantityAvailable ?? 0,
-      maxDecimals: 3,
-    );
+    final quantity = AppFormat.decimal(batch.freeQuantity, maxDecimals: 3);
     return '${batch.lotNumber} · $quantity';
   }
 

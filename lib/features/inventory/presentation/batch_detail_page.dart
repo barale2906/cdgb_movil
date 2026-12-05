@@ -87,6 +87,11 @@ class _Content extends StatelessWidget {
             maxDecimals: 3,
           ),
         ),
+        if ((batch.quantityReserved ?? 0) > 0)
+          InfoRow(
+            label: l10n.batchReservedLabel,
+            value: AppFormat.decimal(batch.quantityReserved!, maxDecimals: 3),
+          ),
         InfoRow(label: l10n.fieldNotes, value: batch.notes),
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.batchLocations, style: textTheme.titleSmall),

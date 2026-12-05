@@ -1837,25 +1837,19 @@ abstract class AppLocalizations {
   /// No description provided for @cancelPendingAction.
   ///
   /// In es, this message translates to:
-  /// **'Cancelar comprobante'**
+  /// **'Anular comprobante'**
   String get cancelPendingAction;
 
   /// No description provided for @cancelPendingTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Cancelar este comprobante?'**
+  /// **'¿Anular este comprobante?'**
   String get cancelPendingTitle;
-
-  /// No description provided for @cancelPendingBody.
-  ///
-  /// In es, this message translates to:
-  /// **'Quedará anulado y el stock no cambiará.'**
-  String get cancelPendingBody;
 
   /// No description provided for @cancelledMessage.
   ///
   /// In es, this message translates to:
-  /// **'Comprobante cancelado.'**
+  /// **'Comprobante anulado.'**
   String get cancelledMessage;
 
   /// No description provided for @documentDetailTitle.
@@ -10129,6 +10123,299 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Notas'**
   String get movementNotes;
+
+  /// No description provided for @cancelReasonLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de la anulación'**
+  String get cancelReasonLabel;
+
+  /// No description provided for @validationMinLength.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriba al menos {length} caracteres.'**
+  String validationMinLength(int length);
+
+  /// No description provided for @documentStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulado'**
+  String get documentStatusCancelled;
+
+  /// No description provided for @documentFilterCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulados'**
+  String get documentFilterCancelled;
+
+  /// No description provided for @documentAssignedReceiver.
+  ///
+  /// In es, this message translates to:
+  /// **'Firmará la recepción'**
+  String get documentAssignedReceiver;
+
+  /// No description provided for @documentCancelledBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulado por'**
+  String get documentCancelledBy;
+
+  /// No description provided for @documentCancelledAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de anulación'**
+  String get documentCancelledAt;
+
+  /// No description provided for @documentCancelReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de la anulación'**
+  String get documentCancelReason;
+
+  /// No description provided for @documentType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get documentType;
+
+  /// No description provided for @batchReserved.
+  ///
+  /// In es, this message translates to:
+  /// **'Apartado: {quantity}'**
+  String batchReserved(String quantity);
+
+  /// No description provided for @batchReservedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Apartado por firmar'**
+  String get batchReservedLabel;
+
+  /// No description provided for @confirmSignLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Quien recibe firmará después'**
+  String get confirmSignLater;
+
+  /// No description provided for @confirmSignLaterHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'El producto queda apartado hasta que firme desde su usuario.'**
+  String get confirmSignLaterHelp;
+
+  /// No description provided for @confirmChooseReceiver.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir quién recibe'**
+  String get confirmChooseReceiver;
+
+  /// No description provided for @confirmChangeReceiver.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar quién recibe'**
+  String get confirmChangeReceiver;
+
+  /// No description provided for @confirmChosenReceiver.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibe: {name}'**
+  String confirmChosenReceiver(String name);
+
+  /// No description provided for @confirmReceiverRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Elija quién recibe.'**
+  String get confirmReceiverRequired;
+
+  /// No description provided for @confirmLeavePendingAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Firmar entrega y dejar pendiente'**
+  String get confirmLeavePendingAction;
+
+  /// No description provided for @confirmLeftPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedó pendiente de la firma de {name}.'**
+  String confirmLeftPending(String name);
+
+  /// No description provided for @confirmDeliveryAlreadySigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrega ya firmada por {name}.'**
+  String confirmDeliveryAlreadySigned(String name);
+
+  /// No description provided for @receiverPickerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Quién recibe'**
+  String get receiverPickerTitle;
+
+  /// No description provided for @receiverSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre'**
+  String get receiverSearchHint;
+
+  /// No description provided for @receiverEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron usuarios.'**
+  String get receiverEmpty;
+
+  /// No description provided for @pendingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes de firma'**
+  String get pendingTitle;
+
+  /// No description provided for @pendingMine.
+  ///
+  /// In es, this message translates to:
+  /// **'Esperan mi firma'**
+  String get pendingMine;
+
+  /// No description provided for @pendingMineEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No tiene comprobantes por firmar.'**
+  String get pendingMineEmpty;
+
+  /// No description provided for @pendingWarehouses.
+  ///
+  /// In es, this message translates to:
+  /// **'De mis almacenes'**
+  String get pendingWarehouses;
+
+  /// No description provided for @pendingFilterWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Por vencer o vencidos'**
+  String get pendingFilterWarning;
+
+  /// No description provided for @pendingFilterOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencidos'**
+  String get pendingFilterOverdue;
+
+  /// No description provided for @pendingEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay comprobantes pendientes de firma.'**
+  String get pendingEmpty;
+
+  /// No description provided for @pendingLoadMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar más'**
+  String get pendingLoadMore;
+
+  /// No description provided for @pendingRegisteredBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Registró: {name}'**
+  String pendingRegisteredBy(String name);
+
+  /// No description provided for @pendingReceiver.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibe: {name}'**
+  String pendingReceiver(String name);
+
+  /// No description provided for @pendingAge.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Registrado hoy} =1{1 día sin firmar} other{{count} días sin firmar}}'**
+  String pendingAge(int count);
+
+  /// No description provided for @pendingAgeWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Por vencer: 1 día} other{Por vencer: {count} días}}'**
+  String pendingAgeWarning(int count);
+
+  /// No description provided for @pendingAgeOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Vencido: 1 día} other{Vencido: {count} días}}'**
+  String pendingAgeOverdue(int count);
+
+  /// No description provided for @pendingView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver'**
+  String get pendingView;
+
+  /// No description provided for @pendingAssignedBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comprobante espera su firma.} other{{count} comprobantes esperan su firma.}}'**
+  String pendingAssignedBanner(int count);
+
+  /// No description provided for @pendingOverdueBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comprobante lleva {days} días o más sin firmar.} other{{count} comprobantes llevan {days} días o más sin firmar.}}'**
+  String pendingOverdueBanner(int count, int days);
+
+  /// No description provided for @pendingWarningBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comprobante lleva {days} días o más sin firmar.} other{{count} comprobantes llevan {days} días o más sin firmar.}}'**
+  String pendingWarningBanner(int count, int days);
+
+  /// No description provided for @pendingTotalBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 comprobante pendiente de firma.} other{{count} comprobantes pendientes de firma.}}'**
+  String pendingTotalBanner(int count);
+
+  /// No description provided for @pendingOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes de firma: {count}'**
+  String pendingOpen(int count);
+
+  /// No description provided for @pendingOpenOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes de firma: {count}, vencidos: {overdue}'**
+  String pendingOpenOverdue(int count, int overdue);
+
+  /// No description provided for @receptionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Firmar recepción'**
+  String get receptionTitle;
+
+  /// No description provided for @receptionSignAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Firmar recepción'**
+  String get receptionSignAction;
+
+  /// No description provided for @receptionYourSignature.
+  ///
+  /// In es, this message translates to:
+  /// **'Su firma'**
+  String get receptionYourSignature;
+
+  /// No description provided for @receptionSigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Recepción firmada.'**
+  String get receptionSigned;
+
+  /// No description provided for @notificationPendingLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{number} ({type}) en {warehouse}: {days, plural, =1{1 día} other{{days} días}} sin firmar'**
+  String notificationPendingLine(
+    String number,
+    String type,
+    String warehouse,
+    int days,
+  );
 }
 
 class _AppLocalizationsDelegate

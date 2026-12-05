@@ -57,3 +57,25 @@ Map<String, dynamic> _$SensorTrendItemToJson(_SensorTrendItem instance) =>
       'direction': instance.direction,
       'confidence': instance.confidence,
     };
+
+_PendingSignatureItem _$PendingSignatureItemFromJson(
+  Map<String, dynamic> json,
+) => _PendingSignatureItem(
+  documentNumber: json['document_number'] as String? ?? '',
+  typeLabel: json['type_label'] as String? ?? '',
+  warehouseName: json['warehouse_name'] as String? ?? '',
+  daysPending: (json['days_pending'] as num?)?.toInt() ?? 0,
+  createdBy: json['created_by'] as String?,
+  receiverName: json['receiver_name'] as String?,
+);
+
+Map<String, dynamic> _$PendingSignatureItemToJson(
+  _PendingSignatureItem instance,
+) => <String, dynamic>{
+  'document_number': instance.documentNumber,
+  'type_label': instance.typeLabel,
+  'warehouse_name': instance.warehouseName,
+  'days_pending': instance.daysPending,
+  'created_by': instance.createdBy,
+  'receiver_name': instance.receiverName,
+};

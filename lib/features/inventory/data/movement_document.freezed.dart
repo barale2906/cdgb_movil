@@ -882,7 +882,9 @@ as bool,
 /// @nodoc
 mixin _$MovementDocument {
 
- int get id; String get documentNumber; String get documentType;@DocumentStatusConverter() DocumentStatus get status; int? get warehouseId; int? get warehouseToId; String? get warehouseName; String? get warehouseToName; String? get patientDocument; String? get invoiceNumber; String? get reason; String? get movementDate; String? get userName; String? get createdAt; CostCenterRef? get costCenter; List<DocumentSignature> get signatures; List<MovementLine> get movements;
+ int get id; String get documentNumber; String get documentType;@DocumentStatusConverter() DocumentStatus get status; int? get warehouseId; int? get warehouseToId; String? get warehouseName; String? get warehouseToName; String? get patientDocument; String? get invoiceNumber; String? get reason; String? get movementDate; String? get userName; String? get createdAt; CostCenterRef? get costCenter;/// Días sin firmar; `null` si no está pendiente.
+ int? get daysPending;/// `warning` o `overdue` según la antigüedad del pendiente.
+ String? get alertLevel; int? get assignedReceiverId; String? get assignedReceiverName; String? get cancelledAt; String? get cancelledByName; String? get cancelReason; List<DocumentSignature> get signatures; List<MovementLine> get movements;
 /// Create a copy of MovementDocument
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -895,16 +897,16 @@ $MovementDocumentCopyWith<MovementDocument> get copyWith => _$MovementDocumentCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovementDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.documentType, documentType) || other.documentType == documentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.warehouseToId, warehouseToId) || other.warehouseToId == warehouseToId)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.warehouseToName, warehouseToName) || other.warehouseToName == warehouseToName)&&(identical(other.patientDocument, patientDocument) || other.patientDocument == patientDocument)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.costCenter, costCenter) || other.costCenter == costCenter)&&const DeepCollectionEquality().equals(other.signatures, signatures)&&const DeepCollectionEquality().equals(other.movements, movements));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovementDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.documentType, documentType) || other.documentType == documentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.warehouseToId, warehouseToId) || other.warehouseToId == warehouseToId)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.warehouseToName, warehouseToName) || other.warehouseToName == warehouseToName)&&(identical(other.patientDocument, patientDocument) || other.patientDocument == patientDocument)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.costCenter, costCenter) || other.costCenter == costCenter)&&(identical(other.daysPending, daysPending) || other.daysPending == daysPending)&&(identical(other.alertLevel, alertLevel) || other.alertLevel == alertLevel)&&(identical(other.assignedReceiverId, assignedReceiverId) || other.assignedReceiverId == assignedReceiverId)&&(identical(other.assignedReceiverName, assignedReceiverName) || other.assignedReceiverName == assignedReceiverName)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelledByName, cancelledByName) || other.cancelledByName == cancelledByName)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&const DeepCollectionEquality().equals(other.signatures, signatures)&&const DeepCollectionEquality().equals(other.movements, movements));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,documentNumber,documentType,status,warehouseId,warehouseToId,warehouseName,warehouseToName,patientDocument,invoiceNumber,reason,movementDate,userName,createdAt,costCenter,const DeepCollectionEquality().hash(signatures),const DeepCollectionEquality().hash(movements));
+int get hashCode => Object.hashAll([runtimeType,id,documentNumber,documentType,status,warehouseId,warehouseToId,warehouseName,warehouseToName,patientDocument,invoiceNumber,reason,movementDate,userName,createdAt,costCenter,daysPending,alertLevel,assignedReceiverId,assignedReceiverName,cancelledAt,cancelledByName,cancelReason,const DeepCollectionEquality().hash(signatures),const DeepCollectionEquality().hash(movements)]);
 
 @override
 String toString() {
-  return 'MovementDocument(id: $id, documentNumber: $documentNumber, documentType: $documentType, status: $status, warehouseId: $warehouseId, warehouseToId: $warehouseToId, warehouseName: $warehouseName, warehouseToName: $warehouseToName, patientDocument: $patientDocument, invoiceNumber: $invoiceNumber, reason: $reason, movementDate: $movementDate, userName: $userName, createdAt: $createdAt, costCenter: $costCenter, signatures: $signatures, movements: $movements)';
+  return 'MovementDocument(id: $id, documentNumber: $documentNumber, documentType: $documentType, status: $status, warehouseId: $warehouseId, warehouseToId: $warehouseToId, warehouseName: $warehouseName, warehouseToName: $warehouseToName, patientDocument: $patientDocument, invoiceNumber: $invoiceNumber, reason: $reason, movementDate: $movementDate, userName: $userName, createdAt: $createdAt, costCenter: $costCenter, daysPending: $daysPending, alertLevel: $alertLevel, assignedReceiverId: $assignedReceiverId, assignedReceiverName: $assignedReceiverName, cancelledAt: $cancelledAt, cancelledByName: $cancelledByName, cancelReason: $cancelReason, signatures: $signatures, movements: $movements)';
 }
 
 
@@ -915,7 +917,7 @@ abstract mixin class $MovementDocumentCopyWith<$Res>  {
   factory $MovementDocumentCopyWith(MovementDocument value, $Res Function(MovementDocument) _then) = _$MovementDocumentCopyWithImpl;
 @useResult
 $Res call({
- int id, String documentNumber, String documentType,@DocumentStatusConverter() DocumentStatus status, int? warehouseId, int? warehouseToId, String? warehouseName, String? warehouseToName, String? patientDocument, String? invoiceNumber, String? reason, String? movementDate, String? userName, String? createdAt, CostCenterRef? costCenter, List<DocumentSignature> signatures, List<MovementLine> movements
+ int id, String documentNumber, String documentType,@DocumentStatusConverter() DocumentStatus status, int? warehouseId, int? warehouseToId, String? warehouseName, String? warehouseToName, String? patientDocument, String? invoiceNumber, String? reason, String? movementDate, String? userName, String? createdAt, CostCenterRef? costCenter, int? daysPending, String? alertLevel, int? assignedReceiverId, String? assignedReceiverName, String? cancelledAt, String? cancelledByName, String? cancelReason, List<DocumentSignature> signatures, List<MovementLine> movements
 });
 
 
@@ -932,7 +934,7 @@ class _$MovementDocumentCopyWithImpl<$Res>
 
 /// Create a copy of MovementDocument
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? documentNumber = null,Object? documentType = null,Object? status = null,Object? warehouseId = freezed,Object? warehouseToId = freezed,Object? warehouseName = freezed,Object? warehouseToName = freezed,Object? patientDocument = freezed,Object? invoiceNumber = freezed,Object? reason = freezed,Object? movementDate = freezed,Object? userName = freezed,Object? createdAt = freezed,Object? costCenter = freezed,Object? signatures = null,Object? movements = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? documentNumber = null,Object? documentType = null,Object? status = null,Object? warehouseId = freezed,Object? warehouseToId = freezed,Object? warehouseName = freezed,Object? warehouseToName = freezed,Object? patientDocument = freezed,Object? invoiceNumber = freezed,Object? reason = freezed,Object? movementDate = freezed,Object? userName = freezed,Object? createdAt = freezed,Object? costCenter = freezed,Object? daysPending = freezed,Object? alertLevel = freezed,Object? assignedReceiverId = freezed,Object? assignedReceiverName = freezed,Object? cancelledAt = freezed,Object? cancelledByName = freezed,Object? cancelReason = freezed,Object? signatures = null,Object? movements = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,documentNumber: null == documentNumber ? _self.documentNumber : documentNumber // ignore: cast_nullable_to_non_nullable
@@ -949,7 +951,14 @@ as String?,movementDate: freezed == movementDate ? _self.movementDate : movement
 as String?,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,costCenter: freezed == costCenter ? _self.costCenter : costCenter // ignore: cast_nullable_to_non_nullable
-as CostCenterRef?,signatures: null == signatures ? _self.signatures : signatures // ignore: cast_nullable_to_non_nullable
+as CostCenterRef?,daysPending: freezed == daysPending ? _self.daysPending : daysPending // ignore: cast_nullable_to_non_nullable
+as int?,alertLevel: freezed == alertLevel ? _self.alertLevel : alertLevel // ignore: cast_nullable_to_non_nullable
+as String?,assignedReceiverId: freezed == assignedReceiverId ? _self.assignedReceiverId : assignedReceiverId // ignore: cast_nullable_to_non_nullable
+as int?,assignedReceiverName: freezed == assignedReceiverName ? _self.assignedReceiverName : assignedReceiverName // ignore: cast_nullable_to_non_nullable
+as String?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as String?,cancelledByName: freezed == cancelledByName ? _self.cancelledByName : cancelledByName // ignore: cast_nullable_to_non_nullable
+as String?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,signatures: null == signatures ? _self.signatures : signatures // ignore: cast_nullable_to_non_nullable
 as List<DocumentSignature>,movements: null == movements ? _self.movements : movements // ignore: cast_nullable_to_non_nullable
 as List<MovementLine>,
   ));
@@ -1048,10 +1057,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  List<DocumentSignature> signatures,  List<MovementLine> movements)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  int? daysPending,  String? alertLevel,  int? assignedReceiverId,  String? assignedReceiverName,  String? cancelledAt,  String? cancelledByName,  String? cancelReason,  List<DocumentSignature> signatures,  List<MovementLine> movements)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MovementDocument() when $default != null:
-return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.signatures,_that.movements);case _:
+return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.daysPending,_that.alertLevel,_that.assignedReceiverId,_that.assignedReceiverName,_that.cancelledAt,_that.cancelledByName,_that.cancelReason,_that.signatures,_that.movements);case _:
   return orElse();
 
 }
@@ -1069,10 +1078,10 @@ return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  List<DocumentSignature> signatures,  List<MovementLine> movements)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  int? daysPending,  String? alertLevel,  int? assignedReceiverId,  String? assignedReceiverName,  String? cancelledAt,  String? cancelledByName,  String? cancelReason,  List<DocumentSignature> signatures,  List<MovementLine> movements)  $default,) {final _that = this;
 switch (_that) {
 case _MovementDocument():
-return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.signatures,_that.movements);case _:
+return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.daysPending,_that.alertLevel,_that.assignedReceiverId,_that.assignedReceiverName,_that.cancelledAt,_that.cancelledByName,_that.cancelReason,_that.signatures,_that.movements);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1089,10 +1098,10 @@ return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  List<DocumentSignature> signatures,  List<MovementLine> movements)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String documentNumber,  String documentType, @DocumentStatusConverter()  DocumentStatus status,  int? warehouseId,  int? warehouseToId,  String? warehouseName,  String? warehouseToName,  String? patientDocument,  String? invoiceNumber,  String? reason,  String? movementDate,  String? userName,  String? createdAt,  CostCenterRef? costCenter,  int? daysPending,  String? alertLevel,  int? assignedReceiverId,  String? assignedReceiverName,  String? cancelledAt,  String? cancelledByName,  String? cancelReason,  List<DocumentSignature> signatures,  List<MovementLine> movements)?  $default,) {final _that = this;
 switch (_that) {
 case _MovementDocument() when $default != null:
-return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.signatures,_that.movements);case _:
+return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_that.warehouseId,_that.warehouseToId,_that.warehouseName,_that.warehouseToName,_that.patientDocument,_that.invoiceNumber,_that.reason,_that.movementDate,_that.userName,_that.createdAt,_that.costCenter,_that.daysPending,_that.alertLevel,_that.assignedReceiverId,_that.assignedReceiverName,_that.cancelledAt,_that.cancelledByName,_that.cancelReason,_that.signatures,_that.movements);case _:
   return null;
 
 }
@@ -1104,7 +1113,7 @@ return $default(_that.id,_that.documentNumber,_that.documentType,_that.status,_t
 @JsonSerializable()
 
 class _MovementDocument extends MovementDocument {
-  const _MovementDocument({required this.id, required this.documentNumber, required this.documentType, @DocumentStatusConverter() this.status = DocumentStatus.unknown, this.warehouseId, this.warehouseToId, this.warehouseName, this.warehouseToName, this.patientDocument, this.invoiceNumber, this.reason, this.movementDate, this.userName, this.createdAt, this.costCenter, final  List<DocumentSignature> signatures = const [], final  List<MovementLine> movements = const []}): _signatures = signatures,_movements = movements,super._();
+  const _MovementDocument({required this.id, required this.documentNumber, required this.documentType, @DocumentStatusConverter() this.status = DocumentStatus.unknown, this.warehouseId, this.warehouseToId, this.warehouseName, this.warehouseToName, this.patientDocument, this.invoiceNumber, this.reason, this.movementDate, this.userName, this.createdAt, this.costCenter, this.daysPending, this.alertLevel, this.assignedReceiverId, this.assignedReceiverName, this.cancelledAt, this.cancelledByName, this.cancelReason, final  List<DocumentSignature> signatures = const [], final  List<MovementLine> movements = const []}): _signatures = signatures,_movements = movements,super._();
   factory _MovementDocument.fromJson(Map<String, dynamic> json) => _$MovementDocumentFromJson(json);
 
 @override final  int id;
@@ -1122,6 +1131,15 @@ class _MovementDocument extends MovementDocument {
 @override final  String? userName;
 @override final  String? createdAt;
 @override final  CostCenterRef? costCenter;
+/// Días sin firmar; `null` si no está pendiente.
+@override final  int? daysPending;
+/// `warning` o `overdue` según la antigüedad del pendiente.
+@override final  String? alertLevel;
+@override final  int? assignedReceiverId;
+@override final  String? assignedReceiverName;
+@override final  String? cancelledAt;
+@override final  String? cancelledByName;
+@override final  String? cancelReason;
  final  List<DocumentSignature> _signatures;
 @override@JsonKey() List<DocumentSignature> get signatures {
   if (_signatures is EqualUnmodifiableListView) return _signatures;
@@ -1150,16 +1168,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovementDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.documentType, documentType) || other.documentType == documentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.warehouseToId, warehouseToId) || other.warehouseToId == warehouseToId)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.warehouseToName, warehouseToName) || other.warehouseToName == warehouseToName)&&(identical(other.patientDocument, patientDocument) || other.patientDocument == patientDocument)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.costCenter, costCenter) || other.costCenter == costCenter)&&const DeepCollectionEquality().equals(other._signatures, _signatures)&&const DeepCollectionEquality().equals(other._movements, _movements));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovementDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.documentNumber, documentNumber) || other.documentNumber == documentNumber)&&(identical(other.documentType, documentType) || other.documentType == documentType)&&(identical(other.status, status) || other.status == status)&&(identical(other.warehouseId, warehouseId) || other.warehouseId == warehouseId)&&(identical(other.warehouseToId, warehouseToId) || other.warehouseToId == warehouseToId)&&(identical(other.warehouseName, warehouseName) || other.warehouseName == warehouseName)&&(identical(other.warehouseToName, warehouseToName) || other.warehouseToName == warehouseToName)&&(identical(other.patientDocument, patientDocument) || other.patientDocument == patientDocument)&&(identical(other.invoiceNumber, invoiceNumber) || other.invoiceNumber == invoiceNumber)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.movementDate, movementDate) || other.movementDate == movementDate)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.costCenter, costCenter) || other.costCenter == costCenter)&&(identical(other.daysPending, daysPending) || other.daysPending == daysPending)&&(identical(other.alertLevel, alertLevel) || other.alertLevel == alertLevel)&&(identical(other.assignedReceiverId, assignedReceiverId) || other.assignedReceiverId == assignedReceiverId)&&(identical(other.assignedReceiverName, assignedReceiverName) || other.assignedReceiverName == assignedReceiverName)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelledByName, cancelledByName) || other.cancelledByName == cancelledByName)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&const DeepCollectionEquality().equals(other._signatures, _signatures)&&const DeepCollectionEquality().equals(other._movements, _movements));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,documentNumber,documentType,status,warehouseId,warehouseToId,warehouseName,warehouseToName,patientDocument,invoiceNumber,reason,movementDate,userName,createdAt,costCenter,const DeepCollectionEquality().hash(_signatures),const DeepCollectionEquality().hash(_movements));
+int get hashCode => Object.hashAll([runtimeType,id,documentNumber,documentType,status,warehouseId,warehouseToId,warehouseName,warehouseToName,patientDocument,invoiceNumber,reason,movementDate,userName,createdAt,costCenter,daysPending,alertLevel,assignedReceiverId,assignedReceiverName,cancelledAt,cancelledByName,cancelReason,const DeepCollectionEquality().hash(_signatures),const DeepCollectionEquality().hash(_movements)]);
 
 @override
 String toString() {
-  return 'MovementDocument(id: $id, documentNumber: $documentNumber, documentType: $documentType, status: $status, warehouseId: $warehouseId, warehouseToId: $warehouseToId, warehouseName: $warehouseName, warehouseToName: $warehouseToName, patientDocument: $patientDocument, invoiceNumber: $invoiceNumber, reason: $reason, movementDate: $movementDate, userName: $userName, createdAt: $createdAt, costCenter: $costCenter, signatures: $signatures, movements: $movements)';
+  return 'MovementDocument(id: $id, documentNumber: $documentNumber, documentType: $documentType, status: $status, warehouseId: $warehouseId, warehouseToId: $warehouseToId, warehouseName: $warehouseName, warehouseToName: $warehouseToName, patientDocument: $patientDocument, invoiceNumber: $invoiceNumber, reason: $reason, movementDate: $movementDate, userName: $userName, createdAt: $createdAt, costCenter: $costCenter, daysPending: $daysPending, alertLevel: $alertLevel, assignedReceiverId: $assignedReceiverId, assignedReceiverName: $assignedReceiverName, cancelledAt: $cancelledAt, cancelledByName: $cancelledByName, cancelReason: $cancelReason, signatures: $signatures, movements: $movements)';
 }
 
 
@@ -1170,7 +1188,7 @@ abstract mixin class _$MovementDocumentCopyWith<$Res> implements $MovementDocume
   factory _$MovementDocumentCopyWith(_MovementDocument value, $Res Function(_MovementDocument) _then) = __$MovementDocumentCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String documentNumber, String documentType,@DocumentStatusConverter() DocumentStatus status, int? warehouseId, int? warehouseToId, String? warehouseName, String? warehouseToName, String? patientDocument, String? invoiceNumber, String? reason, String? movementDate, String? userName, String? createdAt, CostCenterRef? costCenter, List<DocumentSignature> signatures, List<MovementLine> movements
+ int id, String documentNumber, String documentType,@DocumentStatusConverter() DocumentStatus status, int? warehouseId, int? warehouseToId, String? warehouseName, String? warehouseToName, String? patientDocument, String? invoiceNumber, String? reason, String? movementDate, String? userName, String? createdAt, CostCenterRef? costCenter, int? daysPending, String? alertLevel, int? assignedReceiverId, String? assignedReceiverName, String? cancelledAt, String? cancelledByName, String? cancelReason, List<DocumentSignature> signatures, List<MovementLine> movements
 });
 
 
@@ -1187,7 +1205,7 @@ class __$MovementDocumentCopyWithImpl<$Res>
 
 /// Create a copy of MovementDocument
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? documentNumber = null,Object? documentType = null,Object? status = null,Object? warehouseId = freezed,Object? warehouseToId = freezed,Object? warehouseName = freezed,Object? warehouseToName = freezed,Object? patientDocument = freezed,Object? invoiceNumber = freezed,Object? reason = freezed,Object? movementDate = freezed,Object? userName = freezed,Object? createdAt = freezed,Object? costCenter = freezed,Object? signatures = null,Object? movements = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? documentNumber = null,Object? documentType = null,Object? status = null,Object? warehouseId = freezed,Object? warehouseToId = freezed,Object? warehouseName = freezed,Object? warehouseToName = freezed,Object? patientDocument = freezed,Object? invoiceNumber = freezed,Object? reason = freezed,Object? movementDate = freezed,Object? userName = freezed,Object? createdAt = freezed,Object? costCenter = freezed,Object? daysPending = freezed,Object? alertLevel = freezed,Object? assignedReceiverId = freezed,Object? assignedReceiverName = freezed,Object? cancelledAt = freezed,Object? cancelledByName = freezed,Object? cancelReason = freezed,Object? signatures = null,Object? movements = null,}) {
   return _then(_MovementDocument(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,documentNumber: null == documentNumber ? _self.documentNumber : documentNumber // ignore: cast_nullable_to_non_nullable
@@ -1204,7 +1222,14 @@ as String?,movementDate: freezed == movementDate ? _self.movementDate : movement
 as String?,userName: freezed == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,costCenter: freezed == costCenter ? _self.costCenter : costCenter // ignore: cast_nullable_to_non_nullable
-as CostCenterRef?,signatures: null == signatures ? _self._signatures : signatures // ignore: cast_nullable_to_non_nullable
+as CostCenterRef?,daysPending: freezed == daysPending ? _self.daysPending : daysPending // ignore: cast_nullable_to_non_nullable
+as int?,alertLevel: freezed == alertLevel ? _self.alertLevel : alertLevel // ignore: cast_nullable_to_non_nullable
+as String?,assignedReceiverId: freezed == assignedReceiverId ? _self.assignedReceiverId : assignedReceiverId // ignore: cast_nullable_to_non_nullable
+as int?,assignedReceiverName: freezed == assignedReceiverName ? _self.assignedReceiverName : assignedReceiverName // ignore: cast_nullable_to_non_nullable
+as String?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as String?,cancelledByName: freezed == cancelledByName ? _self.cancelledByName : cancelledByName // ignore: cast_nullable_to_non_nullable
+as String?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,signatures: null == signatures ? _self._signatures : signatures // ignore: cast_nullable_to_non_nullable
 as List<DocumentSignature>,movements: null == movements ? _self._movements : movements // ignore: cast_nullable_to_non_nullable
 as List<MovementLine>,
   ));

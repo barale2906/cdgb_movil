@@ -46,3 +46,19 @@ abstract class SensorTrendItem with _$SensorTrendItem {
   factory SensorTrendItem.fromJson(Map<String, dynamic> json) =>
       _$SensorTrendItemFromJson(json);
 }
+
+/// Comprobante sin firmar dentro de la alerta `pending_signatures`.
+@freezed
+abstract class PendingSignatureItem with _$PendingSignatureItem {
+  const factory PendingSignatureItem({
+    @Default('') String documentNumber,
+    @Default('') String typeLabel,
+    @Default('') String warehouseName,
+    @Default(0) int daysPending,
+    String? createdBy,
+    String? receiverName,
+  }) = _PendingSignatureItem;
+
+  factory PendingSignatureItem.fromJson(Map<String, dynamic> json) =>
+      _$PendingSignatureItemFromJson(json);
+}

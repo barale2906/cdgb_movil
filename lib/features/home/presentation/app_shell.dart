@@ -12,6 +12,7 @@ import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/update/update_widgets.dart';
 import 'package:sga_bojanini/core/widgets/notification_badge.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
+import 'package:sga_bojanini/core/widgets/pending_signatures_alert.dart';
 import 'package:sga_bojanini/core/widgets/warehouse_selector.dart';
 import 'package:sga_bojanini/features/home/presentation/more_page.dart';
 import 'package:sga_bojanini/features/notifications/application/notifications_providers.dart';
@@ -38,6 +39,7 @@ class AppShell extends ConsumerWidget {
         title: Text(_title(l10n)),
         actions: const [
           WarehouseSelector(),
+          PendingSignaturesButton(),
           _NotificationBell(),
           _ProfileAvatar(),
         ],

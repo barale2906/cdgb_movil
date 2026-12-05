@@ -47,6 +47,28 @@ void main() {
     ]);
   });
 
+  test('movimientos sin firmar con antigüedad, autor y receptor', () {
+    final notification = of('pending_signatures', {
+      'total': 1,
+      'items': [
+        {
+          'document_number': 'SAL-000010',
+          'type_label': 'Salida',
+          'warehouse_name': 'Principal',
+          'days_pending': 31,
+          'created_by': 'Autora Prueba',
+          'receiver_name': 'Receptor Prueba',
+        },
+      ],
+    });
+
+    const expected =
+        'SAL-000010 (Salida) en Principal: 31 días sin firmar · '
+        'Registró: Autora Prueba · Recibe: Receptor Prueba';
+
+    expect(lines(notification), [expected]);
+  });
+
   test('sensores con tendencia', () {
     expect(lines(_consolidated()[2]), [
       'Sensor TEMP-01: tendencia ascendente (confianza: high).',
