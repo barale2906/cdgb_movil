@@ -4,6 +4,9 @@ import 'package:sga_bojanini/core/utils/field_validators.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
+/// Mayor volumen que guarda el servidor.
+const _maxVolumeCm3 = 9999999999.99;
+
 /// Volumen de una ubicación y las medidas con las que puede calcularse.
 class VolumeInput {
   VolumeInput(double? volume)
@@ -71,7 +74,7 @@ class VolumeFields extends StatelessWidget {
             labelText: l10n.locationVolume,
             errorText: errorText,
           ),
-          validator: optionalNumber(l10n, min: 0),
+          validator: optionalNumber(l10n, min: 0, max: _maxVolumeCm3),
         ),
       ],
     );

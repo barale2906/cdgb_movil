@@ -15,6 +15,17 @@ class SubmissionState {
     final ValidationException invalid => invalid.firstErrorFor(field),
     _ => null,
   };
+
+  /// Primer mensaje del servidor (422) en cualquier campo que empiece por
+  /// [prefix], p. ej. los de un elemento de una lista (`zones.0.`).
+  String? firstErrorUnder(String prefix) => switch (error) {
+    final ValidationException invalid =>
+      invalid.errors.entries
+          .where((entry) => entry.key.startsWith(prefix))
+          .expand((entry) => entry.value)
+          .firstOrNull,
+    _ => null,
+  };
 }
 
 /// Base de los controladores de formularios: bloquea envíos simultáneos y

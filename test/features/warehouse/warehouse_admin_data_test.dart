@@ -56,6 +56,21 @@ void main() {
       );
     });
 
+    test('el alta con zonas devuelve el almacén creado', () async {
+      adapter.on(
+        'POST',
+        '/warehouses',
+        status: 201,
+        body: fixture('warehouse/warehouse_with_zones_response.json'),
+      );
+
+      final created = await repository.createWarehouse(
+        const WarehouseDraft(name: 'Anexo'),
+      );
+
+      expect((created.id, created.site?.name), (3, 'Anexo'));
+    });
+
     test('usuarios del almacén, con roles', () async {
       adapter.on(
         'GET',
