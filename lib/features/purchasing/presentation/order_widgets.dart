@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/choice_filter_bar.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchasing_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 

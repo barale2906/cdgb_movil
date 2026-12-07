@@ -3428,12 +3428,6 @@ abstract class AppLocalizations {
   /// **'Recepción registrada.'**
   String get orderReceived;
 
-  /// No description provided for @orderReceiveHint.
-  ///
-  /// In es, this message translates to:
-  /// **'Escriba la cantidad que recibe de cada producto. Las líneas sin cantidad se omiten; si recibe menos de lo pedido, la orden queda como recibida parcial.'**
-  String get orderReceiveHint;
-
   /// No description provided for @orderReceiveNothing.
   ///
   /// In es, this message translates to:
@@ -3452,11 +3446,83 @@ abstract class AppLocalizations {
   /// **'No puede recibir más de lo que está pendiente.'**
   String get orderQuantityExceedsPending;
 
-  /// No description provided for @orderNoWarehouse.
+  /// No description provided for @receptionOrder.
   ///
   /// In es, this message translates to:
-  /// **'La orden no tiene almacén de destino; no se pueden elegir ubicaciones.'**
-  String get orderNoWarehouse;
+  /// **'Orden de compra'**
+  String get receptionOrder;
+
+  /// No description provided for @receptionNoOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrada sin orden de compra'**
+  String get receptionNoOrder;
+
+  /// No description provided for @receptionNoPendingOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay órdenes de compra pendientes por recibir.'**
+  String get receptionNoPendingOrders;
+
+  /// No description provided for @receptionOrderLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Para cambiar de orden, quite los productos agregados.'**
+  String get receptionOrderLocked;
+
+  /// No description provided for @receptionItemsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Productos de la orden'**
+  String get receptionItemsTitle;
+
+  /// No description provided for @receptionItemComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Completo en esta entrada.'**
+  String get receptionItemComplete;
+
+  /// No description provided for @receptionOtherProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que agregue con el buscador no se descuenta de la orden.'**
+  String get receptionOtherProducts;
+
+  /// No description provided for @receptionNeedsOrderItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregue al menos un producto de la orden.'**
+  String get receptionNeedsOrderItem;
+
+  /// No description provided for @receptionTimeoutWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'No se recibió respuesta del servidor. Sin salir de esta pantalla ni cambiar los datos, vuelva a pulsar Registrar: la entrada no se duplicará y la orden quedará actualizada.'**
+  String get receptionTimeoutWarning;
+
+  /// No description provided for @receptionFailedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'La orden no se actualizó'**
+  String get receptionFailedTitle;
+
+  /// No description provided for @receptionReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Recepción {code}'**
+  String receptionReason(String code);
+
+  /// No description provided for @receptionDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprobante {number} registrado y orden {code} actualizada.'**
+  String receptionDone(String number, String code);
+
+  /// No description provided for @receptionFailedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El comprobante {number} quedó registrado y el stock ya está cargado, pero no se actualizó la orden {code}. Motivo: {reason}\n\nNo repita la entrada: duplicaría el stock. Informe al administrador.'**
+  String receptionFailedBody(String number, String code, String reason);
 
   /// No description provided for @orderCancel.
   ///

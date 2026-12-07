@@ -50,6 +50,7 @@ class EntryRequest {
   const EntryRequest({
     required this.warehouseId,
     required this.items,
+    this.costCenterId,
     this.invoiceNumber,
     this.entryTemperature,
     this.reason,
@@ -57,12 +58,14 @@ class EntryRequest {
 
   final int warehouseId;
   final List<EntryItem> items;
+  final int? costCenterId;
   final String? invoiceNumber;
   final double? entryTemperature;
   final String? reason;
 
   Map<String, dynamic> toJson() => _clean({
     'warehouse_id': warehouseId,
+    'cost_center_id': costCenterId,
     'invoice_number': invoiceNumber,
     'entry_temperature': entryTemperature,
     'reason': reason,

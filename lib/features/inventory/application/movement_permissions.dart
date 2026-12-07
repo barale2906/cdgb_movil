@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception.dart';
 
 /// Tipos de movimiento que la app puede registrar y su permiso.
 enum MovementKind {
-  entry('movimientos.entrada', Icons.south_west, '/inventory/new/entry'),
+  entry(
+    OrderReception.entryPermission,
+    Icons.south_west,
+    OrderReception.entryPath,
+  ),
   exit('movimientos.salida', Icons.north_east, '/inventory/new/exit'),
   transfer(
     'movimientos.transferir',

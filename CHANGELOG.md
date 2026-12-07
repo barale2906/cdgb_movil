@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.19.1+35] - 2026-12-07
+### Corregido
+- **Recibir una orden de compra ahora sí ingresa la mercancía al inventario.** Antes solo se marcaba la orden como recibida y el stock no subía.
+
+### Añadido
+- **Entrada de inventario**: se puede vincular una orden de compra enviada o parcial; carga el almacén, el motivo, el centro de costo y los productos pendientes.
+- **Entrada de inventario**: campo de centro de costo.
+
+### Cambiado
+- «Recibir mercancía» en la orden de compra abre la entrada de inventario con la orden vinculada y requiere además el permiso de registrar entradas.
+
 ## [1.19.0+34] - 2026-12-07
 ### Añadido
 - **Ficha del activo**: pestaña **Mantenimiento** con los planes, las órdenes y el historial; cada orden se puede iniciar, registrar, reprogramar, cancelar o ver en PDF, según sus permisos. Un activo dado de baja solo se consulta. En los datos se muestra el próximo mantenimiento.

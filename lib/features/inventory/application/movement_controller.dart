@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/network/idempotency.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception_repository.dart';
 import 'package:sga_bojanini/core/signing/pending_signatures.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/inventory/application/inventory_providers.dart';
@@ -7,6 +10,16 @@ import 'package:sga_bojanini/features/inventory/application/pending_providers.da
 import 'package:sga_bojanini/features/inventory/data/inventory_repository.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_document.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
+
+/// Entrada registrada para una orden de compra.
+class OrderEntryResult {
+  const OrderEntryResult(this.document, {this.orderError});
+
+  final MovementDocument document;
+
+  /// Por qué no se actualizó la orden; `null` si quedó actualizada.
+  final ApiException? orderError;
+}
 
 /// Registra movimientos. Un solo envío en vuelo y nunca reintenta solo; cada
 /// envío lleva una clave de idempotencia para no duplicar el comprobante si el
@@ -20,6 +33,35 @@ class MovementController extends SubmissionNotifier {
     request.toJson(),
     (key) => _repository.registerEntry(request, idempotencyKey: key),
   );
+
+  /// Entrada de una orden de compra: carga el stock y luego anota lo recibido
+  /// en la orden. Si esto último falla, la entrada ya quedó registrada y el
+  /// error viaja en el resultado.
+  Future<OrderEntryResult?> entryForOrder(
+    EntryRequest request, {
+    required int orderId,
+    required List<PurchaseReceiveLine> lines,
+  }) async {
+    // Se leen antes de esperar: salir de la pantalla no debe dejar la orden
+    // sin actualizar.
+    final orders = ref.read(orderReceptionRepositoryProvider);
+    final revision = ref.read(purchaseOrdersRevisionProvider.notifier);
+    final repository = _repository;
+    return _send(request.toJson(), (key) async {
+      final document = await repository.registerEntry(
+        request,
+        idempotencyKey: key,
+      );
+      try {
+        await orders.receive(orderId, lines);
+        return OrderEntryResult(document);
+      } on ApiException catch (error) {
+        return OrderEntryResult(document, orderError: error);
+      } finally {
+        revision.bump();
+      }
+    });
+  }
 
   Future<MovementDocument?> exit(ExitRequest request) => _send(
     request.toJson(),

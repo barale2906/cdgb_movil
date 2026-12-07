@@ -3,6 +3,12 @@ import 'package:sga_bojanini/core/signing/signoff.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
 
 void main() {
+  test('EntryRequest envía el centro de costo si se eligió', () {
+    const request = EntryRequest(warehouseId: 1, costCenterId: 3, items: []);
+
+    expect(request.toJson()['cost_center_id'], 3);
+  });
+
   test('EntryRequest omite los campos vacíos y formatea fechas', () {
     final json = EntryRequest(
       warehouseId: 1,

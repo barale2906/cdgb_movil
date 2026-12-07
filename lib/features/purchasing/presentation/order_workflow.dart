@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
@@ -13,7 +14,6 @@ import 'package:sga_bojanini/core/widgets/confirm_dialog.dart';
 import 'package:sga_bojanini/core/widgets/text_prompt_dialog.dart';
 import 'package:sga_bojanini/core/widgets/write_feedback.dart';
 import 'package:sga_bojanini/features/purchasing/application/order_actions.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Muestra el resultado de una acción: confirmación o el error del servidor
@@ -86,8 +86,8 @@ class OrderWorkflowButtons extends ConsumerWidget {
   final String permissionPrefix;
   final NotifierProvider<OrderActions, SubmissionState> actions;
 
-  /// Abre la pantalla de recepción de la orden.
-  final VoidCallback onReceive;
+  /// Abre la recepción de la orden; `null` si el usuario no puede hacerla.
+  final VoidCallback? onReceive;
 
   /// Abre el formulario del borrador para modificarlo.
   final VoidCallback onEdit;
@@ -210,7 +210,7 @@ class OrderWorkflowButtons extends ConsumerWidget {
           onPressed: () =>
               unawaited(run((n) => n.send(orderId), l10n.orderSentMessage)),
         ),
-      if (status.canReceive && can('recibir'))
+      if (status.canReceive && can('recibir') && onReceive != null)
         BojaniButton(
           label: l10n.orderReceive,
           icon: Icons.move_to_inbox_outlined,

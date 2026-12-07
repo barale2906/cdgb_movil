@@ -18,11 +18,12 @@ String writeErrorMessage(
   AppLocalizations l10n,
   ApiException error, {
   required bool isProd,
+  String? timeoutWarning,
 }) => ApiErrorMessage.ofWrite(
   l10n,
   error,
   isProd: isProd,
-  timeoutWarning: l10n.movementTimeoutWarning,
+  timeoutWarning: timeoutWarning ?? l10n.movementTimeoutWarning,
 );
 
 /// Estructura común de los formularios de movimiento: aviso sin conexión,
@@ -34,12 +35,16 @@ class MovementFormShell extends ConsumerWidget {
     required this.onSubmit,
     required this.children,
     super.key,
+    this.timeoutWarning,
   });
 
   final String title;
   final SubmissionState submission;
   final VoidCallback onSubmit;
   final List<Widget> children;
+
+  /// Reemplaza el aviso general cuando no hay respuesta del servidor.
+  final String? timeoutWarning;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,7 +69,12 @@ class MovementFormShell extends ConsumerWidget {
                     if (error != null) ...[
                       const SizedBox(height: AppSpacing.md),
                       AlertBanner(
-                        message: writeErrorMessage(l10n, error, isProd: isProd),
+                        message: writeErrorMessage(
+                          l10n,
+                          error,
+                          isProd: isProd,
+                          timeoutWarning: timeoutWarning,
+                        ),
                         kind: StatusKind.error,
                         icon: Icons.error_outline,
                       ),
