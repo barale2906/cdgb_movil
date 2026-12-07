@@ -212,6 +212,41 @@ class DateField extends StatelessWidget {
   }
 }
 
+/// Hora del día (12 h) con el selector del sistema.
+class TimeField extends StatelessWidget {
+  const TimeField({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  final String label;
+  final TimeOfDay value;
+  final ValueChanged<TimeOfDay> onChanged;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(AppRadius.control),
+    onTap: () async {
+      final picked = await showTimePicker(
+        context: context,
+        initialTime: value,
+      );
+      if (picked != null) onChanged(picked);
+    },
+    child: InputDecorator(
+      decoration: InputDecoration(
+        labelText: label,
+        suffixIcon: const Icon(Icons.schedule),
+      ),
+      child: Text(
+        AppFormat.time(DateTime(2000, 1, 1, value.hour, value.minute)),
+      ),
+    ),
+  );
+}
+
 /// Campo de texto de formulario con límite de largo y teclado opcionales.
 class LabeledTextField extends StatelessWidget {
   const LabeledTextField({

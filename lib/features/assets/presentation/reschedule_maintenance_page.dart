@@ -17,8 +17,7 @@ import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Cambiar la fecha (y, si es correctivo, la falla reportada) de un
-/// mantenimiento programado.
+/// Cambiar la fecha y la falla reportada de un mantenimiento programado.
 class RescheduleMaintenancePage extends ConsumerWidget {
   const RescheduleMaintenancePage({required this.maintenanceId, super.key});
 
@@ -84,7 +83,7 @@ class _FormState extends ConsumerState<_Form> {
         .reschedule(
           widget.item.id,
           _date!,
-          reportedFailure: _isCorrective ? _failure.text : null,
+          reportedFailure: _failure.text,
         );
     if (!mounted) return;
     if (!done) {
@@ -123,20 +122,20 @@ class _FormState extends ConsumerState<_Form> {
                   label: l10n.maintenanceScheduledOn,
                   required: true,
                   value: _date,
-                  firstDate: DateTime.now(),
                   onChanged: (value) => setState(() => _date = value),
                 ),
-                if (_isCorrective) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  LabeledTextField(
-                    label: l10n.maintenanceReportedFailure,
-                    controller: _failure,
-                    maxLines: 3,
-                    validator: (value) => (value ?? '').trim().isEmpty
-                        ? l10n.maintenanceReportedFailureRequired
-                        : null,
-                  ),
-                ],
+                const SizedBox(height: AppSpacing.md),
+                LabeledTextField(
+                  label: _isCorrective
+                      ? l10n.maintenanceReportedFailure
+                      : l10n.maintenanceReportedFailureOptional,
+                  controller: _failure,
+                  maxLines: 3,
+                  validator: (value) =>
+                      _isCorrective && (value ?? '').trim().isEmpty
+                      ? l10n.maintenanceReportedFailureRequired
+                      : null,
+                ),
               ],
             ),
           ),

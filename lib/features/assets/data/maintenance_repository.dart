@@ -7,33 +7,10 @@ import 'package:sga_bojanini/core/network/dio_client.dart';
 import 'package:sga_bojanini/core/signing/signoff.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
+import 'package:sga_bojanini/features/assets/data/maintenance_query.dart';
 import 'package:sga_bojanini/features/assets/data/maintenance_requests.dart';
 
-/// Filtros del listado de mantenimientos.
-@immutable
-class MaintenanceQuery {
-  const MaintenanceQuery({this.status, this.overdue = false, this.search = ''});
-
-  final MaintenanceStatus? status;
-  final bool overdue;
-  final String search;
-
-  Map<String, Object> toParams() => {
-    if (status != null) 'status': status!.value,
-    if (overdue) 'overdue': true,
-    if (search.trim().isNotEmpty) 'search': search.trim(),
-  };
-
-  @override
-  bool operator ==(Object other) =>
-      other is MaintenanceQuery &&
-      other.status == status &&
-      other.overdue == overdue &&
-      other.search == search;
-
-  @override
-  int get hashCode => Object.hash(status, overdue, search);
-}
+export 'package:sga_bojanini/features/assets/data/maintenance_query.dart';
 
 /// Ejecución de un mantenimiento (`POST …/complete`).
 @immutable
@@ -105,17 +82,43 @@ class MaintenanceRepository {
   Future<PagedList<AssetMaintenance>> list(
     MaintenanceQuery query, {
     int page = 1,
+  }) => _page(
+    query.toParams(),
+    page: page,
+    perPage: ApiResponse.defaultPageSize,
+  );
+
+  Future<PagedList<AssetMaintenance>> _page(
+    Map<String, Object> filters, {
+    required int page,
+    required int perPage,
   }) => apiCall(() async {
     final response = await _dio.get<dynamic>(
       '/assets/maintenances',
-      queryParameters: {
-        ...query.toParams(),
-        'page': page,
-        'per_page': ApiResponse.defaultPageSize,
-      },
+      queryParameters: {...filters, 'page': page, 'per_page': perPage},
     );
     return ApiResponse.page(response, AssetMaintenance.fromJson);
   });
+
+  /// Órdenes e historial de un activo, de la más reciente a la más antigua.
+  /// El servidor las entrega de la más antigua a la más reciente, así que se
+  /// recorren todas las páginas para no dejar fuera las últimas.
+  Future<List<AssetMaintenance>> forAsset(int assetId) async {
+    final items = <AssetMaintenance>[];
+    var page = 1;
+    var hasMore = true;
+    while (hasMore) {
+      final result = await _page(
+        {'asset_id': assetId},
+        page: page,
+        perPage: ApiResponse.maxPageSize,
+      );
+      items.addAll(result.items);
+      hasMore = result.meta.hasMore;
+      page++;
+    }
+    return items.reversed.toList();
+  }
 
   Future<AssetMaintenance> get(int id) => apiCall(() async {
     final response = await _dio.get<dynamic>('/assets/maintenances/$id');
@@ -179,6 +182,12 @@ class MaintenanceRepository {
     );
     return MaintenancePlan.fromJson(ApiResponse.object(response));
   });
+
+  /// El servidor lo rechaza (409) si tiene mantenimientos realizados o en
+  /// curso; al eliminarlo cancela su orden pendiente.
+  Future<void> deletePlan(int planId) => apiCall(
+    () => _dio.delete<dynamic>('/assets/maintenance-plans/$planId'),
+  );
 
   Future<AssetMaintenance> start(int id) => _post(id, 'start');
 

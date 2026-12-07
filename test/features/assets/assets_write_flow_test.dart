@@ -49,6 +49,15 @@ void main() {
     await AppHarness.settle(tester);
   }
 
+  Future<void> openMaintenanceTab(
+    WidgetTester tester,
+    List<String> permissions,
+  ) async {
+    await openDetail(tester, permissions);
+    await tester.tap(find.widgetWithText(Tab, 'Mantenimiento'));
+    await AppHarness.settle(tester);
+  }
+
   Future<void> tapAction(WidgetTester tester, String label) async {
     await scrollTo(tester, find.text(label));
     await tester.tap(find.text(label));
@@ -332,7 +341,7 @@ void main() {
     const program = [..._view, 'activos_mantenimientos.programar'];
 
     testWidgets('programa un mantenimiento puntual', (tester) async {
-      await openDetail(tester, program);
+      await openMaintenanceTab(tester, program);
       harness.adapter.on(
         'POST',
         '/assets/7/maintenances',
@@ -359,7 +368,7 @@ void main() {
     });
 
     testWidgets('un correctivo exige describir la falla', (tester) async {
-      await openDetail(tester, program);
+      await openMaintenanceTab(tester, program);
       await tapAction(tester, 'Programar mantenimiento');
       await pickOption(tester, 'Tipo de mantenimiento', 'Correctivo');
       await pickToday(tester, 'Fecha programada');
@@ -380,7 +389,7 @@ void main() {
     testWidgets('sin permiso de programar no hay botón ni agregar plan', (
       tester,
     ) async {
-      await openDetail(tester, _view);
+      await openMaintenanceTab(tester, _view);
       await scrollTo(tester, find.text('Planes de mantenimiento'));
 
       expect(find.text('Programar mantenimiento'), findsNothing);
@@ -393,7 +402,7 @@ void main() {
     const program = [..._view, 'activos_mantenimientos.programar'];
 
     testWidgets('crea un plan con proveedor externo', (tester) async {
-      await openDetail(tester, program);
+      await openMaintenanceTab(tester, program);
       harness.adapter.on(
         'POST',
         '/assets/7/maintenance-plans',
@@ -426,7 +435,7 @@ void main() {
     });
 
     testWidgets('una frecuencia fuera de rango no se envía', (tester) async {
-      await openDetail(tester, program);
+      await openMaintenanceTab(tester, program);
       await tapAction(tester, 'Agregar plan');
       await pickOption(tester, 'Tipo de mantenimiento', 'Preventivo');
       await enterField(tester, 'Cada cuánto', '0');
@@ -444,10 +453,10 @@ void main() {
       );
     });
 
-    testWidgets('editar trae el plan y permite desactivarlo (no eliminarlo)', (
+    testWidgets('editar trae el plan y permite desactivarlo', (
       tester,
     ) async {
-      await openDetail(tester, program);
+      await openMaintenanceTab(tester, program);
       harness.adapter.on(
         'PUT',
         '/assets/maintenance-plans/2',

@@ -556,7 +556,8 @@ as double?,
 /// @nodoc
 mixin _$AssetMaintenance {
 
- int get id; MaintenanceAsset? get asset; int? get planId; String? get maintenanceType;@MaintenanceStatusConverter() MaintenanceStatus get status; bool get isOverdue; String? get scheduledDate; String? get startedAt; String? get performedAt; String? get performedByType; NamedRef? get technician; NamedRef? get supplier; String? get externalTechnicianName; String? get reportedFailure; String? get activitiesPerformed; String? get findings; String? get recommendations; List<ReplacedPart> get partsReplaced;@DoubleConverter() double? get cost; String? get result; String? get cancelReason; int get documentsCount; List<TransferSignature> get signatures; String? get createdAt;
+ int get id; MaintenanceAsset? get asset; int? get planId; String? get maintenanceType;@MaintenanceStatusConverter() MaintenanceStatus get status; bool get isOverdue; String? get scheduledDate; String? get startedAt; String? get performedAt; String? get performedByType; NamedRef? get technician; NamedRef? get supplier; String? get externalTechnicianName; String? get reportedFailure; String? get activitiesPerformed; String? get findings; String? get recommendations; List<ReplacedPart> get partsReplaced;@DoubleConverter() double? get cost; String? get result; NamedRef? get registeredBy; String? get cancelReason; int get documentsCount;/// Soportes adjuntos; solo llegan en el detalle.
+ List<AssetDocument> get documents; List<TransferSignature> get signatures; String? get createdAt;
 /// Create a copy of AssetMaintenance
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -569,16 +570,16 @@ $AssetMaintenanceCopyWith<AssetMaintenance> get copyWith => _$AssetMaintenanceCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetMaintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.asset, asset) || other.asset == asset)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.maintenanceType, maintenanceType) || other.maintenanceType == maintenanceType)&&(identical(other.status, status) || other.status == status)&&(identical(other.isOverdue, isOverdue) || other.isOverdue == isOverdue)&&(identical(other.scheduledDate, scheduledDate) || other.scheduledDate == scheduledDate)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.performedAt, performedAt) || other.performedAt == performedAt)&&(identical(other.performedByType, performedByType) || other.performedByType == performedByType)&&(identical(other.technician, technician) || other.technician == technician)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.externalTechnicianName, externalTechnicianName) || other.externalTechnicianName == externalTechnicianName)&&(identical(other.reportedFailure, reportedFailure) || other.reportedFailure == reportedFailure)&&(identical(other.activitiesPerformed, activitiesPerformed) || other.activitiesPerformed == activitiesPerformed)&&(identical(other.findings, findings) || other.findings == findings)&&(identical(other.recommendations, recommendations) || other.recommendations == recommendations)&&const DeepCollectionEquality().equals(other.partsReplaced, partsReplaced)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.result, result) || other.result == result)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.documentsCount, documentsCount) || other.documentsCount == documentsCount)&&const DeepCollectionEquality().equals(other.signatures, signatures)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AssetMaintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.asset, asset) || other.asset == asset)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.maintenanceType, maintenanceType) || other.maintenanceType == maintenanceType)&&(identical(other.status, status) || other.status == status)&&(identical(other.isOverdue, isOverdue) || other.isOverdue == isOverdue)&&(identical(other.scheduledDate, scheduledDate) || other.scheduledDate == scheduledDate)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.performedAt, performedAt) || other.performedAt == performedAt)&&(identical(other.performedByType, performedByType) || other.performedByType == performedByType)&&(identical(other.technician, technician) || other.technician == technician)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.externalTechnicianName, externalTechnicianName) || other.externalTechnicianName == externalTechnicianName)&&(identical(other.reportedFailure, reportedFailure) || other.reportedFailure == reportedFailure)&&(identical(other.activitiesPerformed, activitiesPerformed) || other.activitiesPerformed == activitiesPerformed)&&(identical(other.findings, findings) || other.findings == findings)&&(identical(other.recommendations, recommendations) || other.recommendations == recommendations)&&const DeepCollectionEquality().equals(other.partsReplaced, partsReplaced)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.result, result) || other.result == result)&&(identical(other.registeredBy, registeredBy) || other.registeredBy == registeredBy)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.documentsCount, documentsCount) || other.documentsCount == documentsCount)&&const DeepCollectionEquality().equals(other.documents, documents)&&const DeepCollectionEquality().equals(other.signatures, signatures)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,asset,planId,maintenanceType,status,isOverdue,scheduledDate,startedAt,performedAt,performedByType,technician,supplier,externalTechnicianName,reportedFailure,activitiesPerformed,findings,recommendations,const DeepCollectionEquality().hash(partsReplaced),cost,result,cancelReason,documentsCount,const DeepCollectionEquality().hash(signatures),createdAt]);
+int get hashCode => Object.hashAll([runtimeType,id,asset,planId,maintenanceType,status,isOverdue,scheduledDate,startedAt,performedAt,performedByType,technician,supplier,externalTechnicianName,reportedFailure,activitiesPerformed,findings,recommendations,const DeepCollectionEquality().hash(partsReplaced),cost,result,registeredBy,cancelReason,documentsCount,const DeepCollectionEquality().hash(documents),const DeepCollectionEquality().hash(signatures),createdAt]);
 
 @override
 String toString() {
-  return 'AssetMaintenance(id: $id, asset: $asset, planId: $planId, maintenanceType: $maintenanceType, status: $status, isOverdue: $isOverdue, scheduledDate: $scheduledDate, startedAt: $startedAt, performedAt: $performedAt, performedByType: $performedByType, technician: $technician, supplier: $supplier, externalTechnicianName: $externalTechnicianName, reportedFailure: $reportedFailure, activitiesPerformed: $activitiesPerformed, findings: $findings, recommendations: $recommendations, partsReplaced: $partsReplaced, cost: $cost, result: $result, cancelReason: $cancelReason, documentsCount: $documentsCount, signatures: $signatures, createdAt: $createdAt)';
+  return 'AssetMaintenance(id: $id, asset: $asset, planId: $planId, maintenanceType: $maintenanceType, status: $status, isOverdue: $isOverdue, scheduledDate: $scheduledDate, startedAt: $startedAt, performedAt: $performedAt, performedByType: $performedByType, technician: $technician, supplier: $supplier, externalTechnicianName: $externalTechnicianName, reportedFailure: $reportedFailure, activitiesPerformed: $activitiesPerformed, findings: $findings, recommendations: $recommendations, partsReplaced: $partsReplaced, cost: $cost, result: $result, registeredBy: $registeredBy, cancelReason: $cancelReason, documentsCount: $documentsCount, documents: $documents, signatures: $signatures, createdAt: $createdAt)';
 }
 
 
@@ -589,11 +590,11 @@ abstract mixin class $AssetMaintenanceCopyWith<$Res>  {
   factory $AssetMaintenanceCopyWith(AssetMaintenance value, $Res Function(AssetMaintenance) _then) = _$AssetMaintenanceCopyWithImpl;
 @useResult
 $Res call({
- int id, MaintenanceAsset? asset, int? planId, String? maintenanceType,@MaintenanceStatusConverter() MaintenanceStatus status, bool isOverdue, String? scheduledDate, String? startedAt, String? performedAt, String? performedByType, NamedRef? technician, NamedRef? supplier, String? externalTechnicianName, String? reportedFailure, String? activitiesPerformed, String? findings, String? recommendations, List<ReplacedPart> partsReplaced,@DoubleConverter() double? cost, String? result, String? cancelReason, int documentsCount, List<TransferSignature> signatures, String? createdAt
+ int id, MaintenanceAsset? asset, int? planId, String? maintenanceType,@MaintenanceStatusConverter() MaintenanceStatus status, bool isOverdue, String? scheduledDate, String? startedAt, String? performedAt, String? performedByType, NamedRef? technician, NamedRef? supplier, String? externalTechnicianName, String? reportedFailure, String? activitiesPerformed, String? findings, String? recommendations, List<ReplacedPart> partsReplaced,@DoubleConverter() double? cost, String? result, NamedRef? registeredBy, String? cancelReason, int documentsCount, List<AssetDocument> documents, List<TransferSignature> signatures, String? createdAt
 });
 
 
-$MaintenanceAssetCopyWith<$Res>? get asset;$NamedRefCopyWith<$Res>? get technician;$NamedRefCopyWith<$Res>? get supplier;
+$MaintenanceAssetCopyWith<$Res>? get asset;$NamedRefCopyWith<$Res>? get technician;$NamedRefCopyWith<$Res>? get supplier;$NamedRefCopyWith<$Res>? get registeredBy;
 
 }
 /// @nodoc
@@ -606,7 +607,7 @@ class _$AssetMaintenanceCopyWithImpl<$Res>
 
 /// Create a copy of AssetMaintenance
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? asset = freezed,Object? planId = freezed,Object? maintenanceType = freezed,Object? status = null,Object? isOverdue = null,Object? scheduledDate = freezed,Object? startedAt = freezed,Object? performedAt = freezed,Object? performedByType = freezed,Object? technician = freezed,Object? supplier = freezed,Object? externalTechnicianName = freezed,Object? reportedFailure = freezed,Object? activitiesPerformed = freezed,Object? findings = freezed,Object? recommendations = freezed,Object? partsReplaced = null,Object? cost = freezed,Object? result = freezed,Object? cancelReason = freezed,Object? documentsCount = null,Object? signatures = null,Object? createdAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? asset = freezed,Object? planId = freezed,Object? maintenanceType = freezed,Object? status = null,Object? isOverdue = null,Object? scheduledDate = freezed,Object? startedAt = freezed,Object? performedAt = freezed,Object? performedByType = freezed,Object? technician = freezed,Object? supplier = freezed,Object? externalTechnicianName = freezed,Object? reportedFailure = freezed,Object? activitiesPerformed = freezed,Object? findings = freezed,Object? recommendations = freezed,Object? partsReplaced = null,Object? cost = freezed,Object? result = freezed,Object? registeredBy = freezed,Object? cancelReason = freezed,Object? documentsCount = null,Object? documents = null,Object? signatures = null,Object? createdAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,asset: freezed == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
@@ -628,9 +629,11 @@ as String?,recommendations: freezed == recommendations ? _self.recommendations :
 as String?,partsReplaced: null == partsReplaced ? _self.partsReplaced : partsReplaced // ignore: cast_nullable_to_non_nullable
 as List<ReplacedPart>,cost: freezed == cost ? _self.cost : cost // ignore: cast_nullable_to_non_nullable
 as double?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
-as String?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,registeredBy: freezed == registeredBy ? _self.registeredBy : registeredBy // ignore: cast_nullable_to_non_nullable
+as NamedRef?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
 as String?,documentsCount: null == documentsCount ? _self.documentsCount : documentsCount // ignore: cast_nullable_to_non_nullable
-as int,signatures: null == signatures ? _self.signatures : signatures // ignore: cast_nullable_to_non_nullable
+as int,documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
+as List<AssetDocument>,signatures: null == signatures ? _self.signatures : signatures // ignore: cast_nullable_to_non_nullable
 as List<TransferSignature>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -670,6 +673,18 @@ $NamedRefCopyWith<$Res>? get supplier {
 
   return $NamedRefCopyWith<$Res>(_self.supplier!, (value) {
     return _then(_self.copyWith(supplier: value));
+  });
+}/// Create a copy of AssetMaintenance
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NamedRefCopyWith<$Res>? get registeredBy {
+    if (_self.registeredBy == null) {
+    return null;
+  }
+
+  return $NamedRefCopyWith<$Res>(_self.registeredBy!, (value) {
+    return _then(_self.copyWith(registeredBy: value));
   });
 }
 }
@@ -753,10 +768,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  String? cancelReason,  int documentsCount,  List<TransferSignature> signatures,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  NamedRef? registeredBy,  String? cancelReason,  int documentsCount,  List<AssetDocument> documents,  List<TransferSignature> signatures,  String? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AssetMaintenance() when $default != null:
-return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.cancelReason,_that.documentsCount,_that.signatures,_that.createdAt);case _:
+return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.registeredBy,_that.cancelReason,_that.documentsCount,_that.documents,_that.signatures,_that.createdAt);case _:
   return orElse();
 
 }
@@ -774,10 +789,10 @@ return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  String? cancelReason,  int documentsCount,  List<TransferSignature> signatures,  String? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  NamedRef? registeredBy,  String? cancelReason,  int documentsCount,  List<AssetDocument> documents,  List<TransferSignature> signatures,  String? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _AssetMaintenance():
-return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.cancelReason,_that.documentsCount,_that.signatures,_that.createdAt);case _:
+return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.registeredBy,_that.cancelReason,_that.documentsCount,_that.documents,_that.signatures,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -794,10 +809,10 @@ return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  String? cancelReason,  int documentsCount,  List<TransferSignature> signatures,  String? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  MaintenanceAsset? asset,  int? planId,  String? maintenanceType, @MaintenanceStatusConverter()  MaintenanceStatus status,  bool isOverdue,  String? scheduledDate,  String? startedAt,  String? performedAt,  String? performedByType,  NamedRef? technician,  NamedRef? supplier,  String? externalTechnicianName,  String? reportedFailure,  String? activitiesPerformed,  String? findings,  String? recommendations,  List<ReplacedPart> partsReplaced, @DoubleConverter()  double? cost,  String? result,  NamedRef? registeredBy,  String? cancelReason,  int documentsCount,  List<AssetDocument> documents,  List<TransferSignature> signatures,  String? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AssetMaintenance() when $default != null:
-return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.cancelReason,_that.documentsCount,_that.signatures,_that.createdAt);case _:
+return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.status,_that.isOverdue,_that.scheduledDate,_that.startedAt,_that.performedAt,_that.performedByType,_that.technician,_that.supplier,_that.externalTechnicianName,_that.reportedFailure,_that.activitiesPerformed,_that.findings,_that.recommendations,_that.partsReplaced,_that.cost,_that.result,_that.registeredBy,_that.cancelReason,_that.documentsCount,_that.documents,_that.signatures,_that.createdAt);case _:
   return null;
 
 }
@@ -809,7 +824,7 @@ return $default(_that.id,_that.asset,_that.planId,_that.maintenanceType,_that.st
 @JsonSerializable()
 
 class _AssetMaintenance extends AssetMaintenance {
-  const _AssetMaintenance({required this.id, this.asset, this.planId, this.maintenanceType, @MaintenanceStatusConverter() this.status = MaintenanceStatus.unknown, this.isOverdue = false, this.scheduledDate, this.startedAt, this.performedAt, this.performedByType, this.technician, this.supplier, this.externalTechnicianName, this.reportedFailure, this.activitiesPerformed, this.findings, this.recommendations, final  List<ReplacedPart> partsReplaced = const [], @DoubleConverter() this.cost, this.result, this.cancelReason, this.documentsCount = 0, final  List<TransferSignature> signatures = const [], this.createdAt}): _partsReplaced = partsReplaced,_signatures = signatures,super._();
+  const _AssetMaintenance({required this.id, this.asset, this.planId, this.maintenanceType, @MaintenanceStatusConverter() this.status = MaintenanceStatus.unknown, this.isOverdue = false, this.scheduledDate, this.startedAt, this.performedAt, this.performedByType, this.technician, this.supplier, this.externalTechnicianName, this.reportedFailure, this.activitiesPerformed, this.findings, this.recommendations, final  List<ReplacedPart> partsReplaced = const [], @DoubleConverter() this.cost, this.result, this.registeredBy, this.cancelReason, this.documentsCount = 0, final  List<AssetDocument> documents = const [], final  List<TransferSignature> signatures = const [], this.createdAt}): _partsReplaced = partsReplaced,_documents = documents,_signatures = signatures,super._();
   factory _AssetMaintenance.fromJson(Map<String, dynamic> json) => _$AssetMaintenanceFromJson(json);
 
 @override final  int id;
@@ -838,8 +853,18 @@ class _AssetMaintenance extends AssetMaintenance {
 
 @override@DoubleConverter() final  double? cost;
 @override final  String? result;
+@override final  NamedRef? registeredBy;
 @override final  String? cancelReason;
 @override@JsonKey() final  int documentsCount;
+/// Soportes adjuntos; solo llegan en el detalle.
+ final  List<AssetDocument> _documents;
+/// Soportes adjuntos; solo llegan en el detalle.
+@override@JsonKey() List<AssetDocument> get documents {
+  if (_documents is EqualUnmodifiableListView) return _documents;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_documents);
+}
+
  final  List<TransferSignature> _signatures;
 @override@JsonKey() List<TransferSignature> get signatures {
   if (_signatures is EqualUnmodifiableListView) return _signatures;
@@ -862,16 +887,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetMaintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.asset, asset) || other.asset == asset)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.maintenanceType, maintenanceType) || other.maintenanceType == maintenanceType)&&(identical(other.status, status) || other.status == status)&&(identical(other.isOverdue, isOverdue) || other.isOverdue == isOverdue)&&(identical(other.scheduledDate, scheduledDate) || other.scheduledDate == scheduledDate)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.performedAt, performedAt) || other.performedAt == performedAt)&&(identical(other.performedByType, performedByType) || other.performedByType == performedByType)&&(identical(other.technician, technician) || other.technician == technician)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.externalTechnicianName, externalTechnicianName) || other.externalTechnicianName == externalTechnicianName)&&(identical(other.reportedFailure, reportedFailure) || other.reportedFailure == reportedFailure)&&(identical(other.activitiesPerformed, activitiesPerformed) || other.activitiesPerformed == activitiesPerformed)&&(identical(other.findings, findings) || other.findings == findings)&&(identical(other.recommendations, recommendations) || other.recommendations == recommendations)&&const DeepCollectionEquality().equals(other._partsReplaced, _partsReplaced)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.result, result) || other.result == result)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.documentsCount, documentsCount) || other.documentsCount == documentsCount)&&const DeepCollectionEquality().equals(other._signatures, _signatures)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AssetMaintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.asset, asset) || other.asset == asset)&&(identical(other.planId, planId) || other.planId == planId)&&(identical(other.maintenanceType, maintenanceType) || other.maintenanceType == maintenanceType)&&(identical(other.status, status) || other.status == status)&&(identical(other.isOverdue, isOverdue) || other.isOverdue == isOverdue)&&(identical(other.scheduledDate, scheduledDate) || other.scheduledDate == scheduledDate)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.performedAt, performedAt) || other.performedAt == performedAt)&&(identical(other.performedByType, performedByType) || other.performedByType == performedByType)&&(identical(other.technician, technician) || other.technician == technician)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&(identical(other.externalTechnicianName, externalTechnicianName) || other.externalTechnicianName == externalTechnicianName)&&(identical(other.reportedFailure, reportedFailure) || other.reportedFailure == reportedFailure)&&(identical(other.activitiesPerformed, activitiesPerformed) || other.activitiesPerformed == activitiesPerformed)&&(identical(other.findings, findings) || other.findings == findings)&&(identical(other.recommendations, recommendations) || other.recommendations == recommendations)&&const DeepCollectionEquality().equals(other._partsReplaced, _partsReplaced)&&(identical(other.cost, cost) || other.cost == cost)&&(identical(other.result, result) || other.result == result)&&(identical(other.registeredBy, registeredBy) || other.registeredBy == registeredBy)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.documentsCount, documentsCount) || other.documentsCount == documentsCount)&&const DeepCollectionEquality().equals(other._documents, _documents)&&const DeepCollectionEquality().equals(other._signatures, _signatures)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,asset,planId,maintenanceType,status,isOverdue,scheduledDate,startedAt,performedAt,performedByType,technician,supplier,externalTechnicianName,reportedFailure,activitiesPerformed,findings,recommendations,const DeepCollectionEquality().hash(_partsReplaced),cost,result,cancelReason,documentsCount,const DeepCollectionEquality().hash(_signatures),createdAt]);
+int get hashCode => Object.hashAll([runtimeType,id,asset,planId,maintenanceType,status,isOverdue,scheduledDate,startedAt,performedAt,performedByType,technician,supplier,externalTechnicianName,reportedFailure,activitiesPerformed,findings,recommendations,const DeepCollectionEquality().hash(_partsReplaced),cost,result,registeredBy,cancelReason,documentsCount,const DeepCollectionEquality().hash(_documents),const DeepCollectionEquality().hash(_signatures),createdAt]);
 
 @override
 String toString() {
-  return 'AssetMaintenance(id: $id, asset: $asset, planId: $planId, maintenanceType: $maintenanceType, status: $status, isOverdue: $isOverdue, scheduledDate: $scheduledDate, startedAt: $startedAt, performedAt: $performedAt, performedByType: $performedByType, technician: $technician, supplier: $supplier, externalTechnicianName: $externalTechnicianName, reportedFailure: $reportedFailure, activitiesPerformed: $activitiesPerformed, findings: $findings, recommendations: $recommendations, partsReplaced: $partsReplaced, cost: $cost, result: $result, cancelReason: $cancelReason, documentsCount: $documentsCount, signatures: $signatures, createdAt: $createdAt)';
+  return 'AssetMaintenance(id: $id, asset: $asset, planId: $planId, maintenanceType: $maintenanceType, status: $status, isOverdue: $isOverdue, scheduledDate: $scheduledDate, startedAt: $startedAt, performedAt: $performedAt, performedByType: $performedByType, technician: $technician, supplier: $supplier, externalTechnicianName: $externalTechnicianName, reportedFailure: $reportedFailure, activitiesPerformed: $activitiesPerformed, findings: $findings, recommendations: $recommendations, partsReplaced: $partsReplaced, cost: $cost, result: $result, registeredBy: $registeredBy, cancelReason: $cancelReason, documentsCount: $documentsCount, documents: $documents, signatures: $signatures, createdAt: $createdAt)';
 }
 
 
@@ -882,11 +907,11 @@ abstract mixin class _$AssetMaintenanceCopyWith<$Res> implements $AssetMaintenan
   factory _$AssetMaintenanceCopyWith(_AssetMaintenance value, $Res Function(_AssetMaintenance) _then) = __$AssetMaintenanceCopyWithImpl;
 @override @useResult
 $Res call({
- int id, MaintenanceAsset? asset, int? planId, String? maintenanceType,@MaintenanceStatusConverter() MaintenanceStatus status, bool isOverdue, String? scheduledDate, String? startedAt, String? performedAt, String? performedByType, NamedRef? technician, NamedRef? supplier, String? externalTechnicianName, String? reportedFailure, String? activitiesPerformed, String? findings, String? recommendations, List<ReplacedPart> partsReplaced,@DoubleConverter() double? cost, String? result, String? cancelReason, int documentsCount, List<TransferSignature> signatures, String? createdAt
+ int id, MaintenanceAsset? asset, int? planId, String? maintenanceType,@MaintenanceStatusConverter() MaintenanceStatus status, bool isOverdue, String? scheduledDate, String? startedAt, String? performedAt, String? performedByType, NamedRef? technician, NamedRef? supplier, String? externalTechnicianName, String? reportedFailure, String? activitiesPerformed, String? findings, String? recommendations, List<ReplacedPart> partsReplaced,@DoubleConverter() double? cost, String? result, NamedRef? registeredBy, String? cancelReason, int documentsCount, List<AssetDocument> documents, List<TransferSignature> signatures, String? createdAt
 });
 
 
-@override $MaintenanceAssetCopyWith<$Res>? get asset;@override $NamedRefCopyWith<$Res>? get technician;@override $NamedRefCopyWith<$Res>? get supplier;
+@override $MaintenanceAssetCopyWith<$Res>? get asset;@override $NamedRefCopyWith<$Res>? get technician;@override $NamedRefCopyWith<$Res>? get supplier;@override $NamedRefCopyWith<$Res>? get registeredBy;
 
 }
 /// @nodoc
@@ -899,7 +924,7 @@ class __$AssetMaintenanceCopyWithImpl<$Res>
 
 /// Create a copy of AssetMaintenance
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? asset = freezed,Object? planId = freezed,Object? maintenanceType = freezed,Object? status = null,Object? isOverdue = null,Object? scheduledDate = freezed,Object? startedAt = freezed,Object? performedAt = freezed,Object? performedByType = freezed,Object? technician = freezed,Object? supplier = freezed,Object? externalTechnicianName = freezed,Object? reportedFailure = freezed,Object? activitiesPerformed = freezed,Object? findings = freezed,Object? recommendations = freezed,Object? partsReplaced = null,Object? cost = freezed,Object? result = freezed,Object? cancelReason = freezed,Object? documentsCount = null,Object? signatures = null,Object? createdAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? asset = freezed,Object? planId = freezed,Object? maintenanceType = freezed,Object? status = null,Object? isOverdue = null,Object? scheduledDate = freezed,Object? startedAt = freezed,Object? performedAt = freezed,Object? performedByType = freezed,Object? technician = freezed,Object? supplier = freezed,Object? externalTechnicianName = freezed,Object? reportedFailure = freezed,Object? activitiesPerformed = freezed,Object? findings = freezed,Object? recommendations = freezed,Object? partsReplaced = null,Object? cost = freezed,Object? result = freezed,Object? registeredBy = freezed,Object? cancelReason = freezed,Object? documentsCount = null,Object? documents = null,Object? signatures = null,Object? createdAt = freezed,}) {
   return _then(_AssetMaintenance(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,asset: freezed == asset ? _self.asset : asset // ignore: cast_nullable_to_non_nullable
@@ -921,9 +946,11 @@ as String?,recommendations: freezed == recommendations ? _self.recommendations :
 as String?,partsReplaced: null == partsReplaced ? _self._partsReplaced : partsReplaced // ignore: cast_nullable_to_non_nullable
 as List<ReplacedPart>,cost: freezed == cost ? _self.cost : cost // ignore: cast_nullable_to_non_nullable
 as double?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
-as String?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,registeredBy: freezed == registeredBy ? _self.registeredBy : registeredBy // ignore: cast_nullable_to_non_nullable
+as NamedRef?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
 as String?,documentsCount: null == documentsCount ? _self.documentsCount : documentsCount // ignore: cast_nullable_to_non_nullable
-as int,signatures: null == signatures ? _self._signatures : signatures // ignore: cast_nullable_to_non_nullable
+as int,documents: null == documents ? _self._documents : documents // ignore: cast_nullable_to_non_nullable
+as List<AssetDocument>,signatures: null == signatures ? _self._signatures : signatures // ignore: cast_nullable_to_non_nullable
 as List<TransferSignature>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -964,6 +991,18 @@ $NamedRefCopyWith<$Res>? get supplier {
 
   return $NamedRefCopyWith<$Res>(_self.supplier!, (value) {
     return _then(_self.copyWith(supplier: value));
+  });
+}/// Create a copy of AssetMaintenance
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NamedRefCopyWith<$Res>? get registeredBy {
+    if (_self.registeredBy == null) {
+    return null;
+  }
+
+  return $NamedRefCopyWith<$Res>(_self.registeredBy!, (value) {
+    return _then(_self.copyWith(registeredBy: value));
   });
 }
 }

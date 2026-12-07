@@ -28,17 +28,27 @@ class DocumentUploadPage extends ConsumerWidget {
     required this.assetId,
     required this.file,
     super.key,
+    this.maintenanceId,
   });
 
   final int assetId;
   final PickedFile file;
+
+  /// Si se indica, el documento queda como soporte de ese mantenimiento.
+  final int? maintenanceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final filters = ref.watch(assetFiltersProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.assetDocumentAdd)),
+      appBar: AppBar(
+        title: Text(
+          maintenanceId == null
+              ? l10n.assetDocumentAdd
+              : l10n.maintenanceSupportAdd,
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -54,6 +64,7 @@ class DocumentUploadPage extends ConsumerWidget {
                   assetId: assetId,
                   file: file,
                   types: data.documentTypes,
+                  maintenanceId: maintenanceId,
                 ),
               ),
             ),
@@ -69,11 +80,13 @@ class _Form extends ConsumerStatefulWidget {
     required this.assetId,
     required this.file,
     required this.types,
+    this.maintenanceId,
   });
 
   final int assetId;
   final PickedFile file;
   final List<CatalogOption> types;
+  final int? maintenanceId;
 
   @override
   ConsumerState<_Form> createState() => _FormState();
@@ -82,9 +95,19 @@ class _Form extends ConsumerStatefulWidget {
 class _FormState extends ConsumerState<_Form> {
   final _formKey = GlobalKey<FormState>();
   late final _title = TextEditingController(text: _suggestedTitle);
-  CatalogOption? _type;
+  late CatalogOption? _type = _suggestedType;
   DateTime? _issued;
   DateTime? _expires;
+
+  bool get _isImage =>
+      widget.file.name.toLowerCase().contains(RegExp(r'\.(jpe?g|png)$'));
+
+  /// Un soporte suele ser una foto o el reporte del servicio.
+  CatalogOption? get _suggestedType {
+    if (widget.maintenanceId == null) return null;
+    final value = _isImage ? 'photo' : 'service_report';
+    return widget.types.where((t) => t.value == value).firstOrNull;
+  }
 
   String get _suggestedTitle {
     final name = widget.file.name;
@@ -113,6 +136,7 @@ class _FormState extends ConsumerState<_Form> {
           title: _title.text,
           issuedAt: _iso(_issued),
           expiresAt: _iso(_expires),
+          maintenanceId: widget.maintenanceId,
         );
     if (done && mounted) {
       AppSnackbar.show(context, l10n.assetDocumentUploaded);
@@ -128,9 +152,6 @@ class _FormState extends ConsumerState<_Form> {
     final error = submission.error;
     String? required(Object? value) =>
         value == null || value == '' ? l10n.validationRequired : null;
-    final isImage = widget.file.name.toLowerCase().contains(
-      RegExp(r'\.(jpe?g|png)$'),
-    );
 
     return Form(
       key: _formKey,
@@ -140,7 +161,7 @@ class _FormState extends ConsumerState<_Form> {
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.md),
               children: [
-                if (isImage)
+                if (_isImage)
                   Image.memory(
                     widget.file.bytes,
                     height: 180,

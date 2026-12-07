@@ -3804,7 +3804,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planActiveHelp =>
-      'Un plan inactivo deja de generar mantenimientos; no se elimina.';
+      'Un plan inactivo deja de generar mantenimientos.';
 
   @override
   String get planCorrectiveNotPlannable =>
@@ -5920,5 +5920,118 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 día',
     );
     return '$number ($type) en $warehouse: $_temp0 sin firmar';
+  }
+
+  @override
+  String get assetTabMaintenance => 'Mantenimiento';
+
+  @override
+  String get assetNextMaintenance => 'Próximo mantenimiento';
+
+  @override
+  String get assetNextMaintenanceNone => 'Sin programar';
+
+  @override
+  String get maintenanceOrdersTitle => 'Órdenes e historial';
+
+  @override
+  String get maintenanceOrdersEmpty =>
+      'Este activo no tiene órdenes de mantenimiento.';
+
+  @override
+  String get maintenanceOrigin => 'Origen';
+
+  @override
+  String get maintenanceOriginPlan => 'Plan';
+
+  @override
+  String get maintenanceOriginOneOff => 'Puntual';
+
+  @override
+  String get maintenanceActionsMenu => 'Acciones del mantenimiento';
+
+  @override
+  String get maintenanceRegisteredBy => 'Registrado por';
+
+  @override
+  String get maintenancePerformedByType => 'Tipo de ejecutor';
+
+  @override
+  String get maintenanceSupports => 'Soportes';
+
+  @override
+  String get maintenanceSupportsEmpty => 'Sin soportes adjuntos.';
+
+  @override
+  String get maintenanceSupportAdd => 'Agregar soporte';
+
+  @override
+  String get maintenanceSupportTag => 'Soporte de mantenimiento';
+
+  @override
+  String get maintenancePerformedTime => 'Hora de ejecución';
+
+  @override
+  String get maintenanceFutureTime =>
+      'La fecha y la hora de ejecución no pueden ser futuras.';
+
+  @override
+  String get maintenanceReportedFailureOptional => 'Falla reportada (opcional)';
+
+  @override
+  String get maintenanceFilters => 'Filtros';
+
+  @override
+  String get maintenanceFiltersApply => 'Aplicar filtros';
+
+  @override
+  String get maintenanceFiltersClear => 'Quitar filtros';
+
+  @override
+  String get maintenanceFilterAssetType => 'Equipos';
+
+  @override
+  String get maintenanceFilterAny => 'Todos';
+
+  @override
+  String get maintenanceAllDates => 'Todas las fechas';
+
+  @override
+  String get maintenancePreviousMonth => 'Mes anterior';
+
+  @override
+  String get maintenanceNextMonth => 'Mes siguiente';
+
+  @override
+  String get planDelete => 'Eliminar plan';
+
+  @override
+  String get planDeleted => 'Plan eliminado.';
+
+  @override
+  String get planPerformerPending => 'Por asignar';
+
+  @override
+  String get plansEmpty => 'Sin planes. Cree uno para generar el cronograma.';
+
+  @override
+  String maintenancePerformedOn(String date) {
+    return 'Ejecutado el $date';
+  }
+
+  @override
+  String maintenanceSupportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count soportes',
+      one: '1 soporte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planDeleteBody(String type) {
+    return '¿Eliminar el plan $type? Se cancela su orden programada.';
   }
 }

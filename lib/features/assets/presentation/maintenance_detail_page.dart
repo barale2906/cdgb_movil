@@ -1,27 +1,22 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
-import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
-import 'package:sga_bojanini/core/widgets/bojani_button.dart';
-import 'package:sga_bojanini/core/widgets/confirm_dialog.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
 import 'package:sga_bojanini/core/widgets/info_row.dart';
 import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
-import 'package:sga_bojanini/core/widgets/text_prompt_dialog.dart';
-import 'package:sga_bojanini/core/widgets/write_feedback.dart';
 import 'package:sga_bojanini/features/assets/application/maintenance_providers.dart';
 import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
+import 'package:sga_bojanini/features/assets/data/maintenance_requests.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_signatures_section.dart';
+import 'package:sga_bojanini/features/assets/presentation/maintenance_detail_actions.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_labels.dart';
+import 'package:sga_bojanini/features/assets/presentation/maintenance_supports_section.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Mantenimiento: datos, ejecución y acciones (iniciar, completar, cancelar,
-/// reporte).
+/// Mantenimiento: datos, ejecución, firmas, soportes y acciones.
 class MaintenanceDetailPage extends ConsumerWidget {
   const MaintenanceDetailPage({required this.maintenanceId, super.key});
 
@@ -69,11 +64,8 @@ class _Content extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final permissions = ref.watch(permissionServiceProvider);
-    final canExecute = permissions.can('activos_mantenimientos.ejecutar');
-    final canCancel = permissions.can('activos_mantenimientos.cancelar');
-    final canReschedule = permissions.can('activos_mantenimientos.programar');
-    final busy = ref.watch(maintenanceActionsProvider).isSubmitting;
+    // Mantiene vivo el controlador mientras el servidor responde.
+    ref.watch(maintenanceActionsProvider);
     String? date(String? raw) => raw == null ? null : AppFormat.date(raw);
     String? dateTime(String? raw) =>
         raw == null ? null : AppFormat.dateTime(raw);
@@ -107,6 +99,12 @@ class _Content extends ConsumerWidget {
           ),
         const SizedBox(height: AppSpacing.sm),
         InfoRow(
+          label: l10n.maintenanceOrigin,
+          value: item.planId == null
+              ? l10n.maintenanceOriginOneOff
+              : l10n.maintenanceOriginPlan,
+        ),
+        InfoRow(
           label: l10n.maintenanceScheduledDate,
           value: date(item.scheduledDate),
         ),
@@ -121,6 +119,14 @@ class _Content extends ConsumerWidget {
         InfoRow(
           label: l10n.maintenanceReportedFailure,
           value: item.reportedFailure,
+        ),
+        InfoRow(
+          label: l10n.maintenancePerformedByType,
+          value: item.performedByType == null
+              ? null
+              : Performer.parse(item.performedByType) == Performer.external
+              ? l10n.maintenanceExternal
+              : l10n.maintenanceInternal,
         ),
         InfoRow(
           label: l10n.maintenanceTechnician,
@@ -146,6 +152,10 @@ class _Content extends ConsumerWidget {
           label: l10n.maintenanceCost,
           value: item.cost == null ? null : AppFormat.cop(item.cost!),
         ),
+        InfoRow(
+          label: l10n.maintenanceRegisteredBy,
+          value: item.registeredBy?.name,
+        ),
         InfoRow(label: l10n.transferCancelReason, value: item.cancelReason),
         if (item.partsReplaced.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -164,104 +174,11 @@ class _Content extends ConsumerWidget {
               ),
             ),
         ],
+        AssetSignaturesSection(item.signatures),
+        MaintenanceSupportsSection(item: item),
         const SizedBox(height: AppSpacing.lg),
-        if (item.canStart && canExecute) ...[
-          BojaniButton(
-            label: l10n.maintenanceStart,
-            icon: Icons.play_arrow,
-            isLoading: busy,
-            onPressed: () => unawaited(_start(context, ref)),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-        if (item.canComplete && canExecute) ...[
-          BojaniButton(
-            label: l10n.maintenanceComplete,
-            icon: Icons.task_alt,
-            onPressed: busy
-                ? null
-                : () => context.push('/maintenance/${item.id}/complete'),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-        if (item.canStart && canReschedule) ...[
-          BojaniButton(
-            label: l10n.maintenanceRescheduleAction,
-            icon: Icons.event_repeat_outlined,
-            kind: BojaniButtonKind.secondary,
-            onPressed: busy
-                ? null
-                : () => context.push('/maintenance/${item.id}/reschedule'),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
-        BojaniButton(
-          label: l10n.maintenanceReport,
-          icon: Icons.picture_as_pdf_outlined,
-          kind: BojaniButtonKind.secondary,
-          onPressed: () => context.push('/maintenance/${item.id}/report'),
-        ),
-        if (item.canCancel && canCancel) ...[
-          const SizedBox(height: AppSpacing.sm),
-          BojaniButton(
-            label: l10n.maintenanceCancel,
-            icon: Icons.delete_outline,
-            kind: BojaniButtonKind.tertiary,
-            onPressed: busy ? null : () => unawaited(_cancel(context, ref)),
-          ),
-        ],
+        MaintenanceDetailActions(item: item),
       ],
-    );
-  }
-
-  Future<void> _start(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await ConfirmDialog.show(
-      context,
-      title: l10n.maintenanceStartTitle,
-      message: l10n.maintenanceStartBody,
-      confirmLabel: l10n.maintenanceStart,
-    );
-    if (!confirmed || !context.mounted) return;
-    final done = await ref
-        .read(maintenanceActionsProvider.notifier)
-        .start(item.id);
-    if (context.mounted) _report(context, ref, done, l10n.maintenanceStarted);
-  }
-
-  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final reason = await promptText(
-      context,
-      title: l10n.maintenanceCancelTitle,
-      confirmLabel: l10n.maintenanceCancel,
-      fieldLabel: l10n.transferCancelReason,
-      destructive: true,
-      required: true,
-    );
-    if (reason == null || !context.mounted) return;
-    final done = await ref
-        .read(maintenanceActionsProvider.notifier)
-        .cancel(item.id, reason);
-    if (context.mounted) _report(context, ref, done, l10n.maintenanceCancelled);
-  }
-
-  void _report(
-    BuildContext context,
-    WidgetRef ref,
-    bool done,
-    String successMessage,
-  ) {
-    final l10n = AppLocalizations.of(context);
-    if (done) {
-      AppSnackbar.show(context, successMessage);
-      return;
-    }
-    showWriteError(
-      context,
-      ref,
-      error: ref.read(maintenanceActionsProvider).error,
-      timeoutWarning: l10n.maintenanceTimeoutWarning,
     );
   }
 }

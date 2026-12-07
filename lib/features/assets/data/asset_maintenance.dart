@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:sga_bojanini/core/models/named_ref.dart';
 import 'package:sga_bojanini/core/utils/json_converters.dart';
+import 'package:sga_bojanini/features/assets/data/asset_document.dart';
 import 'package:sga_bojanini/features/assets/data/asset_transfer.dart';
 
 part 'asset_maintenance.freezed.dart';
@@ -124,8 +125,12 @@ abstract class AssetMaintenance with _$AssetMaintenance {
     @Default([]) List<ReplacedPart> partsReplaced,
     @DoubleConverter() double? cost,
     String? result,
+    NamedRef? registeredBy,
     String? cancelReason,
     @Default(0) int documentsCount,
+
+    /// Soportes adjuntos; solo llegan en el detalle.
+    @Default([]) List<AssetDocument> documents,
     @Default([]) List<TransferSignature> signatures,
     String? createdAt,
   }) = _AssetMaintenance;
@@ -139,16 +144,29 @@ abstract class AssetMaintenance with _$AssetMaintenance {
 
   MaintenanceResult get resultType => MaintenanceResult.parse(result);
 
+  /// Quién lo ejecuta o ejecutó: el técnico propio, o el proveedor con el
+  /// nombre de su técnico.
+  String? get responsibleName {
+    if (externalTechnicianName == null) {
+      return technician?.name ?? supplier?.name;
+    }
+    return [?supplier?.name, externalTechnicianName!].join(' — ');
+  }
+
   bool get canStart => status == MaintenanceStatus.scheduled;
 
-  bool get canComplete => status == MaintenanceStatus.inProgress;
+  /// Se puede registrar la ejecución sin haberlo iniciado.
+  bool get canComplete => isOpen;
 
-  bool get canCancel =>
+  bool get canCancel => isOpen;
+
+  /// Aún sin ejecutar ni cancelar.
+  bool get isOpen =>
       status == MaintenanceStatus.scheduled ||
       status == MaintenanceStatus.inProgress;
 }
 
-/// Plan de mantenimiento periódico de un activo (solo consulta en la app).
+/// Plan de mantenimiento periódico de un activo.
 @freezed
 abstract class MaintenancePlan with _$MaintenancePlan {
   const factory MaintenancePlan({

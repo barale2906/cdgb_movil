@@ -1,0 +1,154 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/clock/clock.dart';
+import 'package:sga_bojanini/core/config/app_environment.dart';
+import 'package:sga_bojanini/core/config/app_environment_provider.dart';
+import 'package:sga_bojanini/core/network/api_exception.dart';
+import 'package:sga_bojanini/core/theme/app_tokens.dart';
+import 'package:sga_bojanini/core/utils/file_sharer.dart';
+import 'package:sga_bojanini/core/utils/formatters.dart';
+import 'package:sga_bojanini/core/widgets/api_error_message.dart';
+import 'package:sga_bojanini/core/widgets/app_snackbar.dart';
+import 'package:sga_bojanini/core/widgets/confirm_dialog.dart';
+import 'package:sga_bojanini/core/widgets/status_chip.dart';
+import 'package:sga_bojanini/core/widgets/write_feedback.dart';
+import 'package:sga_bojanini/features/assets/application/documents_providers.dart';
+import 'package:sga_bojanini/features/assets/data/asset_document.dart';
+import 'package:sga_bojanini/features/assets/data/documents_repository.dart';
+import 'package:sga_bojanini/l10n/app_localizations.dart';
+
+/// Documento de un activo: se abre o comparte al tocarlo y se elimina según
+/// permisos.
+class AssetDocumentTile extends ConsumerWidget {
+  const AssetDocumentTile({
+    required this.assetId,
+    required this.document,
+    super.key,
+    this.showMaintenanceTag = false,
+  });
+
+  final int assetId;
+  final AssetDocument document;
+
+  /// Marca los soportes de un mantenimiento entre los demás documentos.
+  final bool showMaintenanceTag;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final canDelete = ref
+        .watch(permissionServiceProvider)
+        .can('activos_documentos.eliminar');
+    // Mantiene vivo el controlador mientras dura la eliminación.
+    ref.watch(documentActionsProvider);
+    final expired = document.isExpiredAt(ref.read(clockProvider)());
+    return Card(
+      child: ListTile(
+        minTileHeight: AppSizes.minTouchTarget,
+        leading: Icon(
+          document.isImage
+              ? Icons.image_outlined
+              : Icons.picture_as_pdf_outlined,
+        ),
+        title: Text(document.title ?? document.originalName ?? ''),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              [
+                document.documentTypeLabel,
+                if (document.size != null) _size(document.size!),
+              ].nonNulls.join(' · '),
+            ),
+            if (showMaintenanceTag && document.maintenanceId != null)
+              Text(l10n.maintenanceSupportTag),
+            if (document.expiresAt != null)
+              Text(
+                l10n.assetDocumentExpires(AppFormat.date(document.expiresAt!)),
+              ),
+            if (expired) ...[
+              const SizedBox(height: AppSpacing.xs),
+              StatusChip(
+                label: l10n.assetDocumentExpired,
+                kind: StatusKind.error,
+                icon: Icons.event_busy,
+              ),
+            ],
+          ],
+        ),
+        trailing: canDelete
+            ? IconButton(
+                tooltip: l10n.assetDocumentDelete,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => unawaited(_delete(context, ref)),
+              )
+            : null,
+        onTap: () => unawaited(_share(context, ref)),
+      ),
+    );
+  }
+
+  static String _size(int bytes) => bytes >= 1024 * 1024
+      ? '${AppFormat.decimal(bytes / (1024 * 1024), maxDecimals: 1)} MB'
+      : '${AppFormat.decimal(bytes / 1024, maxDecimals: 0)} KB';
+
+  Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final bytes = await ref
+          .read(documentsRepositoryProvider)
+          .download(document.id);
+      await ref.read(fileSharerProvider)(
+        bytes,
+        document.originalName ?? 'documento-${document.id}',
+      );
+    } on ApiException catch (error) {
+      if (!context.mounted) return;
+      _error(
+        context,
+        ApiErrorMessage.of(
+          l10n,
+          error,
+          isProd: ref.read(appEnvironmentProvider).env == AppEnv.prod,
+        ),
+      );
+    } on Object {
+      if (context.mounted) _error(context, l10n.errorGeneric);
+    }
+  }
+
+  void _error(BuildContext context, String message) => AppSnackbar.show(
+    context,
+    message,
+    kind: AppSnackbarKind.error,
+    closeLabel: AppLocalizations.of(context).actionClose,
+  );
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await ConfirmDialog.show(
+      context,
+      title: l10n.assetDocumentDelete,
+      message: l10n.assetDocumentDeleteBody,
+      confirmLabel: l10n.assetDocumentDelete,
+      destructive: true,
+    );
+    if (!confirmed || !context.mounted) return;
+    final done = await ref
+        .read(documentActionsProvider.notifier)
+        .delete(assetId, document.id);
+    if (!context.mounted) return;
+    if (done) {
+      AppSnackbar.show(context, l10n.assetDocumentDeleted);
+      return;
+    }
+    showWriteError(
+      context,
+      ref,
+      error: ref.read(documentActionsProvider).error,
+      timeoutWarning: l10n.assetDocumentTimeoutWarning,
+    );
+  }
+}

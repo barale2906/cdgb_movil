@@ -35,6 +35,7 @@ class DocumentsRepository {
     required String title,
     String? issuedAt,
     String? expiresAt,
+    int? maintenanceId,
   }) => apiCall(() async {
     final response = await _dio.post<dynamic>(
       '/assets/$assetId/documents',
@@ -44,6 +45,7 @@ class DocumentsRepository {
         'title': title.trim(),
         'issued_at': ?issuedAt,
         'expires_at': ?expiresAt,
+        'maintenance_id': ?maintenanceId,
       }),
     );
     return AssetDocument.fromJson(ApiResponse.object(response));

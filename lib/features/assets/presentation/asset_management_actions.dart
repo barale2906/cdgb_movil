@@ -13,9 +13,8 @@ import 'package:sga_bojanini/features/assets/application/assets_providers.dart';
 import 'package:sga_bojanini/features/assets/data/asset.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
-/// Acciones de escritura de la ficha: editar datos y hoja de vida técnica,
-/// programar mantenimientos y eliminar un activo registrado por error. Cada
-/// una exige su propio permiso.
+/// Acciones de escritura de la ficha: editar datos y hoja de vida técnica y
+/// eliminar un activo registrado por error. Cada una exige su propio permiso.
 class AssetManagementActions extends ConsumerWidget {
   const AssetManagementActions({required this.asset, super.key});
 
@@ -27,10 +26,6 @@ class AssetManagementActions extends ConsumerWidget {
     final permissions = ref.watch(permissionServiceProvider);
     final busy = ref.watch(assetFormControllerProvider).isSubmitting;
     final canEdit = permissions.can('activos.editar') && !asset.isRetired;
-    final canSchedule =
-        permissions.can('activos_mantenimientos.programar') &&
-        asset.requiresMaintenance &&
-        !asset.isRetired;
     final canDelete = permissions.can('activos.eliminar');
 
     Widget action(
@@ -63,13 +58,6 @@ class AssetManagementActions extends ConsumerWidget {
             () => unawaited(
               context.push('/assets/${asset.id}/technical-profile'),
             ),
-          ),
-        if (canSchedule)
-          action(
-            l10n.maintenanceScheduleAction,
-            Icons.event_available_outlined,
-            () =>
-                unawaited(context.push('/assets/${asset.id}/maintenance/new')),
           ),
         if (canDelete)
           action(
