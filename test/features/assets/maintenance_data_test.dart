@@ -19,13 +19,13 @@ List<AssetMaintenance> _items() =>
 
 void main() {
   group('AssetMaintenance (contrato)', () {
-    test('programado y vencido: se puede iniciar y cancelar, no completar', () {
+    test('programado y vencido: se puede iniciar, completar y cancelar', () {
       final item = _items().first;
       expect(item.status, MaintenanceStatus.scheduled);
       expect(item.isOverdue, isTrue);
       expect(item.type, MaintenanceType.preventive);
       expect(item.canStart, isTrue);
-      expect(item.canComplete, isFalse);
+      expect(item.canComplete, isTrue);
       expect(item.canCancel, isTrue);
       expect(item.asset?.location, 'Sede Principal · Urgencias · Sala 1');
     });

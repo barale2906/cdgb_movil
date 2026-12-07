@@ -16,6 +16,7 @@ import 'package:sga_bojanini/core/widgets/text_prompt_dialog.dart';
 import 'package:sga_bojanini/core/widgets/write_feedback.dart';
 import 'package:sga_bojanini/features/assets/application/transfers_providers.dart';
 import 'package:sga_bojanini/features/assets/data/asset_transfer.dart';
+import 'package:sga_bojanini/features/assets/presentation/asset_signatures_section.dart';
 import 'package:sga_bojanini/features/assets/presentation/transfer_labels.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
@@ -137,28 +138,7 @@ class _Content extends ConsumerWidget {
               : AppFormat.dateTime(transfer.confirmedAt),
         ),
         InfoRow(label: l10n.transferCancelReason, value: transfer.cancelReason),
-        if (transfer.signatures.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Text(l10n.documentSignatures, style: textTheme.titleSmall),
-          const SizedBox(height: AppSpacing.sm),
-          for (final signature in transfer.signatures)
-            Card(
-              child: ListTile(
-                title: Text(
-                  '${_roleLabel(l10n, signature.role)}: '
-                  '${signature.signerName ?? l10n.notAvailable}',
-                ),
-                subtitle: Text(
-                  [
-                    if (signature.signerDocument != null)
-                      signature.signerDocument!,
-                    if (signature.signedAt != null)
-                      AppFormat.dateTime(signature.signedAt),
-                  ].join(' · '),
-                ),
-              ),
-            ),
-        ],
+        AssetSignaturesSection(transfer.signatures),
         const SizedBox(height: AppSpacing.lg),
         if (transfer.isPending && canConfirm) ...[
           BojaniButton(
@@ -190,9 +170,6 @@ class _Content extends ConsumerWidget {
       ],
     );
   }
-
-  static String _roleLabel(AppLocalizations l10n, String role) =>
-      role == 'delivered_by' ? l10n.signatureDelivered : l10n.signatureReceived;
 
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);

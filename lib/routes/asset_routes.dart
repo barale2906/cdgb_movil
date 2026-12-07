@@ -110,6 +110,9 @@ List<GoRoute> assetRoutes(Ref ref) => [
             ? DocumentUploadPage(
                 assetId: routeId(state),
                 file: state.extra! as PickedFile,
+                maintenanceId: int.tryParse(
+                  state.uri.queryParameters['maintenance'] ?? '',
+                ),
               )
             : const SectionPlaceholderPage(section: AppSection.assets),
       ),

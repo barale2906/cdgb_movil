@@ -70,8 +70,16 @@ _AssetMaintenance _$AssetMaintenanceFromJson(Map<String, dynamic> json) =>
           const [],
       cost: const DoubleConverter().fromJson(json['cost']),
       result: json['result'] as String?,
+      registeredBy: json['registered_by'] == null
+          ? null
+          : NamedRef.fromJson(json['registered_by'] as Map<String, dynamic>),
       cancelReason: json['cancel_reason'] as String?,
       documentsCount: (json['documents_count'] as num?)?.toInt() ?? 0,
+      documents:
+          (json['documents'] as List<dynamic>?)
+              ?.map((e) => AssetDocument.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
       signatures:
           (json['signatures'] as List<dynamic>?)
               ?.map(
@@ -104,8 +112,10 @@ Map<String, dynamic> _$AssetMaintenanceToJson(_AssetMaintenance instance) =>
       'parts_replaced': instance.partsReplaced.map((e) => e.toJson()).toList(),
       'cost': const DoubleConverter().toJson(instance.cost),
       'result': instance.result,
+      'registered_by': instance.registeredBy?.toJson(),
       'cancel_reason': instance.cancelReason,
       'documents_count': instance.documentsCount,
+      'documents': instance.documents.map((e) => e.toJson()).toList(),
       'signatures': instance.signatures.map((e) => e.toJson()).toList(),
       'created_at': instance.createdAt,
     };

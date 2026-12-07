@@ -37,6 +37,14 @@ final FutureProviderFamily<AssetMaintenance, int> maintenanceDetailProvider =
       (ref, id) => ref.watch(maintenanceRepositoryProvider).get(id),
     );
 
+/// Órdenes e historial de un activo (pestaña de la ficha).
+final FutureProviderFamily<List<AssetMaintenance>, int>
+assetMaintenancesProvider = FutureProvider.autoDispose
+    .family<List<AssetMaintenance>, int>(
+      (ref, assetId) =>
+          ref.watch(maintenanceRepositoryProvider).forAsset(assetId),
+    );
+
 final FutureProviderFamily<List<MaintenancePlan>, int>
 maintenancePlansProvider = FutureProvider.autoDispose
     .family<List<MaintenancePlan>, int>(
@@ -48,9 +56,9 @@ final FutureProviderFamily<Uint8List, int> maintenanceReportProvider =
       (ref, id) => ref.watch(maintenanceRepositoryProvider).report(id),
     );
 
-/// Iniciar, completar o cancelar un mantenimiento. Escrituras: botón
+/// Escrituras de mantenimientos y planes: botón
 /// bloqueado en vuelo, nunca se reintentan; tras un timeout se vuelve a
-/// consultar el mantenimiento antes de repetir.
+/// consultar antes de repetir.
 class MaintenanceActions extends SubmissionNotifier {
   MaintenanceRepository get _repository =>
       ref.read(maintenanceRepositoryProvider);
@@ -79,25 +87,31 @@ class MaintenanceActions extends SubmissionNotifier {
       );
 
   Future<bool> createPlan(int assetId, MaintenancePlanRequest request) =>
-      _savePlan(assetId, () => _repository.createPlan(assetId, request));
+      _changePlan(
+        assetId,
+        () => run(() => _repository.createPlan(assetId, request)),
+      );
 
   Future<bool> updatePlan(
     int assetId,
     int planId,
     MaintenancePlanRequest request,
-  ) => _savePlan(assetId, () => _repository.updatePlan(planId, request));
+  ) => _changePlan(
+    assetId,
+    () => run(() => _repository.updatePlan(planId, request)),
+  );
 
-  Future<bool> _savePlan(
+  Future<bool> deletePlan(int assetId, int planId) =>
+      _changePlan(assetId, () => run(() => _repository.deletePlan(planId)));
+
+  /// Un plan crea, mueve o cancela órdenes: se refrescan también las listas.
+  Future<bool> _changePlan(
     int assetId,
-    Future<MaintenancePlan> Function() action,
+    Future<bool> Function() action,
   ) async {
-    final plan = await runValue(action);
-    if (plan != null && ref.mounted) {
-      ref
-        ..invalidate(maintenancePlansProvider(assetId))
-        ..invalidate(assetDetailProvider(assetId));
-    }
-    return plan != null;
+    final done = await action();
+    if (done && ref.mounted) _refresh(assetId);
+    return done;
   }
 
   Future<bool> _change(
@@ -108,18 +122,27 @@ class MaintenanceActions extends SubmissionNotifier {
     final maintenance = await runValue(action);
     if (!ref.mounted) return maintenance != null;
     if (id != null) ref.invalidate(maintenanceDetailProvider(id));
-    ref
-      ..invalidate(maintenanceListProvider)
-      ..invalidate(assetListProvider)
-      ..invalidate(assetStatisticsProvider);
     final affectedAsset = maintenance?.asset?.id ?? assetId;
     if (affectedAsset != null) {
+      _refresh(affectedAsset);
+    } else {
+      // Sin respuesta no se sabe qué activo cambió: se refrescan todos.
       ref
-        ..invalidate(assetDetailProvider(affectedAsset))
-        ..invalidate(assetMovementsProvider(affectedAsset));
+        ..invalidate(assetMaintenancesProvider)
+        ..invalidate(maintenancePlansProvider)
+        ..invalidate(maintenanceListProvider);
     }
     return maintenance != null;
   }
+
+  void _refresh(int assetId) => ref
+    ..invalidate(assetMaintenancesProvider(assetId))
+    ..invalidate(maintenancePlansProvider(assetId))
+    ..invalidate(maintenanceListProvider)
+    ..invalidate(assetDetailProvider(assetId))
+    ..invalidate(assetMovementsProvider(assetId))
+    ..invalidate(assetListProvider)
+    ..invalidate(assetStatisticsProvider);
 }
 
 final NotifierProvider<MaintenanceActions, SubmissionState>

@@ -59,10 +59,11 @@ class SignoffController extends ChangeNotifier {
   bool get isDeferred => _isDeferred;
 
   _DeliveredMode _effectiveDelivered({required bool hasRegisteredSignature}) =>
-      _deliveredMode ??
+      // Sin firma registrada que usar solo queda firmar en pantalla, aunque
+      // antes se hubiera elegido la registrada.
       (hasRegisteredSignature
-          ? _DeliveredMode.registered
-          : _DeliveredMode.onScreen);
+      ? _deliveredMode ?? _DeliveredMode.registered
+      : _DeliveredMode.onScreen);
 
   /// Valida y arma la confirmación; `null` si falta algo (el formulario
   /// muestra qué). Con [deliveryStored] la entrega ya está firmada.
@@ -144,9 +145,14 @@ class SignoffForm extends ConsumerWidget {
     this.pinError,
     this.deliveredSignerName,
     this.deferred,
+    this.allowRegisteredSignature = true,
   });
 
   final SignoffController controller;
+
+  /// En falso, quien entrega es otra persona (p. ej. un técnico externo) y
+  /// firma en pantalla. Pasar lo mismo a `collect`.
+  final bool allowRegisteredSignature;
   final String? pinError;
 
   /// Quien ya firmó la entrega; no se vuelve a pedir.
@@ -159,7 +165,7 @@ class SignoffForm extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final signature = ref.watch(mySignatureProvider);
-    final hasSignature = signature.value != null;
+    final hasSignature = allowRegisteredSignature && signature.value != null;
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
@@ -197,7 +203,9 @@ class SignoffForm extends ConsumerWidget {
                   selected: {deliveredMode},
                   onSelectionChanged: (s) => controller._setDelivered(s.first),
                 ),
-                if (!hasSignature && !signature.isLoading) ...[
+                if (allowRegisteredSignature &&
+                    !hasSignature &&
+                    !signature.isLoading) ...[
                   const SizedBox(height: AppSpacing.sm),
                   AlertBanner(
                     message: l10n.confirmNoSignature,

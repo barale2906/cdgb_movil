@@ -30,7 +30,14 @@ void main() {
       await tester.scrollUntilVisible(
         finder,
         300,
-        scrollable: find.byType(Scrollable).last,
+        // La lista de la pantalla: los textos seleccionables traen su
+        // propio desplazable.
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
     }
     await tester.tap(finder);
@@ -83,6 +90,10 @@ void main() {
     expect(find.text('Hoja de vida técnica'), findsWidgets);
     await goBack(tester);
 
+    // Con letra grande las pestañas no caben: se desplaza hasta la pedida.
+    await tester.ensureVisible(find.widgetWithText(Tab, 'Mantenimiento'));
+    await AppHarness.settle(tester);
+    await tapAndCheck(tester, find.widgetWithText(Tab, 'Mantenimiento'));
     await tapAndCheck(
       tester,
       find.text('Programar mantenimiento'),

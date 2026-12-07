@@ -165,20 +165,20 @@ class _FormState extends ConsumerState<_Form> {
                   label: l10n.maintenanceScheduledOn,
                   required: true,
                   value: _date,
-                  firstDate: DateTime.now(),
                   onChanged: (value) => setState(() => _date = value),
                 ),
-                if (isCorrective) ...[
-                  gap,
-                  LabeledTextField(
-                    label: l10n.maintenanceReportedFailure,
-                    controller: _failure,
-                    maxLines: 3,
-                    validator: (value) => (value ?? '').trim().isEmpty
-                        ? l10n.maintenanceReportedFailureRequired
-                        : null,
-                  ),
-                ],
+                gap,
+                LabeledTextField(
+                  label: isCorrective
+                      ? l10n.maintenanceReportedFailure
+                      : l10n.maintenanceReportedFailureOptional,
+                  controller: _failure,
+                  maxLines: 3,
+                  validator: (value) =>
+                      isCorrective && (value ?? '').trim().isEmpty
+                      ? l10n.maintenanceReportedFailureRequired
+                      : null,
+                ),
                 gap,
                 PerformerFields(
                   filters: widget.filters,

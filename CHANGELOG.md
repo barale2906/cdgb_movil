@@ -2,6 +2,23 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado: `x.y.z+build`.
 
+## [1.19.0+34] - 2026-12-07
+### Añadido
+- **Ficha del activo**: pestaña **Mantenimiento** con los planes, las órdenes y el historial; cada orden se puede iniciar, registrar, reprogramar, cancelar o ver en PDF, según sus permisos. Un activo dado de baja solo se consulta. En los datos se muestra el próximo mantenimiento.
+- **Planes**: se pueden **eliminar** (el servidor no lo permite si ya tienen mantenimientos realizados o en curso) y muestran quién los ejecuta.
+- **Mantenimiento**: soportes adjuntos (ver, compartir y agregar), firmas, origen (plan o puntual), tipo de ejecutor y quién lo registró.
+- **Registrar ejecución**: hora de ejecución y datos del responsable asignado ya diligenciados.
+- **Cronograma**: filtros de cancelados, tipo, clase de equipo, sede y mes (también aplican al Excel).
+
+### Cambiado
+- La falla reportada se puede anotar al programar o reprogramar cualquier tipo, y se admiten fechas pasadas, como en el web.
+- «Programar mantenimiento» y los planes pasaron de la pestaña Datos a la pestaña Mantenimiento.
+
+### Corregido
+- Se puede registrar la ejecución de una orden programada sin iniciarla antes.
+- Con proveedor externo, la entrega se firma en pantalla y no con la firma de quien registra.
+- La próxima fecha de los planes se actualiza al iniciar, registrar o cancelar.
+
 ## [1.18.1+33] - 2026-12-05
 ### Corregido
 - **Visor de PDF**: la hoja de vida, las etiquetas QR, el acta de traslado y el reporte de mantenimiento muestran su propio título; antes todos decían «Comprobante en PDF».

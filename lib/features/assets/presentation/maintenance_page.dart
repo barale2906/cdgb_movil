@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sga_bojanini/core/auth/permission_service.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
-import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/choice_filter_bar.dart';
 import 'package:sga_bojanini/core/widgets/paged_list_view.dart';
 import 'package:sga_bojanini/core/widgets/search_field.dart';
@@ -13,11 +11,12 @@ import 'package:sga_bojanini/features/assets/data/asset_export_repository.dart';
 import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
 import 'package:sga_bojanini/features/assets/data/maintenance_repository.dart';
 import 'package:sga_bojanini/features/assets/presentation/asset_catalog_paths.dart';
-import 'package:sga_bojanini/features/assets/presentation/maintenance_labels.dart';
+import 'package:sga_bojanini/features/assets/presentation/maintenance_list_filters.dart';
+import 'package:sga_bojanini/features/assets/presentation/maintenance_tile.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 /// Filtros de la lista: por estado o "vencidos".
-enum _Filter { scheduled, overdue, inProgress, completed, all }
+enum _Filter { scheduled, overdue, inProgress, completed, cancelled, all }
 
 /// Mantenimientos de activos: programados, vencidos, en curso y realizados.
 class MaintenancePage extends ConsumerStatefulWidget {
@@ -30,14 +29,21 @@ class MaintenancePage extends ConsumerStatefulWidget {
 class _MaintenancePageState extends ConsumerState<MaintenancePage> {
   _Filter _filter = _Filter.scheduled;
   String _search = '';
+  MaintenanceExtraFilters _extra = const MaintenanceExtraFilters();
+  DateTime? _month;
 
   MaintenanceQuery get _query => MaintenanceQuery(
     search: _search,
+    type: _extra.type,
+    assetType: _extra.assetType,
+    siteId: _extra.siteId,
+    month: _month,
     overdue: _filter == _Filter.overdue,
     status: switch (_filter) {
       _Filter.scheduled => MaintenanceStatus.scheduled,
       _Filter.inProgress => MaintenanceStatus.inProgress,
       _Filter.completed => MaintenanceStatus.completed,
+      _Filter.cancelled => MaintenanceStatus.cancelled,
       _Filter.overdue || _Filter.all => null,
     },
   );
@@ -59,6 +65,10 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage> {
                   onChanged: (value) => setState(() => _search = value),
                 ),
               ),
+              MaintenanceFiltersButton(
+                filters: _extra,
+                onChanged: (value) => setState(() => _extra = value),
+              ),
               if (ref
                   .watch(permissionServiceProvider)
                   .can(assetExportPermission))
@@ -72,10 +82,15 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage> {
             _Filter.overdue: l10n.maintenanceStatusOverdue,
             _Filter.inProgress: l10n.maintenanceStatusInProgress,
             _Filter.completed: l10n.maintenanceStatusCompleted,
+            _Filter.cancelled: l10n.maintenanceStatusCancelled,
             _Filter.all: l10n.filterAll,
           },
           selected: _filter,
           onSelected: (value) => setState(() => _filter = value),
+        ),
+        MaintenanceMonthSelector(
+          month: _month,
+          onChanged: (value) => setState(() => _month = value),
         ),
         Expanded(
           child: PagedListView<AssetMaintenance>(
@@ -85,7 +100,7 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage> {
             onRetry: notifier.retry,
             emptyMessage: l10n.maintenanceEmpty,
             emptyIcon: Icons.build_outlined,
-            itemBuilder: (context, item) => _Tile(item),
+            itemBuilder: (context, item) => MaintenanceTile(item),
           ),
         ),
       ],
@@ -108,44 +123,6 @@ class _ScheduleExport extends ConsumerWidget {
         tooltip: AppLocalizations.of(context).maintenanceExport,
         icon: const Icon(Icons.download_outlined),
         onPressed: onShare,
-      ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile(this.item);
-
-  final AssetMaintenance item;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Card(
-      child: ListTile(
-        minTileHeight: AppSizes.minTouchTarget,
-        title: Text(item.asset?.name ?? l10n.notAvailable),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              [
-                maintenanceTypeLabel(l10n, item.type),
-                if (item.asset?.code != null) item.asset!.code!,
-              ].join(' · '),
-            ),
-            if (item.scheduledDate != null)
-              Text(
-                l10n.maintenanceScheduledFor(
-                  AppFormat.date(item.scheduledDate!),
-                ),
-              ),
-            const SizedBox(height: AppSpacing.xs),
-            MaintenanceStatusChip(maintenance: item),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push('/maintenance/${item.id}'),
       ),
     );
   }

@@ -40,11 +40,41 @@
   "cost": "30000.00",
   "result": "operational",
   "result_label": "Operativo",
-  "registered_by": null,
+  "registered_by": {
+   "id": 3,
+   "name": "Usuario Prueba"
+  },
   "cancel_reason": null,
-  "documents_count": 0,
-  "documents": [],
-  "signatures": [],
+  "documents_count": 1,
+  "documents": [
+   {
+    "id": 51,
+    "asset_id": 7,
+    "maintenance_id": 33,
+    "document_type": "service_report",
+    "document_type_label": "Reporte de servicio",
+    "title": "Reporte firmado",
+    "original_name": "reporte.pdf",
+    "mime_type": "application/pdf",
+    "size": 20480,
+    "issued_at": null,
+    "expires_at": null,
+    "uploaded_by": {
+     "id": 3,
+     "name": "Usuario Prueba"
+    },
+    "created_at": "2026-10-02T10:05:00-05:00"
+   }
+  ],
+  "signatures": [
+   {
+    "role": "delivered_by",
+    "method": "registered",
+    "signer_name": "Usuario Prueba",
+    "signer_document": "100200300",
+    "signed_at": "2026-10-02T10:05:00-05:00"
+   }
+  ],
   "created_at": "2026-10-01T09:00:00-05:00",
   "id": 33
  }

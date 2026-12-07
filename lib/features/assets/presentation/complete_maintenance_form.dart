@@ -24,18 +24,20 @@ import 'package:sga_bojanini/features/assets/application/maintenance_providers.d
 import 'package:sga_bojanini/features/assets/data/asset_catalogs.dart';
 import 'package:sga_bojanini/features/assets/data/asset_maintenance.dart';
 import 'package:sga_bojanini/features/assets/data/maintenance_repository.dart';
+import 'package:sga_bojanini/features/assets/data/maintenance_requests.dart';
+import 'package:sga_bojanini/features/assets/presentation/completion_performer_fields.dart';
 import 'package:sga_bojanini/features/assets/presentation/maintenance_labels.dart';
 import 'package:sga_bojanini/features/assets/presentation/replaced_parts_field.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 class CompleteMaintenanceForm extends ConsumerStatefulWidget {
   const CompleteMaintenanceForm({
-    required this.maintenanceId,
+    required this.item,
     required this.filters,
     super.key,
   });
 
-  final int maintenanceId;
+  final AssetMaintenance item;
   final AssetFilters filters;
 
   @override
@@ -51,10 +53,17 @@ class _FormState extends ConsumerState<CompleteMaintenanceForm> {
   final _cost = TextEditingController();
   final _signoff = SignoffController();
   bool _withSignatures = false;
-  bool _internal = true;
+  // Se parte de quién estaba asignado a la orden.
+  late bool _internal =
+      Performer.parse(widget.item.performedByType) == Performer.internal;
   DateTime? _date;
-  NamedRef? _technician;
-  NamedRef? _supplier;
+  TimeOfDay? _time;
+  late NamedRef? _technician = widget.filters.users
+      .where((u) => u.id == widget.item.technician?.id)
+      .firstOrNull;
+  late NamedRef? _supplier = widget.filters.suppliers
+      .where((s) => s.id == widget.item.supplier?.id)
+      .firstOrNull;
   MaintenanceResult? _result;
   List<ReplacedPart> _parts = const [];
 
@@ -73,29 +82,48 @@ class _FormState extends ConsumerState<CompleteMaintenanceForm> {
     super.dispose();
   }
 
-  /// Hoy: hasta ahora (no puede ser futura); otro día: a mediodía.
-  DateTime _performedAt(DateTime date, DateTime now) {
-    final sameDay =
-        date.year == now.year && date.month == now.month && date.day == now.day;
-    return sameDay ? now : DateTime(date.year, date.month, date.day, 12);
+  /// Fecha y hora elegidas; lo que no se toque queda como [now].
+  DateTime _performedAt(DateTime now) {
+    final date = _date ?? now;
+    final time = _time ?? TimeOfDay.fromDateTime(now);
+    return DateTime(date.year, date.month, date.day, time.hour, time.minute);
   }
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    final now = ColombiaTime.now(ref.read(clockProvider));
+    final performedAt = _performedAt(now);
+    // `now` viene en UTC desplazado; se compara la hora de pared.
+    final wallNow = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      now.hour,
+      now.minute,
+    );
+    if (performedAt.isAfter(wallNow)) {
+      AppSnackbar.show(
+        context,
+        AppLocalizations.of(context).maintenanceFutureTime,
+        kind: AppSnackbarKind.error,
+        closeLabel: AppLocalizations.of(context).actionClose,
+      );
+      return;
+    }
     final signoff = _withSignatures
         ? await _signoff.collect(
-            hasRegisteredSignature: ref.read(mySignatureProvider).value != null,
+            hasRegisteredSignature:
+                _internal && ref.read(mySignatureProvider).value != null,
           )
         : null;
     if (_withSignatures && signoff == null) return;
     if (!mounted) return;
-    final now = ColombiaTime.now(ref.read(clockProvider));
     final done = await ref
         .read(maintenanceActionsProvider.notifier)
         .complete(
-          widget.maintenanceId,
+          widget.item.id,
           CompleteMaintenanceRequest(
-            performedAt: _performedAt(_date ?? now, now),
+            performedAt: performedAt,
             internal: _internal,
             activities: _activities.text,
             result: _result!,
@@ -146,49 +174,22 @@ class _FormState extends ConsumerState<CompleteMaintenanceForm> {
                   onChanged: (value) => setState(() => _date = value),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                SegmentedButton<bool>(
-                  segments: [
-                    ButtonSegment(
-                      value: true,
-                      label: Text(l10n.maintenanceInternal),
-                    ),
-                    ButtonSegment(
-                      value: false,
-                      label: Text(l10n.maintenanceExternal),
-                    ),
-                  ],
-                  selected: {_internal},
-                  onSelectionChanged: (s) =>
-                      setState(() => _internal = s.first),
+                TimeField(
+                  label: l10n.maintenancePerformedTime,
+                  value: _time ?? TimeOfDay.fromDateTime(today),
+                  onChanged: (value) => setState(() => _time = value),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                if (_internal)
-                  OptionDropdown<NamedRef>(
-                    label: l10n.maintenanceTechnician,
-                    options: {for (final u in widget.filters.users) u: u.name},
-                    value: _technician,
-                    validator: required,
-                    onChanged: (value) => setState(() => _technician = value),
-                  )
-                else ...[
-                  OptionDropdown<NamedRef>(
-                    label: l10n.assetSupplier,
-                    options: {
-                      for (final s in widget.filters.suppliers) s: s.name,
-                    },
-                    value: _supplier,
-                    validator: required,
-                    onChanged: (value) => setState(() => _supplier = value),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  TextFormField(
-                    controller: _externalName,
-                    decoration: InputDecoration(
-                      labelText: l10n.maintenanceExternalTechnician,
-                    ),
-                    validator: required,
-                  ),
-                ],
+                CompletionPerformerFields(
+                  filters: widget.filters,
+                  internal: _internal,
+                  technician: _technician,
+                  supplier: _supplier,
+                  externalName: _externalName,
+                  onInternal: (value) => setState(() => _internal = value),
+                  onTechnician: (value) => setState(() => _technician = value),
+                  onSupplier: (value) => setState(() => _supplier = value),
+                ),
                 const SizedBox(height: AppSpacing.md),
                 TextFormField(
                   controller: _activities,
@@ -253,7 +254,11 @@ class _FormState extends ConsumerState<CompleteMaintenanceForm> {
                       : (on) => setState(() => _withSignatures = on),
                 ),
                 if (_withSignatures)
-                  SignoffForm(controller: _signoff, pinError: pinError),
+                  SignoffForm(
+                    controller: _signoff,
+                    pinError: pinError,
+                    allowRegisteredSignature: _internal,
+                  ),
                 if (error != null && pinError == null) ...[
                   const SizedBox(height: AppSpacing.md),
                   AlertBanner(

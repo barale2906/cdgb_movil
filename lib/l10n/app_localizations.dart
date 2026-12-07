@@ -7043,7 +7043,7 @@ abstract class AppLocalizations {
   /// No description provided for @planActiveHelp.
   ///
   /// In es, this message translates to:
-  /// **'Un plan inactivo deja de generar mantenimientos; no se elimina.'**
+  /// **'Un plan inactivo deja de generar mantenimientos.'**
   String get planActiveHelp;
 
   /// No description provided for @planCorrectiveNotPlannable.
@@ -10548,6 +10548,204 @@ abstract class AppLocalizations {
     String warehouse,
     int days,
   );
+
+  /// No description provided for @assetTabMaintenance.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantenimiento'**
+  String get assetTabMaintenance;
+
+  /// No description provided for @assetNextMaintenance.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo mantenimiento'**
+  String get assetNextMaintenance;
+
+  /// No description provided for @assetNextMaintenanceNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin programar'**
+  String get assetNextMaintenanceNone;
+
+  /// No description provided for @maintenanceOrdersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Órdenes e historial'**
+  String get maintenanceOrdersTitle;
+
+  /// No description provided for @maintenanceOrdersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Este activo no tiene órdenes de mantenimiento.'**
+  String get maintenanceOrdersEmpty;
+
+  /// No description provided for @maintenanceOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get maintenanceOrigin;
+
+  /// No description provided for @maintenanceOriginPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get maintenanceOriginPlan;
+
+  /// No description provided for @maintenanceOriginOneOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntual'**
+  String get maintenanceOriginOneOff;
+
+  /// No description provided for @maintenanceActionsMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Acciones del mantenimiento'**
+  String get maintenanceActionsMenu;
+
+  /// No description provided for @maintenanceRegisteredBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado por'**
+  String get maintenanceRegisteredBy;
+
+  /// No description provided for @maintenancePerformedByType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de ejecutor'**
+  String get maintenancePerformedByType;
+
+  /// No description provided for @maintenanceSupports.
+  ///
+  /// In es, this message translates to:
+  /// **'Soportes'**
+  String get maintenanceSupports;
+
+  /// No description provided for @maintenanceSupportsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin soportes adjuntos.'**
+  String get maintenanceSupportsEmpty;
+
+  /// No description provided for @maintenanceSupportAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar soporte'**
+  String get maintenanceSupportAdd;
+
+  /// No description provided for @maintenanceSupportTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Soporte de mantenimiento'**
+  String get maintenanceSupportTag;
+
+  /// No description provided for @maintenancePerformedTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora de ejecución'**
+  String get maintenancePerformedTime;
+
+  /// No description provided for @maintenanceFutureTime.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha y la hora de ejecución no pueden ser futuras.'**
+  String get maintenanceFutureTime;
+
+  /// No description provided for @maintenanceReportedFailureOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'Falla reportada (opcional)'**
+  String get maintenanceReportedFailureOptional;
+
+  /// No description provided for @maintenanceFilters.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtros'**
+  String get maintenanceFilters;
+
+  /// No description provided for @maintenanceFiltersApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar filtros'**
+  String get maintenanceFiltersApply;
+
+  /// No description provided for @maintenanceFiltersClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar filtros'**
+  String get maintenanceFiltersClear;
+
+  /// No description provided for @maintenanceFilterAssetType.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos'**
+  String get maintenanceFilterAssetType;
+
+  /// No description provided for @maintenanceFilterAny.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get maintenanceFilterAny;
+
+  /// No description provided for @maintenanceAllDates.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las fechas'**
+  String get maintenanceAllDates;
+
+  /// No description provided for @maintenancePreviousMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes anterior'**
+  String get maintenancePreviousMonth;
+
+  /// No description provided for @maintenanceNextMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes siguiente'**
+  String get maintenanceNextMonth;
+
+  /// No description provided for @planDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar plan'**
+  String get planDelete;
+
+  /// No description provided for @planDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan eliminado.'**
+  String get planDeleted;
+
+  /// No description provided for @planPerformerPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Por asignar'**
+  String get planPerformerPending;
+
+  /// No description provided for @plansEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin planes. Cree uno para generar el cronograma.'**
+  String get plansEmpty;
+
+  /// No description provided for @maintenancePerformedOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejecutado el {date}'**
+  String maintenancePerformedOn(String date);
+
+  /// No description provided for @maintenanceSupportsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 soporte} other{{count} soportes}}'**
+  String maintenanceSupportsCount(int count);
+
+  /// No description provided for @planDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar el plan {type}? Se cancela su orden programada.'**
+  String planDeleteBody(String type);
 }
 
 class _AppLocalizationsDelegate

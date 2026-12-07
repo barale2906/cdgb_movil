@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/utils/submission_notifier.dart';
 import 'package:sga_bojanini/features/assets/application/assets_providers.dart';
+import 'package:sga_bojanini/features/assets/application/maintenance_providers.dart';
 import 'package:sga_bojanini/features/assets/data/asset_document.dart';
 import 'package:sga_bojanini/features/assets/data/documents_repository.dart';
 
@@ -24,6 +25,7 @@ class DocumentActions extends SubmissionNotifier {
     required String title,
     String? issuedAt,
     String? expiresAt,
+    int? maintenanceId,
   }) async {
     final saved = await runValue(
       () => _repository.upload(
@@ -33,6 +35,7 @@ class DocumentActions extends SubmissionNotifier {
         title: title,
         issuedAt: issuedAt,
         expiresAt: expiresAt,
+        maintenanceId: maintenanceId,
       ),
     );
     _refresh(assetId);
@@ -49,7 +52,10 @@ class DocumentActions extends SubmissionNotifier {
     if (!ref.mounted) return;
     ref
       ..invalidate(assetDocumentsProvider(assetId))
-      ..invalidate(assetDetailProvider(assetId));
+      ..invalidate(assetDetailProvider(assetId))
+      // Un soporte pertenece además a su mantenimiento.
+      ..invalidate(maintenanceDetailProvider)
+      ..invalidate(assetMaintenancesProvider(assetId));
   }
 }
 

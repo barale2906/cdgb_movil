@@ -144,6 +144,19 @@ void main() {
       expect(find.text('Reporte del mantenimiento (PDF)'), findsOneWidget);
     });
 
+    testWidgets('una orden programada permite registrar la ejecución', (
+      tester,
+    ) async {
+      await openMaintenance(
+        tester,
+        permissions: [..._view, 'activos_mantenimientos.ejecutar'],
+      );
+      await openItem(tester, 'Monitor de signos vitales');
+
+      expect(find.text('Iniciar mantenimiento'), findsOneWidget);
+      expect(find.text('Registrar ejecución'), findsOneWidget);
+    });
+
     testWidgets('iniciar pide confirmación y avisa el resultado', (
       tester,
     ) async {
@@ -556,6 +569,8 @@ void main() {
       );
       await AppHarness.settle(tester);
       await tester.tap(find.text('Monitor de signos vitales').first);
+      await AppHarness.settle(tester);
+      await tester.tap(find.widgetWithText(Tab, 'Mantenimiento'));
       await AppHarness.settle(tester);
     }
 
