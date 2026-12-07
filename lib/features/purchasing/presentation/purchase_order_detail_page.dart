@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/auth/permission_service.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/error_state.dart';
@@ -9,7 +12,6 @@ import 'package:sga_bojanini/core/widgets/offline_banner.dart';
 import 'package:sga_bojanini/core/widgets/skeleton.dart';
 import 'package:sga_bojanini/features/purchasing/application/order_actions.dart';
 import 'package:sga_bojanini/features/purchasing/application/orders_providers.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/order_widgets.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/order_workflow.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchasing_labels.dart';
@@ -53,14 +55,20 @@ class PurchaseOrderDetailPage extends ConsumerWidget {
   }
 }
 
-class _Content extends StatelessWidget {
+class _Content extends ConsumerWidget {
   const _Content({required this.order});
 
   final PurchaseOrder order;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    // La mercancía entra con un movimiento de entrada.
+    final canEnterStock = ref.watch(
+      permissionServiceProvider.select(
+        (p) => p.can(OrderReception.entryPermission),
+      ),
+    );
     final textTheme = Theme.of(context).textTheme;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -107,8 +115,9 @@ class _Content extends StatelessWidget {
           status: order.status,
           permissionPrefix: 'ordenes_compra',
           actions: purchaseOrderActionsProvider,
-          onReceive: () =>
-              context.push('/purchasing/orders/${order.id}/receive'),
+          onReceive: canEnterStock
+              ? () => context.push(OrderReception.locationFor(order.id))
+              : null,
           onEdit: () => context.push('/purchasing/orders/${order.id}/edit'),
         ),
       ],

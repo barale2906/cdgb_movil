@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show NotifierProviderFamily;
 import 'package:sga_bojanini/core/network/api_exception.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/core/utils/colombia_time.dart';
 import 'package:sga_bojanini/core/warehouse/active_warehouse.dart';
 import 'package:sga_bojanini/features/purchasing/application/draft_state.dart';
 import 'package:sga_bojanini/features/purchasing/application/orders_providers.dart';
 import 'package:sga_bojanini/features/purchasing/data/order_drafts.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/purchase_orders_repository.dart';
 
 /// Una línea del borrador de compra: variante y presentación de un producto.

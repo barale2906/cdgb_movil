@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:sga_bojanini/core/models/named_ref.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 import 'package:sga_bojanini/core/utils/json_converters.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 
 part 'expense_order.freezed.dart';
 part 'expense_order.g.dart';

@@ -4,12 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sga_bojanini/core/network/api_exception.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/no_auto_retry.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/consolidation.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_orders_repository.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 import 'package:sga_bojanini/features/purchasing/data/orders_repository.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/purchase_orders_repository.dart';
 
 import '../../helpers/fake_http_adapter.dart';
@@ -242,40 +242,6 @@ void main() {
       expect(calls.first.data, {'comments': 'Autorizado'});
       expect(calls.last.data, isNull);
     });
-
-    test(
-      'recepción de compra: ítem, cantidad, lote, vencimiento y ubicación',
-      () async {
-        adapter.on(
-          'POST',
-          '/purchase-orders/12/receive',
-          body: fixture('purchasing/purchase_order_response.json'),
-        );
-        await purchases.receive(12, [
-          const PurchaseReceiveLine(
-            itemId: 102,
-            quantityReceived: 15,
-            lotNumber: 'L-77',
-            expirationDate: '2027-05-01',
-            locationId: 4,
-          ).toJson(),
-        ]);
-        expect(
-          adapter.callsTo('POST', '/purchase-orders/12/receive').single.data,
-          {
-            'items': [
-              {
-                'item_id': 102,
-                'quantity_received': 15,
-                'lot_number': 'L-77',
-                'expiration_date': '2027-05-01',
-                'location_id': 4,
-              },
-            ],
-          },
-        );
-      },
-    );
 
     test('un 409 o 422 de una acción llega tipado y sin reintentos', () async {
       adapter.on(

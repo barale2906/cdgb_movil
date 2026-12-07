@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception.dart';
 import 'package:sga_bojanini/core/router/redirect.dart';
 import 'package:sga_bojanini/features/inventory/application/movement_permissions.dart';
 import 'package:sga_bojanini/features/inventory/presentation/batch_detail_page.dart';
@@ -61,7 +62,11 @@ List<GoRoute> inventoryRoutes(Ref ref) {
     GoRoute(
       path: MovementKind.entry.path,
       redirect: requires(ref, MovementKind.entry.permission),
-      builder: (_, _) => const EntryFormPage(),
+      builder: (_, state) => EntryFormPage(
+        orderId: int.tryParse(
+          state.uri.queryParameters[OrderReception.orderParameter] ?? '',
+        ),
+      ),
     ),
     GoRoute(
       path: MovementKind.exit.path,

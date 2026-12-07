@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/core/widgets/status_chip.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 String orderStatusLabel(AppLocalizations l10n, OrderStatus status) =>

@@ -886,11 +886,52 @@
   "orderReceiveTitle": "Recibir mercancía",
   "orderReceiveConfirm": "Confirmar recepción",
   "orderReceived": "Recepción registrada.",
-  "orderReceiveHint": "Escriba la cantidad que recibe de cada producto. Las líneas sin cantidad se omiten; si recibe menos de lo pedido, la orden queda como recibida parcial.",
   "orderReceiveNothing": "Escriba la cantidad recibida de al menos un producto.",
   "orderNothingPending": "Esta orden no tiene productos pendientes de recibir.",
   "orderQuantityExceedsPending": "No puede recibir más de lo que está pendiente.",
-  "orderNoWarehouse": "La orden no tiene almacén de destino; no se pueden elegir ubicaciones.",
+  "receptionOrder": "Orden de compra",
+  "receptionNoOrder": "Entrada sin orden de compra",
+  "receptionNoPendingOrders": "No hay órdenes de compra pendientes por recibir.",
+  "receptionOrderLocked": "Para cambiar de orden, quite los productos agregados.",
+  "receptionItemsTitle": "Productos de la orden",
+  "receptionItemComplete": "Completo en esta entrada.",
+  "receptionOtherProducts": "Lo que agregue con el buscador no se descuenta de la orden.",
+  "receptionNeedsOrderItem": "Agregue al menos un producto de la orden.",
+  "receptionTimeoutWarning": "No se recibió respuesta del servidor. Sin salir de esta pantalla ni cambiar los datos, vuelva a pulsar Registrar: la entrada no se duplicará y la orden quedará actualizada.",
+  "receptionFailedTitle": "La orden no se actualizó",
+  "receptionReason": "Recepción {code}",
+  "@receptionReason": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "receptionDone": "Comprobante {number} registrado y orden {code} actualizada.",
+  "@receptionDone": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "receptionFailedBody": "El comprobante {number} quedó registrado y el stock ya está cargado, pero no se actualizó la orden {code}. Motivo: {reason}\n\nNo repita la entrada: duplicaría el stock. Informe al administrador.",
+  "@receptionFailedBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "orderCancel": "Cancelar orden",
   "orderCancelTitle": "Cancelar orden",
   "orderCancelBody": "La orden quedará cancelada y no se podrá reactivar. ¿Desea continuar?",

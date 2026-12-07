@@ -3,36 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/consolidation.dart';
 import 'package:sga_bojanini/features/purchasing/data/orders_repository.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
-
-/// Línea de recepción de una orden de compra: cada recepción crea un lote.
-class PurchaseReceiveLine {
-  const PurchaseReceiveLine({
-    required this.itemId,
-    required this.quantityReceived,
-    required this.lotNumber,
-    required this.expirationDate,
-    required this.locationId,
-  });
-
-  final int itemId;
-  final int quantityReceived;
-  final String lotNumber;
-
-  /// `AAAA-MM-DD`.
-  final String expirationDate;
-  final int locationId;
-
-  Map<String, Object?> toJson() => {
-    'item_id': itemId,
-    'quantity_received': quantityReceived,
-    'lot_number': lotNumber,
-    'expiration_date': expirationDate,
-    'location_id': locationId,
-  };
-}
 
 /// Órdenes de compra, sugerencias de reorden y consolidación
 /// (`docs/app-movil/06-purchasing.md`).

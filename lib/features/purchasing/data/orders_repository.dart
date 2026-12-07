@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 
 /// Filtros del listado de órdenes (compra o gasto).
 @immutable

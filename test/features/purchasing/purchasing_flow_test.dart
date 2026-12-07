@@ -35,21 +35,6 @@ void main() {
     await AppHarness.settle(tester);
   }
 
-  Future<void> pickOption(
-    WidgetTester tester,
-    String label,
-    String option,
-  ) async {
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is DropdownButtonFormField && w.decoration.labelText == label,
-      ),
-    );
-    await AppHarness.settle(tester, frames: 4);
-    await tester.tap(find.text(option).last);
-    await AppHarness.settle(tester, frames: 4);
-  }
-
   Future<void> openFirstOrder(WidgetTester tester) async {
     await tester.tap(find.text('OC-2026-0011'));
     await AppHarness.settle(tester);
@@ -263,104 +248,30 @@ void main() {
   group('recepción', () {
     const receive = [..._view, 'ordenes_compra.recibir'];
 
-    Future<void> openReceive(WidgetTester tester) async {
-      await openPurchasing(tester, permissions: receive);
+    Future<void> openOrder(
+      WidgetTester tester,
+      List<String> permissions,
+    ) async {
+      await openPurchasing(tester, permissions: permissions);
       await tester.tap(find.text('OC-2026-0012'));
-      await AppHarness.settle(tester);
-      await tester.tap(find.text('Recibir mercancía'));
       await AppHarness.settle(tester);
     }
 
-    testWidgets('muestra lo pendiente y exige lote, vencimiento y ubicación', (
+    testWidgets('recibir abre la entrada de inventario con la orden', (
       tester,
     ) async {
-      await openReceive(tester);
-      expect(find.text('Pendiente por recibir: 15'), findsOneWidget);
-
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Cantidad recibida'),
-        '5',
-      );
-      await tester.pump();
-      await tester.tap(find.text('Confirmar recepción'));
+      await openOrder(tester, [...receive, 'movimientos.entrada']);
+      await tester.tap(find.text('Recibir mercancía'));
       await AppHarness.settle(tester);
 
-      expect(find.text('Este campo es obligatorio.'), findsWidgets);
-      expect(
-        harness.adapter.callsTo('POST', '/purchase-orders/12/receive'),
-        isEmpty,
-      );
+      expect(find.text('Productos de la orden'), findsOneWidget);
+      expect(find.textContaining('Pendiente por recibir: 15'), findsOneWidget);
     });
 
-    testWidgets('no permite recibir más de lo pendiente', (tester) async {
-      await openReceive(tester);
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Cantidad recibida'),
-        '16',
-      );
-      await tester.pump();
-      await tester.tap(find.text('Confirmar recepción'));
-      await AppHarness.settle(tester);
+    testWidgets('sin permiso de entrada no se puede recibir', (tester) async {
+      await openOrder(tester, receive);
 
-      expect(
-        find.text('No puede recibir más de lo que está pendiente.'),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('sin cantidades avisa que falta al menos una', (tester) async {
-      await openReceive(tester);
-      await tester.tap(find.text('Confirmar recepción'));
-      await AppHarness.settle(tester);
-
-      expect(
-        find.text('Escriba la cantidad recibida de al menos un producto.'),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('registra la recepción con lote, vencimiento y ubicación', (
-      tester,
-    ) async {
-      await openReceive(tester);
-      harness.adapter.on(
-        'POST',
-        '/purchase-orders/12/receive',
-        body: fixture('purchasing/purchase_order_response.json'),
-      );
-
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Cantidad recibida'),
-        '10',
-      );
-      await tester.pump();
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Número de lote'),
-        'L-77',
-      );
-      await tester.tap(
-        find.widgetWithText(InputDecorator, 'Fecha de vencimiento'),
-      );
-      await AppHarness.settle(tester);
-      await tester.tap(find.text('ACEPTAR'));
-      await AppHarness.settle(tester);
-      await pickOption(tester, 'Ubicación', 'Zona fría · Estante A1');
-      await tester.tap(find.text('Confirmar recepción'));
-      await AppHarness.settle(tester);
-
-      final body =
-          harness.adapter
-                  .callsTo('POST', '/purchase-orders/12/receive')
-                  .single
-                  .data
-              as Map<String, dynamic>;
-      final line = (body['items'] as List).single as Map<String, dynamic>;
-      expect(line['item_id'], 102);
-      expect(line['quantity_received'], 10);
-      expect(line['lot_number'], 'L-77');
-      expect(line['location_id'], isA<int>());
-      expect(line['expiration_date'], matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')));
-      expect(find.text('Recepción registrada.'), findsOneWidget);
+      expect(find.text('Recibir mercancía'), findsNothing);
     });
   });
 }

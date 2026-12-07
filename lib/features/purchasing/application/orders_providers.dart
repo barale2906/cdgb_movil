@@ -3,17 +3,24 @@ import 'package:flutter_riverpod/misc.dart'
     show FutureProviderFamily, NotifierProviderFamily;
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/paging/paged_notifier.dart';
+import 'package:sga_bojanini/core/purchasing/order_reception.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/consolidation.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_orders_repository.dart';
 import 'package:sga_bojanini/features/purchasing/data/orders_repository.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/purchase_orders_repository.dart';
 
 class PurchaseOrderListNotifier extends PagedNotifier<PurchaseOrder> {
   PurchaseOrderListNotifier(this.query);
 
   final OrderQuery query;
+
+  @override
+  PagedState<PurchaseOrder> build() {
+    ref.watch(purchaseOrdersRevisionProvider);
+    return super.build();
+  }
 
   @override
   Future<PagedList<PurchaseOrder>> fetchPage(int page) =>
@@ -31,9 +38,10 @@ purchaseOrderListProvider = NotifierProvider.autoDispose
     );
 
 final FutureProviderFamily<PurchaseOrder, int> purchaseOrderDetailProvider =
-    FutureProvider.autoDispose.family<PurchaseOrder, int>(
-      (ref, id) => ref.watch(purchaseOrdersRepositoryProvider).get(id),
-    );
+    FutureProvider.autoDispose.family<PurchaseOrder, int>((ref, id) {
+      ref.watch(purchaseOrdersRevisionProvider);
+      return ref.watch(purchaseOrdersRepositoryProvider).get(id);
+    });
 
 class ExpenseOrderListNotifier extends PagedNotifier<ExpenseOrder> {
   ExpenseOrderListNotifier(this.query);
@@ -66,10 +74,12 @@ final FutureProvider<List<ReorderSuggestion>> suggestionsProvider =
     );
 
 final FutureProvider<List<ConsolidableSupplier>> consolidableSuppliersProvider =
-    FutureProvider.autoDispose<List<ConsolidableSupplier>>(
-      (ref) =>
-          ref.watch(purchaseOrdersRepositoryProvider).consolidableSuppliers(),
-    );
+    FutureProvider.autoDispose<List<ConsolidableSupplier>>((ref) {
+      ref.watch(purchaseOrdersRevisionProvider);
+      return ref
+          .watch(purchaseOrdersRepositoryProvider)
+          .consolidableSuppliers();
+    });
 
 final FutureProviderFamily<ConsolidableOrders, int> consolidableOrdersProvider =
     FutureProvider.autoDispose.family<ConsolidableOrders, int>(

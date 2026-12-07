@@ -1839,10 +1839,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderReceived => 'Recepción registrada.';
 
   @override
-  String get orderReceiveHint =>
-      'Escriba la cantidad que recibe de cada producto. Las líneas sin cantidad se omiten; si recibe menos de lo pedido, la orden queda como recibida parcial.';
-
-  @override
   String get orderReceiveNothing =>
       'Escriba la cantidad recibida de al menos un producto.';
 
@@ -1855,8 +1851,54 @@ class AppLocalizationsEs extends AppLocalizations {
       'No puede recibir más de lo que está pendiente.';
 
   @override
-  String get orderNoWarehouse =>
-      'La orden no tiene almacén de destino; no se pueden elegir ubicaciones.';
+  String get receptionOrder => 'Orden de compra';
+
+  @override
+  String get receptionNoOrder => 'Entrada sin orden de compra';
+
+  @override
+  String get receptionNoPendingOrders =>
+      'No hay órdenes de compra pendientes por recibir.';
+
+  @override
+  String get receptionOrderLocked =>
+      'Para cambiar de orden, quite los productos agregados.';
+
+  @override
+  String get receptionItemsTitle => 'Productos de la orden';
+
+  @override
+  String get receptionItemComplete => 'Completo en esta entrada.';
+
+  @override
+  String get receptionOtherProducts =>
+      'Lo que agregue con el buscador no se descuenta de la orden.';
+
+  @override
+  String get receptionNeedsOrderItem =>
+      'Agregue al menos un producto de la orden.';
+
+  @override
+  String get receptionTimeoutWarning =>
+      'No se recibió respuesta del servidor. Sin salir de esta pantalla ni cambiar los datos, vuelva a pulsar Registrar: la entrada no se duplicará y la orden quedará actualizada.';
+
+  @override
+  String get receptionFailedTitle => 'La orden no se actualizó';
+
+  @override
+  String receptionReason(String code) {
+    return 'Recepción $code';
+  }
+
+  @override
+  String receptionDone(String number, String code) {
+    return 'Comprobante $number registrado y orden $code actualizada.';
+  }
+
+  @override
+  String receptionFailedBody(String number, String code, String reason) {
+    return 'El comprobante $number quedó registrado y el stock ya está cargado, pero no se actualizó la orden $code. Motivo: $reason\n\nNo repita la entrada: duplicaría el stock. Informe al administrador.';
+  }
 
   @override
   String get orderCancel => 'Cancelar orden';

@@ -5,18 +5,28 @@ import 'package:sga_bojanini/core/catalog/product_presentation.dart';
 import 'package:sga_bojanini/core/catalog/product_providers.dart';
 import 'package:sga_bojanini/core/theme/app_tokens.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
-import 'package:sga_bojanini/core/warehouse/location_options.dart';
 import 'package:sga_bojanini/core/widgets/bojani_button.dart';
 import 'package:sga_bojanini/core/widgets/form_fields.dart';
 import 'package:sga_bojanini/features/inventory/data/movement_requests.dart';
+import 'package:sga_bojanini/features/inventory/presentation/lot_fields.dart';
 import 'package:sga_bojanini/features/inventory/presentation/product_search_field.dart';
 import 'package:sga_bojanini/l10n/app_localizations.dart';
 
 class EntryDraft {
-  const EntryDraft(this.item, this.productName);
+  const EntryDraft(
+    this.item,
+    this.productName, {
+    this.orderItemId,
+    this.orderQuantity,
+  });
 
   final EntryItem item;
   final String productName;
+
+  /// Línea de la orden de compra que se recibe y cuántas presentaciones;
+  /// `null` si el producto no viene de una orden.
+  final int? orderItemId;
+  final int? orderQuantity;
 
   String get summary {
     final quantity = item.quantityBase ?? item.quantityInPresentation ?? 0;
@@ -49,22 +59,17 @@ class EntryLineFields extends ConsumerStatefulWidget {
 
 class _EntryLineFieldsState extends ConsumerState<EntryLineFields> {
   final _formKey = GlobalKey<FormState>();
-  final _lot = TextEditingController();
+  final _lot = LotDetails();
   final _quantity = TextEditingController();
-  final _notes = TextEditingController();
   GenericProduct? _product;
   int? _variantId;
-  LocationOption? _location;
   ProductPresentation? _presentation;
-  DateTime? _expiration;
-  DateTime? _manufacturing;
   bool _productError = false;
 
   @override
   void dispose() {
     _lot.dispose();
     _quantity.dispose();
-    _notes.dispose();
     super.dispose();
   }
 
@@ -95,14 +100,14 @@ class _EntryLineFieldsState extends ConsumerState<EntryLineFields> {
       EntryDraft(
         EntryItem(
           productVariantId: _variantId!,
-          locationId: _location!.id,
-          lotNumber: _lot.text.trim(),
-          expirationDate: _expiration!,
-          manufacturingDate: _manufacturing,
+          locationId: _lot.location!.id,
+          lotNumber: _lot.number.text.trim(),
+          expirationDate: _lot.expiration!,
+          manufacturingDate: _lot.manufacturing,
           quantityBase: presentation == null ? quantity : null,
           presentationId: presentation?.id,
           quantityInPresentation: presentation == null ? null : quantity,
-          notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
+          notes: _lot.trimmedNotes,
         ),
         product.name,
       ),
@@ -146,38 +151,10 @@ class _EntryLineFieldsState extends ConsumerState<EntryLineFields> {
                   value == null ? l10n.validationRequired : null,
             ),
             const SizedBox(height: AppSpacing.md),
-            AsyncOptionDropdown<LocationOption>(
-              label: l10n.fieldLocation,
-              options: ref.watch(locationOptionsProvider(widget.warehouseId)),
-              labelOf: (option) => option.label,
-              value: _location,
-              emptyMessage: l10n.noLocations,
-              onRetry: () =>
-                  ref.invalidate(locationOptionsProvider(widget.warehouseId)),
-              onChanged: (option) => setState(() => _location = option),
-              validator: (option) =>
-                  option == null ? l10n.validationRequired : null,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TextFormField(
-              controller: _lot,
-              decoration: InputDecoration(labelText: l10n.fieldLot),
-              validator: (value) =>
-                  (value ?? '').trim().isEmpty ? l10n.validationRequired : null,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            DateField(
-              label: l10n.fieldExpiration,
-              required: true,
-              value: _expiration,
-              onChanged: (date) => setState(() => _expiration = date),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            DateField(
-              label: l10n.fieldManufacturing,
-              value: _manufacturing,
-              lastDate: DateTime.now(),
-              onChanged: (date) => setState(() => _manufacturing = date),
+            LotFields(
+              details: _lot,
+              warehouseId: widget.warehouseId,
+              onChanged: () => setState(() {}),
             ),
             if (presentations != null) ...[
               const SizedBox(height: AppSpacing.md),
@@ -212,7 +189,7 @@ class _EntryLineFieldsState extends ConsumerState<EntryLineFields> {
             ),
             const SizedBox(height: AppSpacing.md),
             TextFormField(
-              controller: _notes,
+              controller: _lot.notes,
               decoration: InputDecoration(labelText: l10n.fieldNotes),
             ),
             const SizedBox(height: AppSpacing.md),

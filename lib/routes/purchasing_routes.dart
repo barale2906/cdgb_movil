@@ -14,7 +14,6 @@ import 'package:sga_bojanini/features/purchasing/presentation/expense_supplier_p
 import 'package:sga_bojanini/features/purchasing/presentation/purchase_draft_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/purchase_order_detail_page.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/receive_expense_page.dart';
-import 'package:sga_bojanini/features/purchasing/presentation/receive_purchase_page.dart';
 import 'package:sga_bojanini/routes/route_guards.dart';
 
 /// Detalles, recepción y consolidación de compras. Cada ruta exige además
@@ -61,11 +60,6 @@ List<GoRoute> purchasingRoutes(Ref ref) {
       redirect: requires(ref, 'ordenes_compra.ver'),
       builder: (_, state) => PurchaseOrderDetailPage(orderId: routeId(state)),
       routes: [
-        GoRoute(
-          path: 'receive',
-          redirect: requires(ref, 'ordenes_compra.recibir'),
-          builder: (_, state) => ReceivePurchasePage(orderId: routeId(state)),
-        ),
         GoRoute(
           path: 'edit',
           redirect: requiresAll(ref, newPurchasePermissions),

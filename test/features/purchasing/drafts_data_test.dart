@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sga_bojanini/core/catalog/supplier.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
+import 'package:sga_bojanini/core/purchasing/purchase_order.dart';
 import 'package:sga_bojanini/core/utils/formatters.dart';
 import 'package:sga_bojanini/features/purchasing/application/draft_state.dart';
 import 'package:sga_bojanini/features/purchasing/application/expense_draft_controller.dart';
 import 'package:sga_bojanini/features/purchasing/application/purchase_draft_controller.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
 import 'package:sga_bojanini/features/purchasing/data/order_drafts.dart';
-import 'package:sga_bojanini/features/purchasing/data/purchase_order.dart';
 import 'package:sga_bojanini/features/purchasing/presentation/draft_widgets.dart';
 
 import '../../helpers/fixtures.dart';

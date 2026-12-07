@@ -5,8 +5,8 @@ import 'package:sga_bojanini/core/files/file_picker_gateway.dart';
 import 'package:sga_bojanini/core/network/api_error_mapper.dart';
 import 'package:sga_bojanini/core/network/api_response.dart';
 import 'package:sga_bojanini/core/network/dio_client.dart';
+import 'package:sga_bojanini/core/purchasing/order_status.dart';
 import 'package:sga_bojanini/features/purchasing/data/expense_order.dart';
-import 'package:sga_bojanini/features/purchasing/data/order_status.dart';
 import 'package:sga_bojanini/features/purchasing/data/orders_repository.dart';
 
 /// Línea de recepción de una orden de gasto (cantidad decimal, sin lote).
